@@ -6,6 +6,7 @@ import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+import '../../core/push.dart';
 import '../../core/theme.dart';
 import '../../data/models.dart';
 import '../../data/repository.dart';
@@ -55,6 +56,14 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
         _refresh();
       }
     }, onError: (_) {});
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      // An alert tapped while the app was closed: open its page.
+      final pending = Push.takePending();
+      if (pending != null) context.push(pending);
+      // First visit: ask whether the phone may show the app's alerts.
+      unawaited(Push.askOnce());
+    });
   }
 
   @override

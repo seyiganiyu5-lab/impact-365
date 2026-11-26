@@ -444,5 +444,22 @@
   "photoUnsupported": "Ce format d'image n'est pas pris en charge. Choisis une photo JPG ou PNG.",
   "photoTooBig": "Cette photo est trop lourde. Choisis-en une autre.",
   "photoPermission": "Autorise l'accès aux photos ou à l'appareil photo dans les réglages de ton téléphone.",
-  "profilePrivacy": "Confidentialité"
+  "profilePrivacy": "Confidentialité",
+  "profileNotifications": "Notifications",
+  "notifIntro": "Choisis les alertes que tu veux recevoir sur ce téléphone.",
+  "notifDevotions": "5 minutes avec Dieu",
+  "notifDevotionsSub": "Matin, après-midi et soir, quand la méditation est prête",
+  "notifAnnouncements": "Annonces de l'église",
+  "notifAnnouncementsSub": "Nouvelles et événements publiés par l'église",
+  "notifMessages": "Messages",
+  "notifMessagesSub": "Quand un responsable te répond",
+  "notifSos": "Holy SOS",
+  "notifSosSub": "Quand quelqu'un propose de t'aider",
+  "notifBlockedTitle": "Les alertes sont bloquées",
+  "notifBlockedText": "Autorise-les pour être prévenu sur ce téléphone.",
+  "notifAllow": "Autoriser",
+  "notifBlockedHelp": "Si rien ne s'affiche : Paramètres du téléphone → Applications → Impact-365 → Notifications.",
+  "notifUnavailable": "Les alertes ne sont pas encore disponibles dans cette version de l'application. Tes choix sont quand même enregistrés.",
+  "notifPrivacy": "Par discrétion, une alerte ne montre jamais le contenu de tes messages ou de tes demandes.",
+  "pushOpen": "Voir"
 }

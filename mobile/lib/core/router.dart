@@ -30,6 +30,7 @@ import '../features/prayer/prayer_room_screen.dart';
 import '../features/profile/change_password_screen.dart';
 import '../features/profile/edit_profile_screen.dart';
 import '../features/profile/language_screen.dart';
+import '../features/profile/notifications_screen.dart';
 import '../features/profile/profile_screen.dart';
 import '../features/shell/main_shell.dart';
 import '../features/sos/community_needs_screen.dart';
@@ -333,6 +334,11 @@ final appRouter = GoRouter(
       parentNavigatorKey: _rootKey,
       path: '/profile/language',
       pageBuilder: (_, s) => appPage(s, const LanguageScreen()),
+    ),
+    GoRoute(
+      parentNavigatorKey: _rootKey,
+      path: '/profile/notifications',
+      pageBuilder: (_, s) => appPage(s, const NotificationsScreen()),
     ),
   ],
 );

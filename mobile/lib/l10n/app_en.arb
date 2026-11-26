@@ -584,5 +584,22 @@
   "photoUnsupported": "This image format isn't supported. Choose a JPG or PNG photo.",
   "photoTooBig": "This photo is too large. Choose another one.",
   "photoPermission": "Allow access to photos or the camera in your phone settings.",
-  "profilePrivacy": "Privacy"
+  "profilePrivacy": "Privacy",
+  "profileNotifications": "Notifications",
+  "notifIntro": "Choose the alerts you want to receive on this phone.",
+  "notifDevotions": "5 minutes with God",
+  "notifDevotionsSub": "Morning, afternoon and night, when the devotion is ready",
+  "notifAnnouncements": "Church announcements",
+  "notifAnnouncementsSub": "News and events published by the church",
+  "notifMessages": "Messages",
+  "notifMessagesSub": "When a leader replies to you",
+  "notifSos": "Holy SOS",
+  "notifSosSub": "When someone offers to help you",
+  "notifBlockedTitle": "Alerts are blocked",
+  "notifBlockedText": "Allow them to be notified on this phone.",
+  "notifAllow": "Allow",
+  "notifBlockedHelp": "If nothing appears: phone Settings → Apps → Impact-365 → Notifications.",
+  "notifUnavailable": "Alerts are not available yet in this version of the app. Your choices are still saved.",
+  "notifPrivacy": "For discretion, an alert never shows the content of your messages or requests.",
+  "pushOpen": "Open"
 }

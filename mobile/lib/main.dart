@@ -5,6 +5,8 @@ import 'app.dart';
 import 'core/auth_links.dart';
 import 'core/env.dart';
 import 'core/locale_controller.dart';
+import 'core/push.dart';
+import 'core/router.dart';
 import 'core/secure_session_storage.dart';
 
 Future<void> main() async {
@@ -24,6 +26,10 @@ Future<void> main() async {
       localStorage: SecureSessionStorage(supabaseUrl: Env.supabaseUrl),
     ),
   );
+
+  // Phone alerts: needs Firebase settings in env.json (Android only).
+  await Push.init();
+  Push.openRoute = (route) => appRouter.push(route);
 
   runApp(const ImpactApp());
 }

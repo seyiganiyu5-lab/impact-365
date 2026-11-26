@@ -1475,4 +1475,60 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get profilePrivacy => 'Privacy';
+
+  @override
+  String get profileNotifications => 'Notifications';
+
+  @override
+  String get notifIntro =>
+      'Choose the alerts you want to receive on this phone.';
+
+  @override
+  String get notifDevotions => '5 minutes with God';
+
+  @override
+  String get notifDevotionsSub =>
+      'Morning, afternoon and night, when the devotion is ready';
+
+  @override
+  String get notifAnnouncements => 'Church announcements';
+
+  @override
+  String get notifAnnouncementsSub => 'News and events published by the church';
+
+  @override
+  String get notifMessages => 'Messages';
+
+  @override
+  String get notifMessagesSub => 'When a leader replies to you';
+
+  @override
+  String get notifSos => 'Holy SOS';
+
+  @override
+  String get notifSosSub => 'When someone offers to help you';
+
+  @override
+  String get notifBlockedTitle => 'Alerts are blocked';
+
+  @override
+  String get notifBlockedText => 'Allow them to be notified on this phone.';
+
+  @override
+  String get notifAllow => 'Allow';
+
+  @override
+  String get notifBlockedHelp =>
+      'If nothing appears: phone Settings → Apps → Impact-365 → Notifications.';
+
+  @override
+  String get notifUnavailable =>
+      'Alerts are not available yet in this version of the app. Your choices are still saved.';
+
+  @override
+  String get notifPrivacy =>
+      'For discretion, an alert never shows the content of your messages or requests.';
+
+  @override
+  String get pushOpen => 'Open';
 }

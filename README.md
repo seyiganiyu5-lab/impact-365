@@ -78,7 +78,8 @@ To see new work later, run `git pull` (or use the **Source Control** tab → *Pu
 1. Go to [supabase.com](https://supabase.com), create a free account, then a **New project**.
 2. **Project Settings → API Keys**: copy the **Project URL** and the **Publishable key** (you need them in steps 3 and 4).
 3. Follow **[`supabase/AUTH_SETUP.md`](supabase/AUTH_SETUP.md)**. It covers the database scripts, the setup check (`supabase/verify.sql`), the email links that open the app, the branded email templates, real email sending (SMTP), and a test checklist for sign-up, sign-in and forgot password.
-4. Optional: run [`supabase/seed.sql`](supabase/seed.sql) in the SQL Editor to add sample devotions, a challenge and an announcement for **today**.
+4. Phone alerts (push notifications): follow **[`supabase/PUSH_SETUP.md`](supabase/PUSH_SETUP.md)** (Firebase project, the `push` function, the devotion schedule).
+5. Optional: run [`supabase/seed.sql`](supabase/seed.sql) in the SQL Editor to add sample devotions, a challenge and an announcement for **today**.
 
 ### 3. Run the admin website
 ```bash

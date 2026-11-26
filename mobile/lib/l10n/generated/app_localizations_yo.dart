@@ -1479,4 +1479,60 @@ class AppLocalizationsYo extends AppLocalizations {
 
   @override
   String get profilePrivacy => 'Àṣírí';
+
+  @override
+  String get profileNotifications => 'Ìkéde';
+
+  @override
+  String get notifIntro => 'Yan àwọn ìkìlọ̀ tí o fẹ́ gbà lórí fóònù yìí.';
+
+  @override
+  String get notifDevotions => 'Ìṣẹ́jú 5 pẹ̀lú Ọlọ́run';
+
+  @override
+  String get notifDevotionsSub =>
+      'Òwúrọ̀, ọ̀sán àti alẹ́, nígbà tí ìfọkànsìn bá ṣetán';
+
+  @override
+  String get notifAnnouncements => 'Ìkéde ìjọ';
+
+  @override
+  String get notifAnnouncementsSub => 'Ìròyìn àti ètò tí ìjọ gbé jáde';
+
+  @override
+  String get notifMessages => 'Ìfiránṣẹ́';
+
+  @override
+  String get notifMessagesSub => 'Nígbà tí olùdarí kan bá fèsì sí ọ';
+
+  @override
+  String get notifSos => 'Holy SOS';
+
+  @override
+  String get notifSosSub => 'Nígbà tí ẹnìkan bá fẹ́ ràn ọ́ lọ́wọ́';
+
+  @override
+  String get notifBlockedTitle => 'A ti dí àwọn ìkìlọ̀';
+
+  @override
+  String get notifBlockedText =>
+      'Gbà wọ́n láàyè kí o lè gba ìkìlọ̀ lórí fóònù yìí.';
+
+  @override
+  String get notifAllow => 'Gbà láàyè';
+
+  @override
+  String get notifBlockedHelp =>
+      'Bí kò bá sí nǹkan kan: Ètò fóònù → Àwọn áàpù → Impact-365 → Ìkéde.';
+
+  @override
+  String get notifUnavailable =>
+      'Àwọn ìkìlọ̀ kò tíì sí nínú ẹ̀yà áàpù yìí. A ṣì ti fi àwọn yíyàn rẹ pamọ́.';
+
+  @override
+  String get notifPrivacy =>
+      'Fún àṣírí, ìkìlọ̀ kì í fi ohun tó wà nínú ìfiránṣẹ́ tàbí ìbéèrè rẹ hàn.';
+
+  @override
+  String get pushOpen => 'Wò ó';
 }

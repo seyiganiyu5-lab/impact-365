@@ -20,6 +20,7 @@ import 'package:impact365/features/onboarding/onboarding_screen.dart';
 import 'package:impact365/features/prayer/add_prayer_sheet.dart';
 import 'package:impact365/features/prayer/community_prayers_screen.dart';
 import 'package:impact365/features/profile/change_password_screen.dart';
+import 'package:impact365/features/profile/notifications_screen.dart';
 import 'package:impact365/features/sos/community_needs_screen.dart';
 import 'package:impact365/features/sos/my_help_requests_screen.dart';
 import 'package:impact365/features/sos/sos_hub_screen.dart';
@@ -35,6 +36,7 @@ import 'journal_test.dart' as jn;
 import 'language_test.dart' as lg;
 import 'messages_test.dart' as ms;
 import 'my_prayers_test.dart' as mp;
+import 'notifications_test.dart' as nt;
 import 'personal_info_test.dart' as pi;
 import 'prayer_room_test.dart' as pr;
 import 'profile_test.dart' as pf;
@@ -98,6 +100,9 @@ final screens = <String, Widget Function(String lang)>{
   'profile': (l) => pf.profileApp(l, pf.sample(role: 'pastor')),
   'personal info': (l) => pi.app(l, pi.view()),
   'language': (l) => lg.Harness(start: l),
+  'notifications': (l) => nt.app(l, nt.view()),
+  'notifications blocked': (l) =>
+      nt.app(l, nt.view(phone: PhoneAlerts.blocked)),
   'change password': (l) =>
       wrap(l, const ChangePasswordScreen(email: 'jean-baptiste@exemple.com')),
   'sos hub': (l) => sos.sosApp(l, const SosHubScreen()),

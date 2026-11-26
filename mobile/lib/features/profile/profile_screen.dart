@@ -4,6 +4,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../core/legal_links.dart';
 import '../../core/locale_controller.dart';
+import '../../core/push.dart';
 import '../../core/theme.dart';
 import '../../data/models.dart';
 import '../../data/repository.dart';
@@ -66,7 +67,10 @@ class _ProfileScreenState extends State<ProfileScreen> {
             builder: (context, data) => ProfileBody(
               data: data,
               onChanged: _refresh,
-              onSignOut: () => Supabase.instance.client.auth.signOut(),
+              onSignOut: () async {
+                await Push.unregister();
+                await Supabase.instance.client.auth.signOut();
+              },
             ),
           ),
         ),
@@ -196,6 +200,11 @@ class ProfileBody extends StatelessWidget {
                 LocaleController.instance.languageCode,
               ),
               onTap: () => open('/profile/language'),
+            ),
+            _Row(
+              icon: Icons.notifications_none_rounded,
+              label: l.profileNotifications,
+              onTap: () => open('/profile/notifications'),
             ),
           ],
         ),

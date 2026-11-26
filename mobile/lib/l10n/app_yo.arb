@@ -444,5 +444,22 @@
   "photoUnsupported": "A kò lè lo irú àwòrán yìí. Yan fọ́tò JPG tàbí PNG.",
   "photoTooBig": "Fọ́tò yìí tóbi jù. Yan òmíràn.",
   "photoPermission": "Fún áàpù ní àṣẹ láti lo àwòrán tàbí kámẹ́rà nínú ètò fóònù rẹ.",
-  "profilePrivacy": "Àṣírí"
+  "profilePrivacy": "Àṣírí",
+  "profileNotifications": "Ìkéde",
+  "notifIntro": "Yan àwọn ìkìlọ̀ tí o fẹ́ gbà lórí fóònù yìí.",
+  "notifDevotions": "Ìṣẹ́jú 5 pẹ̀lú Ọlọ́run",
+  "notifDevotionsSub": "Òwúrọ̀, ọ̀sán àti alẹ́, nígbà tí ìfọkànsìn bá ṣetán",
+  "notifAnnouncements": "Ìkéde ìjọ",
+  "notifAnnouncementsSub": "Ìròyìn àti ètò tí ìjọ gbé jáde",
+  "notifMessages": "Ìfiránṣẹ́",
+  "notifMessagesSub": "Nígbà tí olùdarí kan bá fèsì sí ọ",
+  "notifSos": "Holy SOS",
+  "notifSosSub": "Nígbà tí ẹnìkan bá fẹ́ ràn ọ́ lọ́wọ́",
+  "notifBlockedTitle": "A ti dí àwọn ìkìlọ̀",
+  "notifBlockedText": "Gbà wọ́n láàyè kí o lè gba ìkìlọ̀ lórí fóònù yìí.",
+  "notifAllow": "Gbà láàyè",
+  "notifBlockedHelp": "Bí kò bá sí nǹkan kan: Ètò fóònù → Àwọn áàpù → Impact-365 → Ìkéde.",
+  "notifUnavailable": "Àwọn ìkìlọ̀ kò tíì sí nínú ẹ̀yà áàpù yìí. A ṣì ti fi àwọn yíyàn rẹ pamọ́.",
+  "notifPrivacy": "Fún àṣírí, ìkìlọ̀ kì í fi ohun tó wà nínú ìfiránṣẹ́ tàbí ìbéèrè rẹ hàn.",
+  "pushOpen": "Wò ó"
 }

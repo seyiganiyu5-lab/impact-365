@@ -93,6 +93,33 @@ with checks(item, ok, hint) as (
          not has_table_privilege('anon', 'public.prayer_requests', 'INSERT'),
          'Run supabase/migrations/20261007000000_security_hardening.sql'
 
+  -- Phone alerts (20261126000000_push_notifications.sql, supabase/PUSH_SETUP.md)
+  union all
+  select 'Alerts: tables, choices and triggers',
+         to_regclass('public.push_devices') is not null
+           and to_regclass('public.push_outbox') is not null
+           and exists (select 1 from information_schema.columns
+                       where table_schema = 'public' and table_name = 'profiles'
+                         and column_name = 'notify_sos')
+           and (select count(*) from pg_trigger where tgname like 'push\_%') = 4,
+         'Run supabase/migrations/20261126000000_push_notifications.sql'
+  union all
+  select 'Alerts: devotion schedule (pg_cron)',
+         to_regnamespace('cron') is not null
+           and (select count(*) from cron.job where jobname like 'push-devotion-%') = 3,
+         'Run supabase/migrations/20261126000000_push_notifications.sql'
+  union all
+  select 'Alerts: address of the push function saved',
+         exists (select 1 from public.push_settings
+                 where function_url like 'https://%/functions/v1/push'),
+         'update public.push_settings set function_url = ''https://YOUR-PROJECT-REF.supabase.co/functions/v1/push'';'
+  union all
+  select 'Alerts: none stuck in the last day',
+         not exists (select 1 from public.push_outbox
+                     where sent_at is null and created_at > now() - interval '1 day'
+                       and created_at < now() - interval '10 minutes'),
+         'See supabase/PUSH_SETUP.md → "If alerts do not arrive"'
+
   -- Someone can open the admin website
   union all
   select 'At least one admin',

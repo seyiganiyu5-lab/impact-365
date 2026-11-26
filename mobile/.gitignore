@@ -49,3 +49,6 @@ app.*.map.json
 
 # Local secrets
 env.json
+
+# Firebase file (values go in env.json instead)
+android/app/google-services.json

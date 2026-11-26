@@ -176,6 +176,7 @@ class Profile {
     this.role = 'member',
     this.preferredLanguage = 'fr',
     this.createdAt,
+    this.notify = const NotifyPrefs(),
   });
 
   final String id;
@@ -185,6 +186,7 @@ class Profile {
   final String role;
   final String preferredLanguage;
   final DateTime? createdAt;
+  final NotifyPrefs notify;
 
   String get firstName => (fullName ?? '').trim().split(' ').first;
 
@@ -198,7 +200,38 @@ class Profile {
     createdAt: j['created_at'] == null
         ? null
         : DateTime.parse(j['created_at'] as String),
+    notify: NotifyPrefs.fromJson(j),
   );
+}
+
+/// Which phone alerts a member wants (Profil → Notifications).
+enum NotifyTopic {
+  devotions('notify_devotions'),
+  announcements('notify_announcements'),
+  messages('notify_messages'),
+  sos('notify_sos');
+
+  const NotifyTopic(this.column);
+
+  /// Column in public.profiles.
+  final String column;
+}
+
+class NotifyPrefs {
+  const NotifyPrefs([this._on = const {}]);
+
+  /// The member's choices; a topic not listed is on (the default).
+  final Map<NotifyTopic, bool> _on;
+
+  bool operator [](NotifyTopic t) => _on[t] ?? true;
+
+  NotifyPrefs copyWith(NotifyTopic t, bool value) =>
+      NotifyPrefs({..._on, t: value});
+
+  factory NotifyPrefs.fromJson(Map<String, dynamic> j) => NotifyPrefs({
+    for (final t in NotifyTopic.values)
+      if (j[t.column] is bool) t: j[t.column] as bool,
+  });
 }
 
 class JournalEntry {

@@ -1489,4 +1489,62 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get profilePrivacy => 'Confidentialité';
+
+  @override
+  String get profileNotifications => 'Notifications';
+
+  @override
+  String get notifIntro =>
+      'Choisis les alertes que tu veux recevoir sur ce téléphone.';
+
+  @override
+  String get notifDevotions => '5 minutes avec Dieu';
+
+  @override
+  String get notifDevotionsSub =>
+      'Matin, après-midi et soir, quand la méditation est prête';
+
+  @override
+  String get notifAnnouncements => 'Annonces de l\'église';
+
+  @override
+  String get notifAnnouncementsSub =>
+      'Nouvelles et événements publiés par l\'église';
+
+  @override
+  String get notifMessages => 'Messages';
+
+  @override
+  String get notifMessagesSub => 'Quand un responsable te répond';
+
+  @override
+  String get notifSos => 'Holy SOS';
+
+  @override
+  String get notifSosSub => 'Quand quelqu\'un propose de t\'aider';
+
+  @override
+  String get notifBlockedTitle => 'Les alertes sont bloquées';
+
+  @override
+  String get notifBlockedText =>
+      'Autorise-les pour être prévenu sur ce téléphone.';
+
+  @override
+  String get notifAllow => 'Autoriser';
+
+  @override
+  String get notifBlockedHelp =>
+      'Si rien ne s\'affiche : Paramètres du téléphone → Applications → Impact-365 → Notifications.';
+
+  @override
+  String get notifUnavailable =>
+      'Les alertes ne sont pas encore disponibles dans cette version de l\'application. Tes choix sont quand même enregistrés.';
+
+  @override
+  String get notifPrivacy =>
+      'Par discrétion, une alerte ne montre jamais le contenu de tes messages ou de tes demandes.';
+
+  @override
+  String get pushOpen => 'Voir';
 }

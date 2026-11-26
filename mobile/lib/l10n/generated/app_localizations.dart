@@ -2769,6 +2769,108 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Privacy'**
   String get profilePrivacy;
+
+  /// No description provided for @profileNotifications.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications'**
+  String get profileNotifications;
+
+  /// No description provided for @notifIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the alerts you want to receive on this phone.'**
+  String get notifIntro;
+
+  /// No description provided for @notifDevotions.
+  ///
+  /// In en, this message translates to:
+  /// **'5 minutes with God'**
+  String get notifDevotions;
+
+  /// No description provided for @notifDevotionsSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Morning, afternoon and night, when the devotion is ready'**
+  String get notifDevotionsSub;
+
+  /// No description provided for @notifAnnouncements.
+  ///
+  /// In en, this message translates to:
+  /// **'Church announcements'**
+  String get notifAnnouncements;
+
+  /// No description provided for @notifAnnouncementsSub.
+  ///
+  /// In en, this message translates to:
+  /// **'News and events published by the church'**
+  String get notifAnnouncementsSub;
+
+  /// No description provided for @notifMessages.
+  ///
+  /// In en, this message translates to:
+  /// **'Messages'**
+  String get notifMessages;
+
+  /// No description provided for @notifMessagesSub.
+  ///
+  /// In en, this message translates to:
+  /// **'When a leader replies to you'**
+  String get notifMessagesSub;
+
+  /// No description provided for @notifSos.
+  ///
+  /// In en, this message translates to:
+  /// **'Holy SOS'**
+  String get notifSos;
+
+  /// No description provided for @notifSosSub.
+  ///
+  /// In en, this message translates to:
+  /// **'When someone offers to help you'**
+  String get notifSosSub;
+
+  /// No description provided for @notifBlockedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Alerts are blocked'**
+  String get notifBlockedTitle;
+
+  /// No description provided for @notifBlockedText.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow them to be notified on this phone.'**
+  String get notifBlockedText;
+
+  /// No description provided for @notifAllow.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow'**
+  String get notifAllow;
+
+  /// No description provided for @notifBlockedHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'If nothing appears: phone Settings → Apps → Impact-365 → Notifications.'**
+  String get notifBlockedHelp;
+
+  /// No description provided for @notifUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Alerts are not available yet in this version of the app. Your choices are still saved.'**
+  String get notifUnavailable;
+
+  /// No description provided for @notifPrivacy.
+  ///
+  /// In en, this message translates to:
+  /// **'For discretion, an alert never shows the content of your messages or requests.'**
+  String get notifPrivacy;
+
+  /// No description provided for @pushOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Open'**
+  String get pushOpen;
 }
 
 class _AppLocalizationsDelegate

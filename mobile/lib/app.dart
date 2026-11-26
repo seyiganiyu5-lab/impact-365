@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 
 import 'core/locale_controller.dart';
+import 'core/push.dart';
 import 'core/router.dart';
 import 'core/theme.dart';
 import 'core/yoruba_fallback.dart';
@@ -20,6 +21,7 @@ class ImpactApp extends StatelessWidget {
         debugShowCheckedModeBanner: false,
         theme: buildTheme(),
         routerConfig: appRouter,
+        scaffoldMessengerKey: Push.messengerKey,
         locale: locale.locale,
         supportedLocales: LocaleController.supported,
         localizationsDelegates: const [

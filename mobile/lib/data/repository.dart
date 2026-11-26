@@ -52,6 +52,9 @@ class Repo {
   static Future<void> savePreferredLanguage(String code) =>
       _db.from('profiles').update({'preferred_language': code}).eq('id', _uid);
 
+  static Future<void> setNotify(NotifyTopic topic, bool on) =>
+      _db.from('profiles').update({topic.column: on}).eq('id', _uid);
+
   /// Deletes the signed-in member's account and all their data.
   static Future<void> deleteMyAccount() async {
     // Photos live in Storage, outside the database: remove them first.
