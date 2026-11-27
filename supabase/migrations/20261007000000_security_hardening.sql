@@ -38,7 +38,7 @@ begin
 end;
 $$;
 
-create trigger help_requests_protect
+create or replace trigger help_requests_protect
   before insert or update on public.help_requests
   for each row execute function public.protect_help_request();
 
@@ -59,7 +59,7 @@ begin
 end;
 $$;
 
-create trigger conversations_protect
+create or replace trigger conversations_protect
   before insert on public.conversations
   for each row execute function public.protect_conversation();
 
@@ -157,35 +157,35 @@ $$;
 revoke execute on function public.enforce_rate_limit() from public, anon, authenticated;
 
 -- Prayer points: 10 per hour, 30 per day.
-create trigger rl_prayer_requests_hour before insert on public.prayer_requests
+create or replace trigger rl_prayer_requests_hour before insert on public.prayer_requests
   for each row execute function public.enforce_rate_limit('user_id', '10', '1 hour');
-create trigger rl_prayer_requests_day before insert on public.prayer_requests
+create or replace trigger rl_prayer_requests_day before insert on public.prayer_requests
   for each row execute function public.enforce_rate_limit('user_id', '30', '1 day');
 
 -- "I prayed": 100 per hour.
-create trigger rl_intercessions_hour before insert on public.prayer_intercessions
+create or replace trigger rl_intercessions_hour before insert on public.prayer_intercessions
   for each row execute function public.enforce_rate_limit('user_id', '100', '1 hour');
 
 -- Holy SOS requests: 3 per hour, 10 per day.
-create trigger rl_help_requests_hour before insert on public.help_requests
+create or replace trigger rl_help_requests_hour before insert on public.help_requests
   for each row execute function public.enforce_rate_limit('user_id', '3', '1 hour');
-create trigger rl_help_requests_day before insert on public.help_requests
+create or replace trigger rl_help_requests_day before insert on public.help_requests
   for each row execute function public.enforce_rate_limit('user_id', '10', '1 day');
 
 -- Offers to help: 10 per hour.
-create trigger rl_help_offers_hour before insert on public.help_offers
+create or replace trigger rl_help_offers_hour before insert on public.help_offers
   for each row execute function public.enforce_rate_limit('helper_id', '10', '1 hour');
 
 -- New conversations with leaders: 3 per hour, 10 per day.
-create trigger rl_conversations_hour before insert on public.conversations
+create or replace trigger rl_conversations_hour before insert on public.conversations
   for each row execute function public.enforce_rate_limit('user_id', '3', '1 hour');
-create trigger rl_conversations_day before insert on public.conversations
+create or replace trigger rl_conversations_day before insert on public.conversations
   for each row execute function public.enforce_rate_limit('user_id', '10', '1 day');
 
 -- Chat messages: 15 per minute, 300 per day.
-create trigger rl_messages_minute before insert on public.messages
+create or replace trigger rl_messages_minute before insert on public.messages
   for each row execute function public.enforce_rate_limit('sender_id', '15', '1 minute');
-create trigger rl_messages_day before insert on public.messages
+create or replace trigger rl_messages_day before insert on public.messages
   for each row execute function public.enforce_rate_limit('sender_id', '300', '1 day');
 
 -- Indexes so the counts stay instant.
@@ -201,16 +201,23 @@ create index if not exists messages_sender_created_idx      on public.messages (
 -- ("not valid" = existing rows are not re-checked, new writes are.)
 -- -----------------------------------------------------------------------------
 alter table public.profiles
+  drop constraint if exists profiles_full_name_len,
+  drop constraint if exists profiles_phone_len,
+  drop constraint if exists profiles_avatar_url_len,
   add constraint profiles_full_name_len  check (char_length(full_name)  <= 80)  not valid,
   add constraint profiles_phone_len      check (char_length(phone)      <= 30)  not valid,
   add constraint profiles_avatar_url_len check (char_length(avatar_url) <= 500) not valid;
 
 alter table public.prayer_requests
+  drop constraint if exists prayer_requests_testimony_len,
   add constraint prayer_requests_testimony_len check (char_length(testimony) <= 1000) not valid;
 
 alter table public.help_requests
+  drop constraint if exists help_requests_staff_note_len,
   add constraint help_requests_staff_note_len check (char_length(staff_note) <= 1000) not valid;
 
 alter table public.announcements
+  drop constraint if exists announcements_title_len,
+  drop constraint if exists announcements_body_len,
   add constraint announcements_title_len check (char_length(title) <= 150)  not valid,
   add constraint announcements_body_len  check (char_length(body)  <= 4000) not valid;
