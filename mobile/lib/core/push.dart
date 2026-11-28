@@ -45,9 +45,25 @@ class Push {
   /// True when Firebase is set up in env.json and started on this phone.
   static bool get available => _ready;
 
+  /// Why alerts are off on this phone (shown on the Notifications page to
+  /// help with setup). Never contains the values themselves.
+  static String? problem;
+
   static Future<void> init() async {
-    if (kIsWeb || defaultTargetPlatform != TargetPlatform.android) return;
-    if (!Env.pushConfigured) return;
+    if (kIsWeb || defaultTargetPlatform != TargetPlatform.android) {
+      problem = 'Android only for now';
+      return;
+    }
+    if (!Env.pushConfigured) {
+      final missing = [
+        if (Env.firebaseApiKey.isEmpty) 'FIREBASE_API_KEY',
+        if (Env.firebaseAppId.isEmpty) 'FIREBASE_APP_ID',
+        if (Env.firebaseSenderId.isEmpty) 'FIREBASE_SENDER_ID',
+        if (Env.firebaseProjectId.isEmpty) 'FIREBASE_PROJECT_ID',
+      ];
+      problem = 'env.json: missing ${missing.join(', ')}';
+      return;
+    }
     try {
       await Firebase.initializeApp(
         options: const FirebaseOptions(
@@ -60,6 +76,7 @@ class Push {
       _ready = true;
     } catch (e) {
       debugPrint('Push disabled, Firebase did not start: $e');
+      problem = 'Firebase did not start: $e';
       return;
     }
 

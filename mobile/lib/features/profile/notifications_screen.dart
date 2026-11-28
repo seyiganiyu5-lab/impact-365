@@ -192,6 +192,16 @@ class NotificationsView extends StatelessWidget {
                       icon: Icons.info_outline_rounded,
                       text: l.notifUnavailable,
                     ),
+                    if (Push.problem != null)
+                      Padding(
+                        padding: const EdgeInsets.fromLTRB(4, 8, 4, 0),
+                        child: Text(
+                          Push.problem!,
+                          style: AppText.caption.copyWith(
+                            color: AppColors.muted,
+                          ),
+                        ),
+                      ),
                     const SizedBox(height: 16),
                   ],
                   if (failed)
