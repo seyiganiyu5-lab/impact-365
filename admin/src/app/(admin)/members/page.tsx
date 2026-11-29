@@ -4,7 +4,10 @@ import { useEffect, useState } from "react";
 import { supabase } from "@/lib/supabase/client";
 import { useStaff, type StaffRole } from "@/lib/staff";
 import { useI18n } from "@/lib/i18n";
-import { Search } from "lucide-react";
+import {
+  Search,
+  Users,
+} from "lucide-react";
 import { Avatar, Chip, Empty, ErrorText, Loading, PageHeader, Segmented, formatDate } from "@/components/ui";
 
 type Member = {
@@ -100,7 +103,7 @@ export default function MembersPage() {
       {rows === null ? (
         <Loading />
       ) : filtered.length === 0 ? (
-        <Empty emoji="👥" />
+        <Empty icon={Users} />
       ) : (
         <>
           {/* Phone: cards */}

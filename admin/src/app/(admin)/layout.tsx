@@ -90,7 +90,19 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
   }
 
   if (profile === undefined) {
-    return <div className="flex min-h-screen items-center justify-center text-muted">{t.common.loading}</div>;
+    return (
+      <div className="min-h-screen lg:flex" role="status" aria-label={t.common.loading}>
+        <div className="hidden w-64 shrink-0 bg-purple lg:block" />
+        <div className="mx-auto w-full max-w-6xl space-y-6 p-5 lg:p-10">
+          <div className="skeleton h-7 w-56" />
+          <div className="skeleton h-40 w-full rounded-3xl" />
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+            <div className="skeleton h-24 rounded-2xl" />
+            <div className="skeleton h-24 rounded-2xl" />
+          </div>
+        </div>
+      </div>
+    );
   }
 
   if (!profile || profile.role === "member") {
@@ -122,7 +134,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
   const current = nav.find((n) => isActive(n.href));
 
   const sidebar = (
-    <aside className="flex h-full w-[264px] flex-col bg-gradient-to-b from-purple-dark via-purple to-[#4a2a8f] px-4 pb-4 pt-6 text-white">
+    <aside className="flex h-full w-[264px] flex-col bg-purple px-4 pb-4 pt-6 text-white">
       <div className="mb-8 flex items-center justify-between px-2">
         <Logo light />
         <button
@@ -143,13 +155,13 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
               onClick={() => setMenuOpen(false)}
               aria-current={active ? "page" : undefined}
               className={`group flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition ${
-                active ? "bg-white text-purple shadow-sm" : "text-white/80 hover:bg-white/10 hover:text-white"
+                active ? "bg-white text-purple" : "text-white/80 hover:bg-white/10 hover:text-white"
               }`}
             >
               <Icon className={`h-[18px] w-[18px] ${active ? "text-purple" : "text-gold"}`} />
               <span className="flex-1">{label}</span>
               {!!count && (
-                <span className="min-w-5 rounded-full bg-gold px-1.5 text-center text-[11px] font-bold leading-5 text-white">
+                <span className="min-w-5 rounded-full bg-gold px-1.5 text-center text-xs font-medium leading-5 text-white">
                   {count > 99 ? "99+" : count}
                 </span>
               )}
@@ -206,7 +218,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
                 <span className="absolute -right-1 -top-1 h-3 w-3 rounded-full border-2 border-cream bg-gold" />
               )}
             </button>
-            <span className="flex-1 truncate font-bold text-purple">{current?.label}</span>
+            <span className="flex-1 truncate font-semibold text-purple">{current?.label}</span>
             <Avatar name={profile.full_name} url={profile.avatar_url} size={34} />
           </header>
           <main className="mx-auto max-w-6xl px-4 py-6 lg:px-10 lg:py-10">{children}</main>

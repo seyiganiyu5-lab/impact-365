@@ -12,10 +12,10 @@ export function Logo({ light = false }: { light?: boolean }) {
         className="h-11 w-11 object-contain"
       />
       <div className="leading-tight">
-        <div className={`text-lg font-extrabold tracking-wide ${light ? "text-white" : "text-purple"}`}>
+        <div className={`text-lg font-bold tracking-tight ${light ? "text-white" : "text-purple"}`}>
           IMPACT-365
         </div>
-        <div className="text-[11px] font-medium text-gold">— 1 jour 1 impact —</div>
+        <div className="text-xs font-medium text-gold">1 jour 1 impact</div>
       </div>
     </div>
   );

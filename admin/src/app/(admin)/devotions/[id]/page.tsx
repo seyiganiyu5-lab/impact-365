@@ -224,7 +224,7 @@ function DevotionEditor() {
 
         <div className="card space-y-5 p-5">
           <div>
-            <h2 className="font-bold">{t.devotions.translations}</h2>
+            <h2 className="font-semibold">{t.devotions.translations}</h2>
             <p className="text-sm text-muted">{t.devotions.translationHint}</p>
           </div>
           <div className="flex flex-wrap gap-2">

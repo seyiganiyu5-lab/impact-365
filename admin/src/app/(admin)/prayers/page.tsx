@@ -1,7 +1,11 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { EyeOff, Trash2 } from "lucide-react";
+import {
+  EyeOff,
+  HandHeart,
+  Trash2,
+} from "lucide-react";
 import { supabase } from "@/lib/supabase/client";
 import { useI18n } from "@/lib/i18n";
 import { Avatar, Chip, Empty, Loading, PageHeader, Segmented, formatRelative } from "@/components/ui";
@@ -70,7 +74,7 @@ export default function PrayersPage() {
       {rows === null ? (
         <Loading />
       ) : shown.length === 0 ? (
-        <Empty emoji="🙏" />
+        <Empty icon={HandHeart} />
       ) : (
         <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
           {shown.map((p) => (
@@ -82,7 +86,7 @@ export default function PrayersPage() {
                   <div className="text-xs text-muted">{formatRelative(p.created_at, lang, t.ui.yesterday)}</div>
                 </div>
                 {p.is_answered ? (
-                  <Chip tone="green">✓ {t.prayers.answered}</Chip>
+                  <Chip tone="green">{t.prayers.answered}</Chip>
                 ) : (
                   p.is_anonymous && (
                     <Chip tone="muted" icon={<EyeOff className="h-3 w-3" />}>
@@ -92,18 +96,18 @@ export default function PrayersPage() {
                 )}
               </div>
               <div>
-                <h3 className="font-bold text-ink">{p.title}</h3>
+                <h3 className="font-semibold text-ink">{p.title}</h3>
                 {p.details && <p className="mt-1 text-sm leading-relaxed text-muted">{p.details}</p>}
               </div>
               {p.testimony && (
-                <blockquote className="rounded-xl bg-beige px-4 py-3 text-sm italic text-ink">
-                  <span className="mb-1 block text-xs font-bold not-italic text-[#9a7a17]">✨ {t.prayers.testimony}</span>
+                <blockquote className="rounded-xl bg-beige px-4 py-3 text-sm text-ink">
+                  <span className="mb-1 block text-xs not-italic text-[#9a7a17]">{t.prayers.testimony}</span>
                   {p.testimony}
                 </blockquote>
               )}
               <div className="mt-auto flex items-center justify-between border-t border-line pt-3">
                 <span className="flex items-center gap-1.5 text-sm text-muted">
-                  🙏 <strong className="text-ink">{p.prayer_intercessions[0]?.count ?? 0}</strong> {t.prayers.intercessions}
+                  <HandHeart className="h-4 w-4" strokeWidth={1.75} /> <strong className="font-semibold text-ink">{p.prayer_intercessions[0]?.count ?? 0}</strong> {t.prayers.intercessions}
                 </span>
                 <button
                   onClick={() => remove(p.id)}

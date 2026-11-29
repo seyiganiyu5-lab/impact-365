@@ -2,7 +2,19 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { ArrowLeft, Upload, X } from "lucide-react";
+import {
+  ArrowLeft,
+  Ellipsis,
+  GraduationCap,
+  HandHeart,
+  Heart,
+  HeartPulse,
+  Inbox,
+  Upload,
+  Wallet,
+  X,
+  type LucideIcon,
+} from "lucide-react";
 import { supabase } from "@/lib/supabase/client";
 import { useI18n } from "@/lib/i18n";
 
@@ -30,7 +42,7 @@ export function PageHeader({
       )}
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div className="min-w-0">
-          <h1 className="text-2xl font-extrabold tracking-tight text-purple lg:text-[28px]">{title}</h1>
+          <h1 className="text-2xl font-bold tracking-tight text-purple">{title}</h1>
           {subtitle && <p className="mt-1.5 max-w-2xl text-sm leading-relaxed text-muted">{subtitle}</p>}
         </div>
         {action}
@@ -61,7 +73,7 @@ export function Avatar({
       .join("") || "?";
   return (
     <span
-      className={`relative inline-flex shrink-0 items-center justify-center overflow-hidden rounded-full bg-lavender font-bold text-purple ${
+      className={`relative inline-flex shrink-0 items-center justify-center overflow-hidden rounded-full bg-lavender font-semibold text-purple ${
         ring ? "ring-2 ring-gold ring-offset-2 ring-offset-transparent" : ""
       }`}
       style={{ width: size, height: size, fontSize: Math.round(size * 0.36) }}
@@ -101,7 +113,7 @@ export function Chip({
   children: React.ReactNode;
 }) {
   return (
-    <span className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-semibold ${CHIP_TONES[tone]}`}>
+    <span className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-medium ${CHIP_TONES[tone]}`}>
       {icon}
       {children}
     </span>
@@ -128,13 +140,13 @@ export function Segmented<T extends string>({
             type="button"
             onClick={() => onChange(o.value)}
             aria-pressed={active}
-            className={`inline-flex cursor-pointer items-center gap-2 rounded-xl px-4 py-2 text-sm font-semibold transition ${
-              active ? "bg-purple text-white shadow-sm" : "text-ink/70 hover:bg-lavender"
+            className={`inline-flex cursor-pointer items-center gap-2 rounded-xl px-4 py-2 text-sm font-medium transition ${
+              active ? "bg-purple text-white" : "text-ink/70 hover:bg-lavender"
             }`}
           >
             {o.label}
             {!!o.count && (
-              <span className="min-w-5 rounded-full bg-gold px-1.5 text-center text-[11px] font-bold leading-5 text-white">
+              <span className="min-w-5 rounded-full bg-gold px-1.5 text-center text-xs font-medium leading-5 text-white">
                 {o.count > 99 ? "99+" : o.count}
               </span>
             )}
@@ -145,29 +157,40 @@ export function Segmented<T extends string>({
   );
 }
 
-export function Empty({ children, emoji = "🕊️" }: { children?: React.ReactNode; emoji?: string }) {
+export function Empty({ children, icon: Icon = Inbox }: { children?: React.ReactNode; icon?: LucideIcon }) {
   const { t } = useI18n();
   return (
     <div className="card flex flex-col items-center gap-3 py-14 text-center">
-      <span className="flex h-16 w-16 items-center justify-center rounded-full bg-lavender text-3xl">{emoji}</span>
+      <span className="flex h-14 w-14 items-center justify-center rounded-full bg-lavender text-purple">
+        <Icon className="h-6 w-6" strokeWidth={1.75} />
+      </span>
       <p className="max-w-sm text-sm text-muted">{children ?? t.common.empty}</p>
     </div>
   );
 }
 
-/** Grey placeholders while data loads. */
+/** Skeleton cards while a list loads (shaped like the items to come). */
 export function Loading({ rows = 3 }: { rows?: number }) {
   const { t } = useI18n();
   return (
     <div className="space-y-3" role="status" aria-label={t.common.loading}>
       {Array.from({ length: rows }, (_, i) => (
-        <div key={i} className="card animate-pulse space-y-3">
-          <div className="h-4 w-1/3 rounded-full bg-line" />
-          <div className="h-3 w-2/3 rounded-full bg-line/70" />
+        <div key={i} className="card flex items-start gap-4">
+          <div className="skeleton h-10 w-10 shrink-0 rounded-xl" />
+          <div className="flex-1 space-y-3 pt-1">
+            <div className="skeleton h-3.5 w-2/5" />
+            <div className="skeleton h-3 w-4/5" />
+            {i % 2 === 1 && <div className="skeleton h-3 w-3/5" />}
+          </div>
         </div>
       ))}
     </div>
   );
+}
+
+/** One grey shape, for custom skeletons. */
+export function Skeleton({ className = "" }: { className?: string }) {
+  return <div aria-hidden className={`skeleton ${className}`} />;
 }
 
 export function ErrorText({ message }: { message: string | null }) {
@@ -280,12 +303,12 @@ export function formatRelative(iso: string, lang: string, yesterday: string) {
   return d.toLocaleDateString(locale, { day: "numeric", month: "short" });
 }
 
-/** Same emojis as the app for Holy SOS categories. */
-export const SOS_EMOJI: Record<string, string> = {
-  prayer: "🙏",
-  financial: "💰",
-  health: "🩺",
-  emotional: "💜",
-  studies_work: "🎓",
-  other: "✨",
+/** Same icons as the app for Holy SOS categories. */
+export const SOS_ICON: Record<string, LucideIcon> = {
+  prayer: HandHeart,
+  financial: Wallet,
+  health: HeartPulse,
+  emotional: Heart,
+  studies_work: GraduationCap,
+  other: Ellipsis,
 };

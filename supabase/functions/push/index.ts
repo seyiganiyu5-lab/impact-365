@@ -26,8 +26,6 @@ const SLOT: Record<Lang, Record<Slot, string>> = {
   yo: { morning: "Òwúrọ̀", afternoon: "Ọ̀sán", night: "Alẹ́" },
 };
 
-const SLOT_EMOJI: Record<Slot, string> = { morning: "🌅", afternoon: "☀️", night: "🌙" };
-
 const CATEGORY: Record<Lang, Record<string, string>> = {
   fr: {
     prayer: "Prière", financial: "Financier", health: "Santé",
@@ -49,9 +47,9 @@ export function lang(value: unknown): Lang {
 
 export function devotionText(l: Lang, slot: Slot, verseReference?: string | null): Text {
   const title = {
-    fr: `${SLOT_EMOJI[slot]} 5 minutes avec Dieu · ${SLOT.fr[slot]}`,
-    en: `${SLOT_EMOJI[slot]} 5 minutes with God · ${SLOT.en[slot]}`,
-    yo: `${SLOT_EMOJI[slot]} Ìṣẹ́jú 5 pẹ̀lú Ọlọ́run · ${SLOT.yo[slot]}`,
+    fr: `5 minutes avec Dieu · ${SLOT.fr[slot]}`,
+    en: `5 minutes with God · ${SLOT.en[slot]}`,
+    yo: `Ìṣẹ́jú 5 pẹ̀lú Ọlọ́run · ${SLOT.yo[slot]}`,
   }[l];
   const ready = {
     fr: "Ta méditation est prête.",
@@ -88,9 +86,9 @@ export function sosNewText(l: Lang, category: string): Text {
 
 export function sosOfferText(l: Lang): Text {
   return {
-    fr: { title: "Quelqu'un veut t'aider 🙏", body: "Une personne a répondu à ta demande Holy SOS." },
-    en: { title: "Someone wants to help you 🙏", body: "Someone has answered your Holy SOS request." },
-    yo: { title: "Ẹnìkan fẹ́ ràn ọ́ lọ́wọ́ 🙏", body: "Ẹnìkan ti dáhùn ìbéèrè Holy SOS rẹ." },
+    fr: { title: "Quelqu'un veut t'aider", body: "Une personne a répondu à ta demande Holy SOS." },
+    en: { title: "Someone wants to help you", body: "Someone has answered your Holy SOS request." },
+    yo: { title: "Ẹnìkan fẹ́ ràn ọ́ lọ́wọ́", body: "Ẹnìkan ti dáhùn ìbéèrè Holy SOS rẹ." },
   }[l];
 }
 

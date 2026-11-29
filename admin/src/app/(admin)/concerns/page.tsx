@@ -1,7 +1,16 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { ArrowLeft, Lock, RotateCcw, Search, Send, UserCheck, CheckCircle2 } from "lucide-react";
+import {
+  ArrowLeft,
+  CheckCircle2,
+  Lock,
+  MessageCircle,
+  RotateCcw,
+  Search,
+  Send,
+  UserCheck,
+} from "lucide-react";
 import { supabase } from "@/lib/supabase/client";
 import { useStaff } from "@/lib/staff";
 import { useI18n } from "@/lib/i18n";
@@ -120,13 +129,13 @@ export default function ConcernsPage() {
               onChange={(e) => setSearch(e.target.value)}
             />
           </label>
-          <div className="min-h-0 flex-1 overflow-y-auto rounded-2xl bg-white shadow-[0_6px_18px_rgba(59,30,123,0.06)]">
+          <div className="min-h-0 flex-1 overflow-y-auto rounded-2xl border border-line bg-white">
             {conversations === null ? (
               <div className="p-3">
                 <Loading />
               </div>
             ) : shown.length === 0 ? (
-              <div className="p-10 text-center text-sm text-muted">💬 {t.common.empty}</div>
+              <div className="p-10 text-center text-sm text-muted">{t.common.empty}</div>
             ) : (
               shown.map((c) => {
                 const waiting = isWaiting(c);
@@ -142,7 +151,7 @@ export default function ConcernsPage() {
                     <Avatar name={c.member?.full_name} url={c.member?.avatar_url} size={44} />
                     <div className="min-w-0 flex-1">
                       <div className="flex items-baseline justify-between gap-2">
-                        <span className={`truncate ${waiting ? "font-bold" : "font-semibold"} text-ink`}>
+                        <span className={`truncate ${waiting ? "font-semibold" : "font-medium"} text-ink`}>
                           {c.member?.full_name ?? "—"}
                         </span>
                         <span className={`shrink-0 text-xs ${waiting ? "font-semibold text-[#9a7a17]" : "text-muted"}`}>
@@ -181,7 +190,7 @@ export default function ConcernsPage() {
           />
         ) : (
           <div className="hidden lg:block">
-            <Empty emoji="💬">{t.concerns.select}</Empty>
+            <Empty icon={MessageCircle}>{t.concerns.select}</Empty>
           </div>
         )}
       </div>
@@ -272,7 +281,7 @@ function Thread({
   const closed = conversation.status === "closed";
 
   return (
-    <div className="flex h-[calc(100vh-7rem)] min-h-[480px] flex-col overflow-hidden rounded-2xl bg-white shadow-[0_6px_18px_rgba(59,30,123,0.06)] lg:h-full">
+    <div className="flex h-[calc(100vh-7rem)] min-h-[480px] flex-col overflow-hidden rounded-2xl border border-line bg-white lg:h-full">
       {/* Header */}
       <div className="flex items-center gap-3 border-b border-line px-4 py-3">
         <button
@@ -284,7 +293,7 @@ function Thread({
         </button>
         <Avatar name={conversation.member?.full_name} url={conversation.member?.avatar_url} size={42} />
         <div className="min-w-0 flex-1">
-          <div className="truncate font-bold text-ink">{conversation.member?.full_name ?? "—"}</div>
+          <div className="truncate font-semibold text-ink">{conversation.member?.full_name ?? "—"}</div>
           <div className="truncate text-xs text-muted">{conversation.subject}</div>
         </div>
         <div className="flex shrink-0 flex-wrap justify-end gap-2">
@@ -332,10 +341,10 @@ function Thread({
                   }`}
                 >
                   {mine && m.sender_id !== staff.id && (
-                    <div className="mb-0.5 text-[11px] font-semibold text-gold">{t.concerns.leader}</div>
+                    <div className="mb-0.5 text-xs font-medium text-gold">{t.concerns.leader}</div>
                   )}
                   <div className="whitespace-pre-wrap">{m.body}</div>
-                  <div className={`mt-0.5 text-right text-[11px] ${mine ? "text-white/65" : "text-muted"}`}>
+                  <div className={`mt-0.5 text-right text-xs ${mine ? "text-white/65" : "text-muted"}`}>
                     {new Date(m.created_at).toLocaleTimeString(lang === "fr" ? "fr-FR" : "en-GB", {
                       hour: "2-digit",
                       minute: "2-digit",

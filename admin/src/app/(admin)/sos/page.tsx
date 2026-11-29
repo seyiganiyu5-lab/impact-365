@@ -1,10 +1,17 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { EyeOff, HeartHandshake, Lock, MessageSquareText, Phone } from "lucide-react";
+import {
+  EyeOff,
+  HandHeart,
+  HeartHandshake,
+  Lock,
+  MessageSquareText,
+  Phone,
+} from "lucide-react";
 import { supabase } from "@/lib/supabase/client";
 import { useI18n } from "@/lib/i18n";
-import { Avatar, Chip, Empty, Loading, PageHeader, SOS_EMOJI, Segmented, formatRelative } from "@/components/ui";
+import { Avatar, Chip, Empty, Loading, PageHeader, SOS_ICON, Segmented, formatRelative } from "@/components/ui";
 
 type Status = "open" | "in_progress" | "resolved";
 type Category = "prayer" | "financial" | "health" | "emotional" | "studies_work" | "other";
@@ -75,7 +82,7 @@ export default function SosPage() {
       {rows === null ? (
         <Loading />
       ) : rows.length === 0 ? (
-        <Empty emoji="🌿" />
+        <Empty icon={HandHeart} />
       ) : (
         <div className="grid grid-cols-1 gap-5 xl:grid-cols-2">
           {rows.map((r) => (
@@ -107,16 +114,17 @@ function SosCard({
     setTimeout(() => setSaved(false), 2000);
   }
 
+  const CategoryIcon = SOS_ICON[r.category] ?? SOS_ICON.other;
   return (
     <article className="card flex flex-col gap-4 p-5">
       {/* Category + status */}
       <div className="flex items-start gap-3">
-        <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-lavender text-2xl">
-          {SOS_EMOJI[r.category] ?? "✨"}
+        <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-lavender text-purple">
+          <CategoryIcon className="h-5 w-5" strokeWidth={1.75} />
         </span>
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-center gap-2">
-            <h3 className="font-bold text-purple">{t.sos.categories[r.category]}</h3>
+            <h3 className="font-semibold text-purple">{t.sos.categories[r.category]}</h3>
             <Chip tone={STATUS_TONE[r.status]}>{t.sos.status[r.status]}</Chip>
           </div>
           <div className="mt-1 flex flex-wrap gap-1.5">
@@ -153,7 +161,7 @@ function SosCard({
 
       {/* Offers of help */}
       <div>
-        <div className="mb-2 flex items-center gap-1.5 text-xs font-bold uppercase tracking-wide text-muted">
+        <div className="mb-2 flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-muted">
           <HeartHandshake className="h-4 w-4 text-gold" /> {t.sos.offers} · {r.help_offers.length}
         </div>
         {r.help_offers.length === 0 ? (

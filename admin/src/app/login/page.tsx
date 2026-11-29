@@ -77,7 +77,7 @@ export default function LoginPage() {
   }
 
   return (
-    <main className="flex min-h-screen items-center justify-center bg-gradient-to-b from-purple-dark via-[#7a4e8c] to-gold p-4">
+    <main className="flex min-h-screen items-center justify-center bg-purple p-4">
       <div className="w-full max-w-md">
         <div className="mb-8 flex items-center justify-between">
           <Logo light />
@@ -85,7 +85,7 @@ export default function LoginPage() {
         </div>
         <form onSubmit={onSubmit} className="card space-y-4 p-7">
           <div>
-            <h1 className="text-2xl font-extrabold text-purple">{t.login.title}</h1>
+            <h1 className="text-2xl font-bold text-purple">{t.login.title}</h1>
             <p className="mt-1 text-sm text-muted">{t.login.subtitle}</p>
           </div>
           <div>

@@ -1,7 +1,10 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Megaphone, Trash2 } from "lucide-react";
+import {
+  Megaphone,
+  Trash2,
+} from "lucide-react";
 import { supabase } from "@/lib/supabase/client";
 import { useStaff } from "@/lib/staff";
 import { CONTENT_LANGS, useI18n, type ContentLang } from "@/lib/i18n";
@@ -69,7 +72,7 @@ export default function AnnouncementsPage() {
       <PageHeader title={t.announcements.title} subtitle={t.announcements.subtitle} />
       <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-[400px_1fr]">
         <form onSubmit={publish} className="card space-y-4 p-5 lg:sticky lg:top-6">
-          <h2 className="flex items-center gap-2 font-bold text-purple">
+          <h2 className="flex items-center gap-2 font-semibold text-purple">
             <Megaphone className="h-5 w-5 text-gold" /> {t.announcements.newAnnouncement}
           </h2>
           <div>
@@ -92,12 +95,12 @@ export default function AnnouncementsPage() {
 
           {/* Same look as the "Notifications" tab of the app */}
           <div>
-            <div className="mb-2 text-xs font-bold uppercase tracking-wide text-muted">{t.ui.preview}</div>
+            <div className="mb-2 text-xs font-semibold uppercase tracking-wider text-muted">{t.ui.preview}</div>
             <div className="rounded-2xl bg-cream p-3">
               <div className="flex gap-3 rounded-2xl border border-line bg-white p-3.5">
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-lavender text-lg">📣</span>
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-lavender text-purple"><Megaphone className="h-5 w-5" strokeWidth={1.75} /></span>
                 <div className="min-w-0">
-                  <div className={`font-bold ${title.trim() ? "text-ink" : "text-muted/60"}`}>
+                  <div className={`font-semibold ${title.trim() ? "text-ink" : "text-muted/60"}`}>
                     {title.trim() || t.ui.previewTitle}
                   </div>
                   <p className={`mt-0.5 whitespace-pre-wrap text-sm ${body.trim() ? "text-muted" : "text-muted/50"}`}>
@@ -118,14 +121,14 @@ export default function AnnouncementsPage() {
           {rows === null ? (
             <Loading />
           ) : rows.length === 0 ? (
-            <Empty emoji="📣" />
+            <Empty icon={Megaphone} />
           ) : (
             rows.map((a) => (
               <article key={a.id} className="card flex gap-4 p-5">
-                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-lavender text-xl">📣</span>
+                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-lavender text-purple"><Megaphone className="h-5 w-5" strokeWidth={1.75} /></span>
                 <div className="min-w-0 flex-1">
                   <div className="flex flex-wrap items-center gap-2">
-                    <h3 className="font-bold text-ink">{a.title}</h3>
+                    <h3 className="font-semibold text-ink">{a.title}</h3>
                     <Chip tone={a.lang ? "purple" : "gold"}>{a.lang ? t.langs[a.lang] : t.announcements.everyone}</Chip>
                   </div>
                   <p className="mt-1 whitespace-pre-wrap text-sm leading-relaxed text-muted">{a.body}</p>

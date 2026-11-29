@@ -2,7 +2,10 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { Plus } from "lucide-react";
+import {
+  Plus,
+  Target,
+} from "lucide-react";
 import { supabase } from "@/lib/supabase/client";
 import { CONTENT_LANGS, useI18n } from "@/lib/i18n";
 import { Chip, Empty, Loading, PageHeader, formatDate, todayISO } from "@/components/ui";
@@ -44,7 +47,7 @@ export default function ChallengesPage() {
       {rows === null ? (
         <Loading />
       ) : rows.length === 0 ? (
-        <Empty emoji="🎯" />
+        <Empty icon={Target} />
       ) : (
         <div className="space-y-3">
           {rows.map((r) => {
@@ -60,7 +63,7 @@ export default function ChallengesPage() {
                   isToday ? "ring-2 ring-gold" : ""
                 }`}
               >
-                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-lavender text-2xl">🎯</span>
+                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-lavender text-purple"><Target className="h-5 w-5" strokeWidth={1.75} /></span>
                 <div className="min-w-0 flex-1">
                   <div className="flex flex-wrap items-center gap-2 text-xs font-semibold text-[#9a7a17]">
                     <span className="first-letter:uppercase">{formatDate(r.challenge_date, lang)}</span>
@@ -74,7 +77,7 @@ export default function ChallengesPage() {
                       <span
                         key={l}
                         title={t.langs[l]}
-                        className={`rounded-md px-1.5 py-0.5 text-[10px] font-bold ${
+                        className={`rounded-md px-1.5 py-0.5 text-xs font-medium ${
                           r.challenge_translations.some((x) => x.lang === l)
                             ? "bg-purple text-white"
                             : "bg-white text-muted/60 ring-1 ring-line"
