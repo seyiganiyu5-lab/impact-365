@@ -134,6 +134,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
             backgroundColor: AppColors.gold,
             onRefresh: _refresh,
             child: AsyncView<HomeData>(
+              skeleton: const HomeSkeleton(),
               future: _future,
               onRetry: _refresh,
               onDark: true,
@@ -257,21 +258,21 @@ class HomeBody extends StatelessWidget {
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
                         _TodayCard(
-                          emoji: '📖',
+                          icon: Icons.menu_book_outlined,
                           label: labels[0],
                           style: style,
                           onTap: () => context.go('/word'),
                         ),
                         const SizedBox(width: _TodayCard.gap),
                         _TodayCard(
-                          emoji: '🙏',
+                          icon: Icons.volunteer_activism_outlined,
                           label: labels[1],
                           style: style,
                           onTap: () => context.go('/prayer'),
                         ),
                         const SizedBox(width: _TodayCard.gap),
                         _TodayCard(
-                          emoji: '🤝',
+                          icon: Icons.handshake_outlined,
                           label: labels[2],
                           style: style,
                           onTap: () => context.go('/impact'),
@@ -319,14 +320,10 @@ class _HomeLogo extends StatelessWidget {
             children: [
               Text(
                 'IMPACT-365',
-                style: AppText.headline.copyWith(
-                  color: Colors.white,
-                  fontSize: 26,
-                  letterSpacing: 0.5,
-                ),
+                style: AppText.headline.copyWith(color: Colors.white),
               ),
               Text(
-                '— ${context.l10n.appTagline} —',
+                context.l10n.appTagline,
                 style: AppText.bodySmall.copyWith(color: AppColors.gold),
               ),
             ],
@@ -550,19 +547,9 @@ class _DevotionHeroState extends State<_DevotionHero> {
     const fallback = AssetImage('assets/images/home_hero.jpg');
 
     return Container(
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(28),
-        border: Border.all(color: Colors.white.withValues(alpha: 0.35)),
-        boxShadow: const [
-          BoxShadow(
-            color: Color(0x26000000),
-            blurRadius: 18,
-            offset: Offset(0, 6),
-          ),
-        ],
-      ),
+      decoration: BoxDecoration(borderRadius: BorderRadius.circular(20)),
       child: ClipRRect(
-        borderRadius: BorderRadius.circular(27),
+        borderRadius: BorderRadius.circular(20),
         child: AspectRatio(
           // Same shape as the photo, so it is shown whole (not zoomed).
           aspectRatio: _DevotionHeroState.photoAspect,
@@ -752,8 +739,6 @@ class _StartButton extends StatelessWidget {
     return Material(
       color: AppColors.gold,
       borderRadius: BorderRadius.circular(12),
-      elevation: 3,
-      shadowColor: const Color(0x66000000),
       child: InkWell(
         borderRadius: BorderRadius.circular(12),
         onTap: onPressed,
@@ -775,11 +760,7 @@ class _StartButton extends StatelessWidget {
                   label,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: AppText.labelSmall.copyWith(
-                    color: Colors.white,
-                    fontSize: 12,
-                    letterSpacing: 0.4,
-                  ),
+                  style: AppText.labelMedium.copyWith(color: Colors.white),
                 ),
               ),
               const SizedBox(width: 2),
@@ -816,13 +797,7 @@ class _GlassChip extends StatelessWidget {
         children: [
           Icon(icon, size: 16, color: AppColors.gold),
           const SizedBox(width: 6),
-          Text(
-            label,
-            style: AppText.labelSmall.copyWith(
-              color: Colors.white,
-              fontSize: 12,
-            ),
-          ),
+          Text(label, style: AppText.labelMedium.copyWith(color: Colors.white)),
         ],
       ),
     );
@@ -867,9 +842,8 @@ class _FaithJourneyCard extends StatelessWidget {
                   children: [
                     Text(
                       '$active/7',
-                      style: AppText.titleMedium.copyWith(
+                      style: AppText.titleSmall.copyWith(
                         color: Colors.white,
-                        fontSize: 17,
                         height: 1.1,
                       ),
                     ),
@@ -905,11 +879,7 @@ class _FaithJourneyCard extends StatelessWidget {
                   l.homeFaithJourneyText,
                   maxLines: 3,
                   overflow: TextOverflow.ellipsis,
-                  style: AppText.caption.copyWith(
-                    color: Colors.white70,
-                    fontSize: 11,
-                    height: 1.3,
-                  ),
+                  style: AppText.caption.copyWith(color: Colors.white70),
                 ),
               ],
             ),
@@ -986,7 +956,7 @@ class _DayBar extends StatelessWidget {
         const SizedBox(height: 4),
         Text(
           letter,
-          style: (isToday ? AppText.labelSmall : AppText.caption).copyWith(
+          style: AppText.caption.copyWith(
             color: isToday ? AppColors.gold : Colors.white60,
             fontSize: 10,
           ),
@@ -1042,13 +1012,13 @@ class _WeekRingPainter extends CustomPainter {
 
 class _TodayCard extends StatelessWidget {
   const _TodayCard({
-    required this.emoji,
+    required this.icon,
     required this.label,
     required this.style,
     required this.onTap,
   });
 
-  final String emoji;
+  final IconData icon;
   final String label;
   final TextStyle style;
   final VoidCallback onTap;
@@ -1092,21 +1062,25 @@ class _TodayCard extends StatelessWidget {
     return Expanded(
       child: Material(
         color: AppColors.warmWhite,
-        borderRadius: BorderRadius.circular(18),
-        elevation: 2,
-        shadowColor: const Color(0x33000000),
+        borderRadius: BorderRadius.circular(16),
         child: InkWell(
-          borderRadius: BorderRadius.circular(18),
+          borderRadius: BorderRadius.circular(16),
           onTap: onTap,
           child: Padding(
-            padding: const EdgeInsets.fromLTRB(10, 14, 6, 10),
+            padding: const EdgeInsets.fromLTRB(10, 12, 6, 12),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Center(
-                  child: Text(emoji, style: const TextStyle(fontSize: 40)),
+                Container(
+                  width: 40,
+                  height: 40,
+                  decoration: BoxDecoration(
+                    color: AppColors.lavender,
+                    borderRadius: BorderRadius.circular(12),
+                  ),
+                  child: Icon(icon, size: 20, color: AppColors.deepPurple),
                 ),
-                const SizedBox(height: 14),
+                const SizedBox(height: 16),
                 Row(
                   children: [
                     Expanded(
@@ -1119,8 +1093,8 @@ class _TodayCard extends StatelessWidget {
                     ),
                     const SizedBox(width: 3),
                     const Icon(
-                      Icons.arrow_circle_right_outlined,
-                      color: AppColors.gold,
+                      Icons.chevron_right_rounded,
+                      color: AppColors.muted,
                       size: 16,
                     ),
                   ],
@@ -1128,6 +1102,37 @@ class _TodayCard extends StatelessWidget {
               ],
             ),
           ),
+        ),
+      ),
+    );
+  }
+}
+
+/// Home while it loads, on the purple background.
+class HomeSkeleton extends StatelessWidget {
+  const HomeSkeleton({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return const Skeleton(
+      onDark: true,
+      child: Padding(
+        padding: EdgeInsets.fromLTRB(20, 12, 20, 0),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            SkeletonBox(width: 64, height: 36, radius: 18),
+            SizedBox(height: 16),
+            Center(child: SkeletonBox(width: 200, height: 60, radius: 16)),
+            SizedBox(height: 28),
+            SkeletonBox.line(width: 120),
+            SizedBox(height: 12),
+            SkeletonBox.line(width: 260, height: 22),
+            SizedBox(height: 28),
+            SkeletonBox(height: 180, radius: 20),
+            SizedBox(height: 16),
+            SkeletonBox(height: 92, radius: 20),
+          ],
         ),
       ),
     );

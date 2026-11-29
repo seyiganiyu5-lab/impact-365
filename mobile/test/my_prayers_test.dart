@@ -166,17 +166,17 @@ void main() {
       app('fr', body(onAnswered: (id, t) async => done = '$id:$t')),
     );
     await tester.pumpAndSettle();
-    await tester.tap(find.text('✨ Dieu a exaucé !').first);
+    await tester.tap(find.text('Dieu a exaucé !').first);
     await tester.pumpAndSettle();
-    expect(find.text('Gloire à Dieu ! 🙌'), findsOneWidget);
+    expect(find.text('Gloire à Dieu !'), findsOneWidget);
     await tester.enterText(find.byType(TextField), 'Embauché lundi !');
-    await tester.tap(find.widgetWithText(FilledButton, '✨ Dieu a exaucé !'));
+    await tester.tap(find.widgetWithText(FilledButton, 'Dieu a exaucé !'));
     await tester.pumpAndSettle();
     expect(done, 'p1:Embauché lundi !');
     // Now on the "Exaucées" tab, with the testimony.
     expect(find.text('Un nouveau travail'), findsOneWidget);
     expect(find.text('Embauché lundi !'), findsOneWidget);
-    expect(find.text('Ajoutée à tes prières exaucées ✨'), findsOneWidget);
+    expect(find.text('Ajoutée à tes prières exaucées'), findsOneWidget);
   });
 
   testWidgets('delete asks first, then removes', (tester) async {

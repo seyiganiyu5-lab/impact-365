@@ -71,11 +71,11 @@ class _NewConversationScreenState extends State<NewConversationScreen> {
   Widget build(BuildContext context) {
     final l = context.l10n;
     final topics = [
-      ('💬', l.topicAdvice),
-      ('🙏', l.topicPrayer),
-      ('🌧️', l.topicHard),
-      ('📖', l.topicFaith),
-      ('✨', l.topicTestimony),
+      l.topicAdvice,
+      l.topicPrayer,
+      l.topicHard,
+      l.topicFaith,
+      l.topicTestimony,
     ];
     final current = _subject.text.trim();
 
@@ -96,7 +96,7 @@ class _NewConversationScreenState extends State<NewConversationScreen> {
                     padding: const EdgeInsets.all(14),
                     decoration: BoxDecoration(
                       color: AppColors.deepPurple,
-                      borderRadius: BorderRadius.circular(18),
+                      borderRadius: BorderRadius.circular(16),
                     ),
                     child: Row(
                       children: [
@@ -155,9 +155,9 @@ class _NewConversationScreenState extends State<NewConversationScreen> {
                     spacing: 8,
                     runSpacing: 8,
                     children: [
-                      for (final (emoji, label) in topics)
+                      for (final label in topics)
                         _TopicChip(
-                          label: '$emoji $label',
+                          label: label,
                           selected: current == label,
                           onTap: () {
                             _subject.text = label;
@@ -171,7 +171,7 @@ class _NewConversationScreenState extends State<NewConversationScreen> {
                         ),
                     ],
                   ),
-                  const SizedBox(height: 22),
+                  const SizedBox(height: 24),
                   _Label(l.chatSubject),
                   const SizedBox(height: 8),
                   TextField(
@@ -206,7 +206,7 @@ class _NewConversationScreenState extends State<NewConversationScreen> {
                   ),
                   const SizedBox(height: 16),
                   SizedBox(
-                    height: 56,
+                    height: 52,
                     child: FilledButton.icon(
                       onPressed: _sending ? null : _send,
                       style: FilledButton.styleFrom(
@@ -220,14 +220,7 @@ class _NewConversationScreenState extends State<NewConversationScreen> {
                         ),
                       ),
                       icon: _sending
-                          ? const SizedBox(
-                              width: 20,
-                              height: 20,
-                              child: CircularProgressIndicator(
-                                strokeWidth: 2.2,
-                                color: Colors.white,
-                              ),
-                            )
+                          ? const ButtonBusy()
                           : const Icon(Icons.send_rounded, size: 20),
                       label: Text(l.chatStart, style: AppText.labelLarge),
                     ),
@@ -283,8 +276,7 @@ class _TopicChip extends StatelessWidget {
           padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 9),
           child: Text(
             label,
-            style: AppText.labelSmall.copyWith(
-              fontSize: 12.5,
+            style: AppText.labelMedium.copyWith(
               color: selected ? Colors.white : AppColors.ink,
             ),
           ),

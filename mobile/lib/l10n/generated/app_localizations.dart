@@ -247,7 +247,7 @@ abstract class AppLocalizations {
   /// No description provided for @homeStartDevotion.
   ///
   /// In en, this message translates to:
-  /// **'START MY DEVOTION'**
+  /// **'Start my devotion'**
   String get homeStartDevotion;
 
   /// No description provided for @homeThemeOfDay.
@@ -337,31 +337,31 @@ abstract class AppLocalizations {
   /// No description provided for @devotionTitle.
   ///
   /// In en, this message translates to:
-  /// **'5 MINUTES WITH GOD'**
+  /// **'5 minutes with God'**
   String get devotionTitle;
 
   /// No description provided for @devotionGodSays.
   ///
   /// In en, this message translates to:
-  /// **'WHAT GOD SAYS'**
+  /// **'What God says'**
   String get devotionGodSays;
 
   /// No description provided for @devotionIUnderstand.
   ///
   /// In en, this message translates to:
-  /// **'WHAT I UNDERSTAND'**
+  /// **'What I understand'**
   String get devotionIUnderstand;
 
   /// No description provided for @devotionIDo.
   ///
   /// In en, this message translates to:
-  /// **'WHAT I DO'**
+  /// **'What I do'**
   String get devotionIDo;
 
   /// No description provided for @devotionDone.
   ///
   /// In en, this message translates to:
-  /// **'I UNDERSTOOD'**
+  /// **'I understood'**
   String get devotionDone;
 
   /// No description provided for @devotionCompleted.
@@ -373,13 +373,13 @@ abstract class AppLocalizations {
   /// No description provided for @devotionListen.
   ///
   /// In en, this message translates to:
-  /// **'LISTEN TO AUDIO'**
+  /// **'Listen to audio'**
   String get devotionListen;
 
   /// No description provided for @devotionPause.
   ///
   /// In en, this message translates to:
-  /// **'PAUSE AUDIO'**
+  /// **'Pause audio'**
   String get devotionPause;
 
   /// No description provided for @devotionQuestionTitle.
@@ -661,13 +661,13 @@ abstract class AppLocalizations {
   /// No description provided for @impactAccept.
   ///
   /// In en, this message translates to:
-  /// **'I TAKE THE CHALLENGE'**
+  /// **'I take the challenge'**
   String get impactAccept;
 
   /// No description provided for @impactDone.
   ///
   /// In en, this message translates to:
-  /// **'CHALLENGE COMPLETED'**
+  /// **'Challenge completed'**
   String get impactDone;
 
   /// No description provided for @impactWeek.
@@ -1669,7 +1669,7 @@ abstract class AppLocalizations {
   /// No description provided for @homeHello.
   ///
   /// In en, this message translates to:
-  /// **'Hello {name} 👋'**
+  /// **'Hello {name}'**
   String homeHello(String name);
 
   /// No description provided for @homeTagline.
@@ -1681,7 +1681,7 @@ abstract class AppLocalizations {
   /// No description provided for @homeReadAgain.
   ///
   /// In en, this message translates to:
-  /// **'READ MY DEVOTION AGAIN'**
+  /// **'Read my devotion again'**
   String get homeReadAgain;
 
   /// No description provided for @homeDevotionSoon.
@@ -1843,7 +1843,7 @@ abstract class AppLocalizations {
   /// No description provided for @devotionAudioSoon.
   ///
   /// In en, this message translates to:
-  /// **'AUDIO COMING SOON'**
+  /// **'Audio coming soon'**
   String get devotionAudioSoon;
 
   /// No description provided for @devotionMenuSave.
@@ -2131,7 +2131,7 @@ abstract class AppLocalizations {
   /// No description provided for @impactConfirmDone.
   ///
   /// In en, this message translates to:
-  /// **'IT\'S DONE!'**
+  /// **'It\'s done!'**
   String get impactConfirmDone;
 
   /// No description provided for @impactBravoTitle.
@@ -2257,7 +2257,7 @@ abstract class AppLocalizations {
   /// No description provided for @sosSentTitle.
   ///
   /// In en, this message translates to:
-  /// **'Request sent 🙏'**
+  /// **'Request sent'**
   String get sosSentTitle;
 
   /// No description provided for @sosSentText.
@@ -2455,7 +2455,7 @@ abstract class AppLocalizations {
   /// No description provided for @prayerAnsweredSheetTitle.
   ///
   /// In en, this message translates to:
-  /// **'Glory to God! 🙌'**
+  /// **'Glory to God!'**
   String get prayerAnsweredSheetTitle;
 
   /// No description provided for @prayerAnsweredSheetText.
@@ -2467,7 +2467,7 @@ abstract class AppLocalizations {
   /// No description provided for @prayerAnsweredDone.
   ///
   /// In en, this message translates to:
-  /// **'Added to your answered prayers ✨'**
+  /// **'Added to your answered prayers'**
   String get prayerAnsweredDone;
 
   /// No description provided for @prayerTitleRequired.

@@ -110,19 +110,9 @@ class _AddPrayerSheetState extends State<AddPrayerSheet> {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Row(
-              children: [
-                const Text('🙏', style: TextStyle(fontSize: 26)),
-                const SizedBox(width: 10),
-                Expanded(
-                  child: Text(
-                    l.prayerAdd,
-                    style: AppText.titleLarge.copyWith(
-                      color: AppColors.deepPurple,
-                    ),
-                  ),
-                ),
-              ],
+            Text(
+              l.prayerAdd,
+              style: AppText.titleLarge.copyWith(color: AppColors.deepPurple),
             ),
             const SizedBox(height: 16),
             TextField(
@@ -163,7 +153,7 @@ class _AddPrayerSheetState extends State<AddPrayerSheet> {
                 children: [
                   Expanded(
                     child: _ChoiceCard(
-                      emoji: '🔒',
+                      icon: Icons.lock_outline_rounded,
                       title: l.prayerOnlyMe,
                       subtitle: l.prayerOnlyMeSub,
                       selected: !_shared,
@@ -175,7 +165,7 @@ class _AddPrayerSheetState extends State<AddPrayerSheet> {
                   const SizedBox(width: 10),
                   Expanded(
                     child: _ChoiceCard(
-                      emoji: '🤝',
+                      icon: Icons.people_alt_outlined,
                       title: l.prayerWithCommunity,
                       subtitle: l.prayerWithCommunitySub,
                       selected: _shared,
@@ -206,7 +196,7 @@ class _AddPrayerSheetState extends State<AddPrayerSheet> {
             ],
             const SizedBox(height: 14),
             SizedBox(
-              height: 54,
+              height: 52,
               child: FilledButton.icon(
                 onPressed: _saving ? null : _save,
                 style: FilledButton.styleFrom(
@@ -220,14 +210,7 @@ class _AddPrayerSheetState extends State<AddPrayerSheet> {
                   ),
                 ),
                 icon: _saving
-                    ? const SizedBox(
-                        width: 20,
-                        height: 20,
-                        child: CircularProgressIndicator(
-                          strokeWidth: 2.2,
-                          color: Colors.white,
-                        ),
-                      )
+                    ? const ButtonBusy()
                     : const Icon(Icons.check_rounded, size: 22),
                 label: Text(l.commonSubmit, style: AppText.labelLarge),
               ),
@@ -241,14 +224,14 @@ class _AddPrayerSheetState extends State<AddPrayerSheet> {
 
 class _ChoiceCard extends StatelessWidget {
   const _ChoiceCard({
-    required this.emoji,
+    required this.icon,
     required this.title,
     required this.subtitle,
     required this.selected,
     required this.onTap,
   });
 
-  final String emoji;
+  final IconData icon;
   final String title;
   final String subtitle;
   final bool selected;
@@ -267,15 +250,18 @@ class _ChoiceCard extends StatelessWidget {
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(16),
             border: Border.all(
-              color: selected ? AppColors.gold : AppColors.border,
-              width: selected ? 1.5 : 1,
+              color: selected ? AppColors.deepPurple : AppColors.border,
             ),
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(emoji, style: const TextStyle(fontSize: 22)),
-              const SizedBox(height: 6),
+              Icon(
+                icon,
+                size: 20,
+                color: selected ? AppColors.gold : AppColors.deepPurple,
+              ),
+              const SizedBox(height: 8),
               Text(
                 title,
                 style: AppText.titleSmall.copyWith(

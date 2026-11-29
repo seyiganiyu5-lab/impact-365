@@ -39,7 +39,6 @@ class _WelcomeScreenState extends State<WelcomeScreen>
   @override
   Widget build(BuildContext context) {
     final l = context.l10n;
-    final size = MediaQuery.sizeOf(context);
 
     return Scaffold(
       // No text fields here: don't shrink when a keyboard is still closing
@@ -48,17 +47,6 @@ class _WelcomeScreenState extends State<WelcomeScreen>
       backgroundColor: AppColors.warmWhite,
       body: Stack(
         children: [
-          // Soft decorative circles (top-right and left), as in the design.
-          Positioned(
-            top: -size.width * 0.18,
-            right: -size.width * 0.16,
-            child: _Circle(diameter: size.width * 0.62),
-          ),
-          Positioned(
-            top: size.height * 0.16,
-            left: -size.width * 0.36,
-            child: _Circle(diameter: size.width * 0.62),
-          ),
           Column(
             children: [
               Expanded(
@@ -76,7 +64,7 @@ class _WelcomeScreenState extends State<WelcomeScreen>
                             scaleFrom: 0.8,
                             child: Container(
                               decoration: BoxDecoration(
-                                borderRadius: BorderRadius.circular(22),
+                                borderRadius: BorderRadius.circular(20),
                                 boxShadow: [
                                   BoxShadow(
                                     color: AppColors.deepPurple.withValues(
@@ -255,29 +243,11 @@ class _WelcomeButton extends StatelessWidget {
           backgroundColor: background,
           foregroundColor: foreground,
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(18),
+            borderRadius: BorderRadius.circular(16),
           ),
         ),
         // Style on the Text so it keeps the app font from the theme.
-        child: Text(label, style: AppText.labelLarge.copyWith(fontSize: 17)),
-      ),
-    );
-  }
-}
-
-class _Circle extends StatelessWidget {
-  const _Circle({required this.diameter});
-
-  final double diameter;
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      width: diameter,
-      height: diameter,
-      decoration: const BoxDecoration(
-        shape: BoxShape.circle,
-        color: Color(0xFFF3F1EB),
+        child: Text(label, style: AppText.labelLarge),
       ),
     );
   }

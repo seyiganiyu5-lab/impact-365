@@ -50,10 +50,10 @@ class CommunityPrayerCardState extends State<CommunityPrayerCard> {
     final l = context.l10n;
     final p = widget.prayer;
     return Container(
-      padding: const EdgeInsets.fromLTRB(16, 14, 12, 12),
+      padding: const EdgeInsets.fromLTRB(16, 16, 12, 12),
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(18),
+        borderRadius: BorderRadius.circular(16),
         border: Border.all(color: AppColors.border),
       ),
       child: Column(
@@ -81,7 +81,7 @@ class CommunityPrayerCardState extends State<CommunityPrayerCard> {
                         p.authorName!.trim().isEmpty
                             ? '?'
                             : p.authorName!.trim()[0].toUpperCase(),
-                        style: AppText.labelSmall.copyWith(
+                        style: AppText.caption.copyWith(
                           color: AppColors.deepPurple,
                         ),
                       ),
@@ -101,7 +101,7 @@ class CommunityPrayerCardState extends State<CommunityPrayerCard> {
               ),
             ],
           ),
-          const SizedBox(height: 8),
+          const SizedBox(height: 12),
           Text(
             p.title,
             style: AppText.titleSmall.copyWith(color: AppColors.ink),
@@ -115,7 +115,7 @@ class CommunityPrayerCardState extends State<CommunityPrayerCard> {
               style: AppText.bodySmall.copyWith(color: AppColors.muted),
             ),
           ],
-          const SizedBox(height: 10),
+          const SizedBox(height: 12),
           Row(
             children: [
               Expanded(
@@ -159,16 +159,19 @@ class _PrayedButton extends StatelessWidget {
         customBorder: const StadiumBorder(),
         onTap: onTap,
         child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
+          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Text(prayed ? '🙏' : '🤲', style: const TextStyle(fontSize: 14)),
+              Icon(
+                prayed ? Icons.check_rounded : Icons.favorite_border_rounded,
+                size: 16,
+                color: prayed ? Colors.white : AppColors.deepPurple,
+              ),
               const SizedBox(width: 6),
               Text(
                 label,
-                style: AppText.labelSmall.copyWith(
-                  fontSize: 12,
+                style: AppText.labelMedium.copyWith(
                   color: prayed ? Colors.white : AppColors.deepPurple,
                 ),
               ),

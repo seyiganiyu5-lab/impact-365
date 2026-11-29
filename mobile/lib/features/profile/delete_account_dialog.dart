@@ -114,16 +114,7 @@ class _DeleteAccountDialogState extends State<_DeleteAccountDialog> {
         FilledButton(
           style: FilledButton.styleFrom(backgroundColor: AppColors.danger),
           onPressed: ready && !_busy ? _delete : null,
-          child: _busy
-              ? const SizedBox(
-                  width: 18,
-                  height: 18,
-                  child: CircularProgressIndicator(
-                    strokeWidth: 2,
-                    color: Colors.white,
-                  ),
-                )
-              : Text(l.deleteConfirm),
+          child: _busy ? const ButtonBusy() : Text(l.deleteConfirm),
         ),
       ],
     );

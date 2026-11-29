@@ -86,9 +86,9 @@ void main() {
     addTearDown(tester.view.reset);
     await tester.pumpWidget(impactApp('fr', sample(c: challenge())));
     await tester.pumpAndSettle();
-    expect(find.text('DÉFI DU JOUR'), findsOneWidget);
+    expect(find.text('Défi du jour'), findsOneWidget);
     expect(find.text('Galates 6:2'), findsOneWidget);
-    expect(find.text('JE RELÈVE LE DÉFI'), findsOneWidget);
+    expect(find.text('Je relève le défi'), findsOneWidget);
     expect(find.text('4'), findsOneWidget);
     expect(find.text('12'), findsOneWidget);
     expect(find.text('3/7'), findsOneWidget);
@@ -109,11 +109,11 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
-    await tester.tap(find.text('JE RELÈVE LE DÉFI'));
+    await tester.tap(find.text('Je relève le défi'));
     await tester.pumpAndSettle();
     expect(find.text('Défi relevé ?'), findsOneWidget);
     await tester.enterText(find.byType(TextField), 'Mon ami était ravi');
-    await tester.tap(find.text("C'EST FAIT !"));
+    await tester.tap(find.text("C'est fait !"));
     await tester.pumpAndSettle();
     expect(savedNote, 'Mon ami était ravi');
     expect(find.text('Bravo !'), findsOneWidget);
@@ -127,6 +127,6 @@ void main() {
     await tester.pumpAndSettle();
     final button = tester.widget<FilledButton>(find.byType(FilledButton));
     expect(button.onPressed, isNull);
-    expect(find.text('DÉFI RELEVÉ'), findsOneWidget);
+    expect(find.text('Défi relevé'), findsOneWidget);
   });
 }

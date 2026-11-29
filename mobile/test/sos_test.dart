@@ -184,7 +184,7 @@ void main() {
       'anonymous': true,
       'leadersOnly': true,
     });
-    expect(find.text('Demande envoyée 🙏'), findsOneWidget);
+    expect(find.text('Demande envoyée'), findsOneWidget);
     await tester.tap(find.text('Voir mes demandes'));
     await tester.pumpAndSettle();
     expect(find.text('PAGE /sos/mine'), findsOneWidget);
@@ -206,7 +206,7 @@ void main() {
     );
     await tester.pumpAndSettle();
     expect(find.textContaining('loyer'), findsOneWidget);
-    await tester.tap(find.text('🩺 Santé'));
+    await tester.tap(find.text('Santé').first);
     await tester.pumpAndSettle();
     expect(find.textContaining('loyer'), findsNothing);
 

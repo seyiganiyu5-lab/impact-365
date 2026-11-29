@@ -49,6 +49,7 @@ class _MyPrayersScreenState extends State<MyPrayersScreen> {
       backgroundColor: AppColors.warmWhite,
       body: SafeArea(
         child: AsyncView<MyPrayersData>(
+          skeleton: const SkeletonList(header: false, count: 3),
           future: _future,
           onRetry: _refresh,
           builder: (context, data) => MyPrayersBody(
@@ -163,7 +164,7 @@ class _MyPrayersBodyState extends State<MyPrayersBody> {
       context: context,
       builder: (ctx) => AlertDialog(
         backgroundColor: AppColors.warmWhite,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
         title: Text(
           l.prayerDeleteConfirm,
           style: AppText.titleMedium.copyWith(color: AppColors.deepPurple),
@@ -247,7 +248,7 @@ class _MyPrayersBodyState extends State<MyPrayersBody> {
           padding: const EdgeInsets.fromLTRB(20, 4, 20, 12),
           child: SizedBox(
             width: double.infinity,
-            height: 54,
+            height: 52,
             child: FilledButton.icon(
               onPressed: _add,
               style: FilledButton.styleFrom(
@@ -280,18 +281,10 @@ class _Empty extends StatelessWidget {
       padding: const EdgeInsets.fromLTRB(32, 56, 32, 24),
       children: [
         Center(
-          child: Container(
-            width: 84,
-            height: 84,
-            alignment: Alignment.center,
-            decoration: const BoxDecoration(
-              color: AppColors.lavender,
-              shape: BoxShape.circle,
-            ),
-            child: Text(
-              answered ? '✨' : '🕊️',
-              style: const TextStyle(fontSize: 38),
-            ),
+          child: EmptyIcon(
+            answered
+                ? Icons.check_circle_outline_rounded
+                : Icons.volunteer_activism_outlined,
           ),
         ),
         const SizedBox(height: 16),
@@ -382,8 +375,6 @@ class _VisibilityChip extends StatelessWidget {
           Text(
             shared ? l.prayerSharedChip : l.prayerPrivate,
             style: AppText.caption.copyWith(
-              fontSize: 11,
-              fontWeight: FontWeight.w600,
               color: shared ? AppColors.deepPurple : AppColors.goldDark,
             ),
           ),
@@ -412,7 +403,7 @@ class _OngoingCard extends StatelessWidget {
       padding: const EdgeInsets.fromLTRB(16, 14, 10, 14),
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(18),
+        borderRadius: BorderRadius.circular(16),
         border: Border.all(color: AppColors.border),
       ),
       child: Column(
@@ -429,9 +420,9 @@ class _OngoingCard extends StatelessWidget {
                   shape: BoxShape.circle,
                 ),
                 child: const Icon(
-                  Icons.local_fire_department_rounded,
+                  Icons.volunteer_activism_outlined,
                   color: AppColors.deepPurple,
-                  size: 20,
+                  size: 18,
                 ),
               ),
               const SizedBox(width: 12),
@@ -486,13 +477,12 @@ class _OngoingCard extends StatelessWidget {
                 onPressed: onAnswered,
                 style: OutlinedButton.styleFrom(
                   foregroundColor: AppColors.goldDark,
-                  side: const BorderSide(color: AppColors.gold, width: 1.3),
-                  shape: const StadiumBorder(),
+                  side: const BorderSide(color: AppColors.gold),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(12),
+                  ),
                 ),
-                child: Text(
-                  '✨ ${l.prayerMarkAnswered}',
-                  style: AppText.labelMedium,
-                ),
+                child: Text(l.prayerMarkAnswered, style: AppText.labelMedium),
               ),
             ),
           ),
@@ -517,8 +507,8 @@ class _AnsweredCard extends StatelessWidget {
       padding: const EdgeInsets.fromLTRB(16, 14, 10, 14),
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(18),
-        border: Border.all(color: AppColors.gold.withValues(alpha: 0.55)),
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: AppColors.border),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -557,7 +547,6 @@ class _AnsweredCard extends StatelessWidget {
                       ),
                       style: AppText.caption.copyWith(
                         color: AppColors.goldDark,
-                        fontWeight: FontWeight.w600,
                       ),
                     ),
                   ],
@@ -592,18 +581,13 @@ class _AnsweredCard extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    '✨ ${l.prayerTestimonyLabel}',
-                    style: AppText.labelSmall.copyWith(
-                      color: AppColors.goldDark,
-                    ),
+                    l.prayerTestimonyLabel,
+                    style: AppText.caption.copyWith(color: AppColors.goldDark),
                   ),
                   const SizedBox(height: 4),
                   Text(
                     p.testimony!,
-                    style: AppText.bodyMedium.copyWith(
-                      color: AppColors.ink,
-                      fontStyle: FontStyle.italic,
-                    ),
+                    style: AppText.bodyMedium.copyWith(color: AppColors.ink),
                   ),
                 ],
               ),
@@ -652,14 +636,17 @@ class _AnsweredSheetState extends State<_AnsweredSheet> {
           children: [
             Center(
               child: Container(
-                width: 68,
-                height: 68,
-                alignment: Alignment.center,
+                width: 64,
+                height: 64,
                 decoration: BoxDecoration(
-                  color: AppColors.gold.withValues(alpha: 0.18),
+                  color: AppColors.gold.withValues(alpha: 0.16),
                   shape: BoxShape.circle,
                 ),
-                child: const Text('🙌', style: TextStyle(fontSize: 32)),
+                child: const Icon(
+                  Icons.check_rounded,
+                  color: AppColors.goldDark,
+                  size: 30,
+                ),
               ),
             ),
             const SizedBox(height: 12),
@@ -684,7 +671,7 @@ class _AnsweredSheetState extends State<_AnsweredSheet> {
               child: Text(
                 widget.prayer.title,
                 textAlign: TextAlign.center,
-                style: AppText.bodyStrong.copyWith(color: AppColors.deepPurple),
+                style: AppText.titleSmall.copyWith(color: AppColors.deepPurple),
               ),
             ),
             const SizedBox(height: 14),
@@ -698,7 +685,7 @@ class _AnsweredSheetState extends State<_AnsweredSheet> {
             ),
             const SizedBox(height: 10),
             SizedBox(
-              height: 54,
+              height: 52,
               child: FilledButton(
                 onPressed: () => Navigator.pop(context, _testimony.text),
                 style: FilledButton.styleFrom(
@@ -708,10 +695,7 @@ class _AnsweredSheetState extends State<_AnsweredSheet> {
                     borderRadius: BorderRadius.circular(16),
                   ),
                 ),
-                child: Text(
-                  '✨ ${l.prayerMarkAnswered}',
-                  style: AppText.labelLarge,
-                ),
+                child: Text(l.prayerMarkAnswered, style: AppText.labelLarge),
               ),
             ),
           ],

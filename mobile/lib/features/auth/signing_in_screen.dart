@@ -89,14 +89,7 @@ class _SigningInScreenState extends State<SigningInScreen>
               children: [
                 const BrandMark(size: 64),
                 const SizedBox(height: 28),
-                const SizedBox(
-                  width: 28,
-                  height: 28,
-                  child: CircularProgressIndicator(
-                    strokeWidth: 2.6,
-                    color: AppColors.deepPurple,
-                  ),
-                ),
+                const ButtonBusy(onDark: false),
                 const SizedBox(height: 20),
                 Text(
                   l.authSigningIn,

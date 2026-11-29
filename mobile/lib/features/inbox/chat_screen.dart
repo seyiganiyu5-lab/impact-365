@@ -123,7 +123,7 @@ class _ChatViewState extends State<ChatView> {
             const Divider(height: 1, color: AppColors.border),
             Expanded(
               child: msgs == null
-                  ? const Center(child: CircularProgressIndicator())
+                  ? const ChatSkeleton()
                   : _MessageList(messages: msgs, myId: widget.myId),
             ),
             if (!widget.isOpen)
@@ -316,10 +316,7 @@ class _DaySeparator extends StatelessWidget {
         ),
         child: Text(
           label,
-          style: AppText.caption.copyWith(
-            color: AppColors.deepPurple,
-            fontWeight: FontWeight.w600,
-          ),
+          style: AppText.caption.copyWith(color: AppColors.deepPurple),
         ),
       ),
     );
@@ -375,9 +372,7 @@ class _Bubble extends StatelessWidget {
                   padding: const EdgeInsets.only(bottom: 3),
                   child: Text(
                     context.l10n.chatLeader,
-                    style: AppText.labelSmall.copyWith(
-                      color: AppColors.goldDark,
-                    ),
+                    style: AppText.caption.copyWith(color: AppColors.goldDark),
                   ),
                 ),
               Text(
@@ -393,7 +388,6 @@ class _Bubble extends StatelessWidget {
                 child: Text(
                   time,
                   style: AppText.caption.copyWith(
-                    fontSize: 11,
                     color: mine ? Colors.white70 : AppColors.muted,
                   ),
                 ),
@@ -446,15 +440,15 @@ class _Composer extends StatelessWidget {
                   vertical: 13,
                 ),
                 border: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(24),
+                  borderRadius: BorderRadius.circular(20),
                   borderSide: const BorderSide(color: AppColors.border),
                 ),
                 enabledBorder: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(24),
+                  borderRadius: BorderRadius.circular(20),
                   borderSide: const BorderSide(color: AppColors.border),
                 ),
                 focusedBorder: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(24),
+                  borderRadius: BorderRadius.circular(20),
                   borderSide: const BorderSide(color: AppColors.deepPurple),
                 ),
               ),
@@ -474,14 +468,7 @@ class _Composer extends StatelessWidget {
                 height: 48,
                 child: Center(
                   child: sending
-                      ? const SizedBox(
-                          width: 20,
-                          height: 20,
-                          child: CircularProgressIndicator(
-                            strokeWidth: 2.2,
-                            color: Colors.white,
-                          ),
-                        )
+                      ? const ButtonBusy()
                       : Icon(
                           Icons.send_rounded,
                           color: Colors.white,
@@ -492,6 +479,39 @@ class _Composer extends StatelessWidget {
               ),
             ),
           ),
+        ],
+      ),
+    );
+  }
+}
+
+/// Messages while the conversation loads: bubbles on both sides.
+class ChatSkeleton extends StatelessWidget {
+  const ChatSkeleton({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    Widget bubble(double widthFactor, {required bool mine, double h = 52}) =>
+        Align(
+          alignment: mine ? Alignment.centerRight : Alignment.centerLeft,
+          child: FractionallySizedBox(
+            widthFactor: widthFactor,
+            child: SkeletonBox(height: h, radius: 16),
+          ),
+        );
+    return Skeleton(
+      child: ListView(
+        reverse: true,
+        physics: const NeverScrollableScrollPhysics(),
+        padding: const EdgeInsets.fromLTRB(16, 16, 16, 16),
+        children: [
+          bubble(0.55, mine: true),
+          const SizedBox(height: 12),
+          bubble(0.7, mine: false, h: 72),
+          const SizedBox(height: 12),
+          bubble(0.6, mine: true),
+          const SizedBox(height: 24),
+          const Center(child: SkeletonBox(width: 64, height: 20, radius: 10)),
         ],
       ),
     );

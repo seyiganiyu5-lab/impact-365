@@ -95,7 +95,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get homeVerseOfDay => 'Verse of the day';
 
   @override
-  String get homeStartDevotion => 'START MY DEVOTION';
+  String get homeStartDevotion => 'Start my devotion';
 
   @override
   String get homeThemeOfDay => 'Theme of the day';
@@ -142,28 +142,28 @@ class AppLocalizationsEn extends AppLocalizations {
   String get slotNight => 'Night';
 
   @override
-  String get devotionTitle => '5 MINUTES WITH GOD';
+  String get devotionTitle => '5 minutes with God';
 
   @override
-  String get devotionGodSays => 'WHAT GOD SAYS';
+  String get devotionGodSays => 'What God says';
 
   @override
-  String get devotionIUnderstand => 'WHAT I UNDERSTAND';
+  String get devotionIUnderstand => 'What I understand';
 
   @override
-  String get devotionIDo => 'WHAT I DO';
+  String get devotionIDo => 'What I do';
 
   @override
-  String get devotionDone => 'I UNDERSTOOD';
+  String get devotionDone => 'I understood';
 
   @override
   String get devotionCompleted => 'Completed';
 
   @override
-  String get devotionListen => 'LISTEN TO AUDIO';
+  String get devotionListen => 'Listen to audio';
 
   @override
-  String get devotionPause => 'PAUSE AUDIO';
+  String get devotionPause => 'Pause audio';
 
   @override
   String get devotionQuestionTitle => 'A question?';
@@ -316,10 +316,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get impactChallenge => 'Challenge of the day';
 
   @override
-  String get impactAccept => 'I TAKE THE CHALLENGE';
+  String get impactAccept => 'I take the challenge';
 
   @override
-  String get impactDone => 'CHALLENGE COMPLETED';
+  String get impactDone => 'Challenge completed';
 
   @override
   String get impactWeek => 'My progress this week';
@@ -870,14 +870,14 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String homeHello(String name) {
-    return 'Hello $name 👋';
+    return 'Hello $name';
   }
 
   @override
   String get homeTagline => 'A new day,\na new impact.';
 
   @override
-  String get homeReadAgain => 'READ MY DEVOTION AGAIN';
+  String get homeReadAgain => 'Read my devotion again';
 
   @override
   String get homeDevotionSoon => 'Devotion coming soon';
@@ -975,7 +975,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'Monday,Tuesday,Wednesday,Thursday,Friday,Saturday,Sunday';
 
   @override
-  String get devotionAudioSoon => 'AUDIO COMING SOON';
+  String get devotionAudioSoon => 'Audio coming soon';
 
   @override
   String get devotionMenuSave => 'Save this devotion';
@@ -1129,7 +1129,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get impactConfirmTitle => 'Challenge done?';
 
   @override
-  String get impactConfirmDone => 'IT\'S DONE!';
+  String get impactConfirmDone => 'It\'s done!';
 
   @override
   String get impactBravoTitle => 'Well done!';
@@ -1195,7 +1195,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get sosDescribeRequired => 'Write a few words about your need.';
 
   @override
-  String get sosSentTitle => 'Request sent 🙏';
+  String get sosSentTitle => 'Request sent';
 
   @override
   String get sosSentText =>
@@ -1299,14 +1299,14 @@ class AppLocalizationsEn extends AppLocalizations {
   String get prayerDeleteConfirm => 'Delete this prayer request?';
 
   @override
-  String get prayerAnsweredSheetTitle => 'Glory to God! 🙌';
+  String get prayerAnsweredSheetTitle => 'Glory to God!';
 
   @override
   String get prayerAnsweredSheetText =>
       'Tell what God has done. Your testimony will strengthen your faith.';
 
   @override
-  String get prayerAnsweredDone => 'Added to your answered prayers ✨';
+  String get prayerAnsweredDone => 'Added to your answered prayers';
 
   @override
   String get prayerTitleRequired => 'Write your prayer request.';

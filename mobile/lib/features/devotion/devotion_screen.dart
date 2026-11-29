@@ -53,6 +53,7 @@ class _DevotionScreenState extends State<DevotionScreen> {
       backgroundColor: AppColors.warmWhite,
       body: AsyncView<(Devotion?, bool)>(
         future: _future,
+        skeleton: const DevotionSkeleton(),
         builder: (context, result) {
           final (d, saved) = result;
           if (d == null) {
@@ -197,9 +198,9 @@ class _DevotionViewState extends State<DevotionView> {
   String _slotLabel(BuildContext context) {
     final l = context.l10n;
     return switch (d.slot) {
-      DevotionSlot.morning => '🌅  ${l.slotMorning}',
-      DevotionSlot.afternoon => '☀️  ${l.slotAfternoon}',
-      DevotionSlot.night => '🌙  ${l.slotNight}',
+      DevotionSlot.morning => l.slotMorning,
+      DevotionSlot.afternoon => l.slotAfternoon,
+      DevotionSlot.night => l.slotNight,
     };
   }
 
@@ -292,8 +293,6 @@ class _DevotionViewState extends State<DevotionView> {
                                     overflow: TextOverflow.ellipsis,
                                     style: AppText.headline.copyWith(
                                       color: Colors.white,
-                                      fontSize: 26,
-                                      height: 1.15,
                                       shadows: _textShadow,
                                     ),
                                   ),
@@ -303,7 +302,6 @@ class _DevotionViewState extends State<DevotionView> {
                                       d.verseReference,
                                       style: AppText.scriptureRef.copyWith(
                                         color: AppColors.gold,
-                                        fontSize: 15,
                                         shadows: _textShadow,
                                       ),
                                     ),
@@ -374,7 +372,7 @@ class _DevotionViewState extends State<DevotionView> {
                         const SizedBox(height: 22),
                         _UnderstoodButton(
                           label: _completed
-                              ? l.devotionCompleted.toUpperCase()
+                              ? l.devotionCompleted
                               : l.devotionDone,
                           done: _completed,
                           busy: _saving,
@@ -491,7 +489,7 @@ class _TopBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return SizedBox(
-      height: 56,
+      height: 52,
       child: Row(
         children: [
           const SizedBox(width: 10),
@@ -502,10 +500,7 @@ class _TopBar extends StatelessWidget {
               textAlign: TextAlign.center,
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
-              style: AppText.titleMedium.copyWith(
-                color: AppColors.deepPurple,
-                letterSpacing: 0.3,
-              ),
+              style: AppText.titleMedium.copyWith(color: AppColors.deepPurple),
             ),
           ),
           menu,
@@ -544,25 +539,13 @@ class _DateBadge extends StatelessWidget {
     final l = context.l10n;
     final day = l.weekdaysLong.split(',')[date.weekday - 1];
     final month = l.monthsShort.split(',')[date.month - 1].replaceAll('.', '');
-    final small = AppText.labelSmall.copyWith(
-      color: AppColors.gold,
-      fontSize: 11,
-      letterSpacing: 0.6,
-    );
+    final small = AppText.labelSmall.copyWith(color: AppColors.gold);
     return Container(
-      width: 74,
+      width: 72,
       padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 10),
       decoration: BoxDecoration(
         color: AppColors.deepPurple,
-        borderRadius: BorderRadius.circular(18),
-        border: Border.all(color: AppColors.gold, width: 1.5),
-        boxShadow: const [
-          BoxShadow(
-            color: Color(0x40000000),
-            blurRadius: 14,
-            offset: Offset(0, 6),
-          ),
-        ],
+        borderRadius: BorderRadius.circular(16),
       ),
       child: Column(
         mainAxisSize: MainAxisSize.min,
@@ -573,12 +556,7 @@ class _DateBadge extends StatelessWidget {
           ),
           Text(
             date.day.toString().padLeft(2, '0'),
-            style: AppText.display.copyWith(
-              color: AppColors.gold,
-              fontSize: 30,
-              fontWeight: FontWeight.w800,
-              height: 1.15,
-            ),
+            style: AppText.display.copyWith(color: Colors.white),
           ),
           Text(month.toUpperCase(), style: small),
         ],
@@ -587,7 +565,7 @@ class _DateBadge extends StatelessWidget {
   }
 }
 
-/// Small translucent label on the photo ("🌅 Matin").
+/// Small translucent label on the photo ("Matin").
 class _GlassChip extends StatelessWidget {
   const _GlassChip({required this.label});
 
@@ -603,12 +581,8 @@ class _GlassChip extends StatelessWidget {
         border: Border.all(color: Colors.white.withValues(alpha: 0.35)),
       ),
       child: Text(
-        label.toUpperCase(),
-        style: AppText.labelSmall.copyWith(
-          color: Colors.white,
-          fontSize: 11.5,
-          letterSpacing: 0.8,
-        ),
+        label,
+        style: AppText.labelMedium.copyWith(color: Colors.white),
       ),
     );
   }
@@ -624,46 +598,23 @@ class _VerseCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.fromLTRB(20, 16, 20, 18),
+      padding: const EdgeInsets.fromLTRB(20, 20, 20, 20),
       decoration: BoxDecoration(
         color: AppColors.beige,
-        borderRadius: BorderRadius.circular(22),
-        border: Border.all(color: AppColors.gold.withValues(alpha: 0.35)),
+        borderRadius: BorderRadius.circular(16),
+        border: const Border(left: BorderSide(color: AppColors.gold, width: 3)),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            '“',
-            style: AppText.scriptureLarge.copyWith(
-              color: AppColors.gold,
-              fontSize: 48,
-              height: 0.9,
-            ),
-          ),
-          Text(
             text,
-            style: AppText.scriptureLarge.copyWith(
-              color: AppColors.ink,
-              fontSize: 19,
-              height: 1.5,
-            ),
+            style: AppText.scriptureLarge.copyWith(color: AppColors.ink),
           ),
           const SizedBox(height: 12),
-          Row(
-            children: [
-              Container(width: 22, height: 2, color: AppColors.gold),
-              const SizedBox(width: 8),
-              Flexible(
-                child: Text(
-                  reference,
-                  style: AppText.scriptureRef.copyWith(
-                    color: AppColors.goldDark,
-                    fontSize: 14,
-                  ),
-                ),
-              ),
-            ],
+          Text(
+            reference,
+            style: AppText.scriptureRef.copyWith(color: AppColors.goldDark),
           ),
         ],
       ),
@@ -698,17 +649,21 @@ class _Step extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           SizedBox(
-            width: 44,
+            width: 36,
             child: Column(
               children: [
                 Container(
-                  width: 44,
-                  height: 44,
+                  width: 36,
+                  height: 36,
                   decoration: BoxDecoration(
-                    color: highlight ? AppColors.gold : AppColors.deepPurple,
+                    color: highlight ? AppColors.gold : AppColors.lavender,
                     shape: BoxShape.circle,
                   ),
-                  child: Icon(icon, color: Colors.white, size: 22),
+                  child: Icon(
+                    icon,
+                    color: highlight ? Colors.white : AppColors.deepPurple,
+                    size: 18,
+                  ),
                 ),
                 if (!last)
                   Expanded(
@@ -721,17 +676,17 @@ class _Step extends StatelessWidget {
               ],
             ),
           ),
-          const SizedBox(width: 14),
+          const SizedBox(width: 12),
           Expanded(
             child: Padding(
-              padding: EdgeInsets.only(bottom: last ? 0 : 18),
+              padding: EdgeInsets.only(bottom: last ? 0 : 16),
               child: Container(
                 padding: const EdgeInsets.fromLTRB(16, 14, 16, 16),
                 decoration: BoxDecoration(
                   color: highlight
-                      ? AppColors.gold.withValues(alpha: 0.12)
+                      ? AppColors.gold.withValues(alpha: 0.10)
                       : Colors.white,
-                  borderRadius: BorderRadius.circular(18),
+                  borderRadius: BorderRadius.circular(16),
                   border: Border.all(
                     color: highlight
                         ? AppColors.gold.withValues(alpha: 0.5)
@@ -742,21 +697,17 @@ class _Step extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      '$number · $title',
-                      style: AppText.labelSmall.copyWith(
+                      '$number. $title',
+                      style: AppText.titleSmall.copyWith(
                         color: highlight
                             ? AppColors.goldDark
                             : AppColors.deepPurple,
-                        letterSpacing: 0.6,
                       ),
                     ),
-                    const SizedBox(height: 8),
+                    const SizedBox(height: 6),
                     Text(
                       body,
-                      style: AppText.bodyLarge.copyWith(
-                        color: AppColors.ink,
-                        height: 1.55,
-                      ),
+                      style: AppText.bodyLarge.copyWith(color: AppColors.ink),
                     ),
                   ],
                 ),
@@ -782,11 +733,15 @@ class _QuestionCard extends StatelessWidget {
       padding: const EdgeInsets.fromLTRB(16, 14, 12, 14),
       decoration: BoxDecoration(
         color: AppColors.lavender,
-        borderRadius: BorderRadius.circular(18),
+        borderRadius: BorderRadius.circular(16),
       ),
       child: Row(
         children: [
-          const Text('💬', style: TextStyle(fontSize: 26)),
+          const Icon(
+            Icons.chat_bubble_outline_rounded,
+            color: AppColors.deepPurple,
+            size: 22,
+          ),
           const SizedBox(width: 12),
           Expanded(
             child: Column(
@@ -815,10 +770,7 @@ class _QuestionCard extends StatelessWidget {
               shape: const StadiumBorder(),
               padding: const EdgeInsets.symmetric(horizontal: 14),
             ),
-            child: Text(
-              l.devotionAskQuestion,
-              style: AppText.labelSmall.copyWith(fontSize: 12.5),
-            ),
+            child: Text(l.devotionAskQuestion, style: AppText.labelMedium),
           ),
         ],
       ),
@@ -842,7 +794,7 @@ class _UnderstoodButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return SizedBox(
-      height: 56,
+      height: 52,
       child: FilledButton(
         onPressed: onPressed,
         style: FilledButton.styleFrom(
@@ -853,24 +805,15 @@ class _UnderstoodButton extends StatelessWidget {
           ),
           disabledForegroundColor: Colors.white,
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(18),
+            borderRadius: BorderRadius.circular(14),
           ),
         ),
         child: Row(
           children: [
-            const SizedBox(width: 28),
+            const SizedBox(width: 24),
             Expanded(
               child: busy
-                  ? const Center(
-                      child: SizedBox(
-                        width: 20,
-                        height: 20,
-                        child: CircularProgressIndicator(
-                          strokeWidth: 2.2,
-                          color: Colors.white,
-                        ),
-                      ),
-                    )
+                  ? const Center(child: ButtonBusy())
                   : Text(
                       label,
                       textAlign: TextAlign.center,
@@ -880,7 +823,7 @@ class _UnderstoodButton extends StatelessWidget {
             Icon(
               done ? Icons.check_circle_rounded : Icons.check_rounded,
               color: AppColors.gold,
-              size: 26,
+              size: 22,
             ),
           ],
         ),
@@ -903,7 +846,7 @@ class _AudioButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return SizedBox(
-      height: 56,
+      height: 52,
       child: OutlinedButton(
         onPressed: onPressed,
         style: OutlinedButton.styleFrom(
@@ -916,13 +859,13 @@ class _AudioButton extends StatelessWidget {
             width: 1.2,
           ),
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(18),
+            borderRadius: BorderRadius.circular(14),
           ),
         ),
         child: Row(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Icon(icon, size: 28),
+            Icon(icon, size: 22),
             const SizedBox(width: 10),
             Flexible(
               child: Text(
@@ -934,6 +877,39 @@ class _AudioButton extends StatelessWidget {
             ),
           ],
         ),
+      ),
+    );
+  }
+}
+
+/// The devotion page while it loads: photo header, verse and the steps.
+class DevotionSkeleton extends StatelessWidget {
+  const DevotionSkeleton({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Skeleton(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          SkeletonBox(
+            height: MediaQuery.paddingOf(context).top + 250,
+            radius: 0,
+          ),
+          const Padding(
+            padding: EdgeInsets.fromLTRB(18, 22, 18, 0),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                SkeletonBox(height: 120, radius: 16),
+                SizedBox(height: 20),
+                SkeletonCard(lines: 3),
+                SizedBox(height: 16),
+                SkeletonCard(lines: 3),
+              ],
+            ),
+          ),
+        ],
       ),
     );
   }

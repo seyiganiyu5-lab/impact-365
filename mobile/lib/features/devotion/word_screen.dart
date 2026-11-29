@@ -5,6 +5,7 @@ import '../../core/theme.dart';
 import '../../data/models.dart';
 import '../../data/repository.dart';
 import '../../widgets/common.dart';
+import '../../widgets/tab_header.dart';
 
 /// "Parole" tab: the three devotions of the day (Matin / Midi / Soir).
 class WordScreen extends StatefulWidget {
@@ -40,6 +41,7 @@ class _WordScreenState extends State<WordScreen> {
           child: AsyncView<List<Devotion>>(
             future: _future,
             onRetry: _refresh,
+            skeleton: const WordSkeleton(),
             builder: (context, all) =>
                 WordBody(devotions: all, onReturn: _refresh),
           ),
@@ -79,42 +81,18 @@ class WordBody extends StatelessWidget {
         24 + MediaQuery.paddingOf(context).bottom,
       ),
       children: [
-        // Title, centred, with the info button on the right.
-        Row(
-          children: [
-            const SizedBox(width: 48),
-            Expanded(
-              child: Text(
-                l.wordTitle,
-                textAlign: TextAlign.center,
-                style: AppText.titleLarge.copyWith(
-                  color: AppColors.deepPurple,
-                  fontSize: 24,
-                  fontWeight: FontWeight.w700,
-                ),
-              ),
+        TabHeader(
+          title: l.wordTitle,
+          trailing: IconButton(
+            tooltip: l.wordInfoTooltip,
+            onPressed: () => _showInfo(context),
+            icon: const Icon(
+              Icons.info_outline_rounded,
+              color: AppColors.muted,
+              size: 24,
             ),
-            IconButton(
-              tooltip: l.wordInfoTooltip,
-              onPressed: () => _showInfo(context),
-              icon: const Icon(
-                Icons.error_outline_rounded,
-                color: AppColors.deepPurple,
-                size: 32,
-              ),
-            ),
-          ],
-        ),
-        const SizedBox(height: 4),
-        Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 8),
-          child: Text(
-            l.wordVerse,
-            textAlign: TextAlign.center,
-            style: AppText.bodySmall.copyWith(color: AppColors.deepPurple),
           ),
         ),
-        const SizedBox(height: 28),
         for (final slot in DevotionSlot.values) ...[
           _SlotCard(
             slot: slot,
@@ -122,7 +100,7 @@ class WordBody extends StatelessWidget {
             isNow: slot == now,
             onReturn: onReturn,
           ),
-          const SizedBox(height: 14),
+          const SizedBox(height: 12),
         ],
         if (past.isNotEmpty) ...[
           const SizedBox(height: 4),
@@ -299,9 +277,9 @@ class _SlotCard extends StatelessWidget {
       opacity: available ? 1 : 0.75,
       child: Material(
         color: AppColors.deepPurple,
-        borderRadius: BorderRadius.circular(24),
+        borderRadius: BorderRadius.circular(20),
         child: InkWell(
-          borderRadius: BorderRadius.circular(24),
+          borderRadius: BorderRadius.circular(20),
           onTap: () async {
             if (d == null) {
               context.toast(l.wordNotYet);
@@ -312,12 +290,12 @@ class _SlotCard extends StatelessWidget {
           },
           child: Ink(
             decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(24),
+              borderRadius: BorderRadius.circular(20),
               border: isNow && available
                   ? Border.all(color: AppColors.gold, width: 1.5)
                   : null,
             ),
-            padding: const EdgeInsets.fromLTRB(18, 22, 12, 22),
+            padding: const EdgeInsets.fromLTRB(20, 20, 12, 20),
             child: Row(
               children: [
                 Expanded(
@@ -330,7 +308,6 @@ class _SlotCard extends StatelessWidget {
                             wordSlotTitle(context, slot),
                             style: AppText.titleLarge.copyWith(
                               color: AppColors.gold,
-                              fontSize: 24,
                             ),
                           ),
                           if (isNow && available) ...[
@@ -388,6 +365,32 @@ class _Pill extends StatelessWidget {
       child: Text(
         label,
         style: AppText.labelSmall.copyWith(color: AppColors.goldLight),
+      ),
+    );
+  }
+}
+
+/// Parole while loading: title and the three slot cards.
+class WordSkeleton extends StatelessWidget {
+  const WordSkeleton({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return const Skeleton(
+      child: Padding(
+        padding: EdgeInsets.fromLTRB(20, 20, 20, 0),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            SkeletonBox.line(width: 120, height: 22),
+            SizedBox(height: 32),
+            SkeletonBox(height: 92, radius: 20),
+            SizedBox(height: 12),
+            SkeletonBox(height: 92, radius: 20),
+            SizedBox(height: 12),
+            SkeletonBox(height: 92, radius: 20),
+          ],
+        ),
       ),
     );
   }

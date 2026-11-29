@@ -9,6 +9,7 @@ import '../../core/theme.dart';
 import '../../data/models.dart';
 import '../../data/repository.dart';
 import '../../widgets/common.dart';
+import '../../widgets/tab_header.dart';
 import 'delete_account_dialog.dart';
 
 /// Version shown at the bottom of Profil (keep in line with pubspec.yaml).
@@ -62,6 +63,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
         child: RefreshIndicator(
           onRefresh: _refresh,
           child: AsyncView<ProfileData>(
+            skeleton: const TabSkeleton(hero: 112),
             future: _future,
             onRetry: _refresh,
             builder: (context, data) => ProfileBody(
@@ -113,23 +115,7 @@ class ProfileBody extends StatelessWidget {
         24 + MediaQuery.paddingOf(context).bottom,
       ),
       children: [
-        const SizedBox(height: 12),
-        Text(
-          l.profileTitle,
-          textAlign: TextAlign.center,
-          style: AppText.titleLarge.copyWith(
-            color: AppColors.deepPurple,
-            fontSize: 24,
-            fontWeight: FontWeight.w700,
-          ),
-        ),
-        const SizedBox(height: 4),
-        Text(
-          l.profileSubtitle,
-          textAlign: TextAlign.center,
-          style: AppText.bodySmall.copyWith(color: AppColors.deepPurple),
-        ),
-        const SizedBox(height: 22),
+        TabHeader(title: l.profileTitle),
 
         _IdentityCard(
           profile: data.profile,
@@ -137,7 +123,7 @@ class ProfileBody extends StatelessWidget {
           days: s.daysSinceJoin,
           onEdit: () => open('/profile/edit'),
         ),
-        const SizedBox(height: 14),
+        const SizedBox(height: 12),
 
         // Four small counters, all as tall as the tallest one.
         IntrinsicHeight(
@@ -145,16 +131,11 @@ class ProfileBody extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               Expanded(
-                child: _MiniStat(
-                  emoji: '🔥',
-                  value: s.streak,
-                  label: l.profileStreak,
-                ),
+                child: _MiniStat(value: s.streak, label: l.profileStreak),
               ),
               const SizedBox(width: 8),
               Expanded(
                 child: _MiniStat(
-                  emoji: '📖',
                   value: s.devotionsCompleted,
                   label: l.profileDevotions,
                 ),
@@ -162,7 +143,6 @@ class ProfileBody extends StatelessWidget {
               const SizedBox(width: 8),
               Expanded(
                 child: _MiniStat(
-                  emoji: '🎯',
                   value: s.challengesCompleted,
                   label: l.profileImpacts,
                 ),
@@ -170,7 +150,6 @@ class ProfileBody extends StatelessWidget {
               const SizedBox(width: 8),
               Expanded(
                 child: _MiniStat(
-                  emoji: '🏆',
                   value: s.prayersAnswered,
                   label: l.profileAnswered,
                 ),
@@ -360,8 +339,8 @@ class _IdentityCard extends StatelessWidget {
 
     return Container(
       decoration: BoxDecoration(
-        gradient: AppColors.purpleGradient,
-        borderRadius: BorderRadius.circular(24),
+        color: AppColors.deepPurple,
+        borderRadius: BorderRadius.circular(20),
       ),
       child: Stack(
         children: [
@@ -525,13 +504,8 @@ class _Pill extends StatelessWidget {
 // ------------------------------------------------------------------ stats
 
 class _MiniStat extends StatelessWidget {
-  const _MiniStat({
-    required this.emoji,
-    required this.value,
-    required this.label,
-  });
+  const _MiniStat({required this.value, required this.label});
 
-  final String emoji;
   final int value;
   final String label;
 
@@ -539,8 +513,8 @@ class _MiniStat extends StatelessWidget {
   Widget build(BuildContext context) {
     // No fixed height: grows with the phone's text size.
     return Container(
-      constraints: const BoxConstraints(minHeight: 104),
-      padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 10),
+      constraints: const BoxConstraints(minHeight: 84),
+      padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 14),
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(16),
@@ -549,19 +523,16 @@ class _MiniStat extends StatelessWidget {
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Text(emoji, style: const TextStyle(fontSize: 18)),
-          const SizedBox(height: 4),
           Text(
             '$value',
-            style: AppText.titleMedium.copyWith(color: AppColors.deepPurple),
+            style: AppText.stat.copyWith(color: AppColors.deepPurple),
           ),
-          const SizedBox(height: 2),
+          const SizedBox(height: 4),
           _WordFitLabel(
             label,
             style: AppText.caption.copyWith(
               color: AppColors.muted,
-              fontSize: 10.5,
-              height: 1.2,
+              height: 1.25,
             ),
           ),
         ],
@@ -659,7 +630,7 @@ class _Section extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.only(bottom: 18),
+      padding: const EdgeInsets.only(bottom: 24),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -667,17 +638,14 @@ class _Section extends StatelessWidget {
             padding: const EdgeInsets.only(left: 4, bottom: 8),
             child: Text(
               title.toUpperCase(),
-              style: AppText.labelSmall.copyWith(
-                color: AppColors.muted,
-                letterSpacing: 0.8,
-              ),
+              style: AppText.labelSmall.copyWith(color: AppColors.muted),
             ),
           ),
           Container(
             clipBehavior: Clip.antiAlias,
             decoration: BoxDecoration(
               color: Colors.white,
-              borderRadius: BorderRadius.circular(18),
+              borderRadius: BorderRadius.circular(16),
               border: Border.all(color: AppColors.border),
             ),
             child: Column(

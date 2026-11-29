@@ -34,7 +34,7 @@ class MainShell extends StatelessWidget {
           height: 72,
           decoration: BoxDecoration(
             color: AppColors.purple,
-            borderRadius: BorderRadius.circular(24),
+            borderRadius: BorderRadius.circular(20),
             // Only visible on the purple home page.
             border: Border.all(color: Colors.white.withValues(alpha: 0.14)),
             boxShadow: const [

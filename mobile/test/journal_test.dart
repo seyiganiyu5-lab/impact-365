@@ -134,7 +134,7 @@ void main() {
     await tester.pumpWidget(app('fr', home(onOpen: opened.add)));
     await tester.pumpAndSettle();
     expect(find.text('Continuer'), findsOneWidget);
-    expect(find.text('🔥 2 jours d\'affilée'), findsOneWidget);
+    expect(find.text('2 jours d\'affilée'), findsOneWidget);
     expect(find.text('2/4 complétés'), findsNWidgets(2));
     expect(find.text('4/4 complétés'), findsOneWidget);
 
@@ -150,7 +150,7 @@ void main() {
     await tester.pumpWidget(app('fr', home(list: const [])));
     await tester.pumpAndSettle();
     expect(find.text('Écrire'), findsOneWidget);
-    expect(find.textContaining('🔥'), findsNothing);
+    expect(find.textContaining('affilée'), findsNothing);
   });
 
   testWidgets('editor: saves the 4 sections, gratitude as lines', (

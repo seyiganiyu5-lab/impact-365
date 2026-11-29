@@ -195,7 +195,7 @@ void main() {
         ],
       ),
     );
-    await tester.tap(find.text('COMMENCER MA DÉVOTION'));
+    await tester.tap(find.text('Commencer ma dévotion'));
     await tester.pumpAndSettle();
     expect(find.text('PAROLE'), findsOneWidget);
   });

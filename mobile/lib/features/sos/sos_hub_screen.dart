@@ -23,14 +23,6 @@ class SosHubScreen extends StatelessWidget {
               child: ListView(
                 padding: const EdgeInsets.fromLTRB(20, 8, 20, 24),
                 children: [
-                  Text(
-                    l.sosSubtitle,
-                    textAlign: TextAlign.center,
-                    style: AppText.bodySmall.copyWith(
-                      color: AppColors.deepPurple,
-                    ),
-                  ),
-                  const SizedBox(height: 18),
                   const SosBanner(),
                   const SizedBox(height: 16),
 
@@ -41,7 +33,7 @@ class SosHubScreen extends StatelessWidget {
                       children: [
                         Expanded(
                           child: _ActionCard(
-                            emoji: '🙋',
+                            icon: Icons.front_hand_outlined,
                             title: l.sosNeedHelp,
                             subtitle: l.sosNeedHelpSub,
                             background: AppColors.gold,
@@ -52,7 +44,7 @@ class SosHubScreen extends StatelessWidget {
                         const SizedBox(width: 12),
                         Expanded(
                           child: _ActionCard(
-                            emoji: '🤝',
+                            icon: Icons.handshake_outlined,
                             title: l.sosWantHelp,
                             subtitle: l.sosWantHelpSub,
                             background: AppColors.deepPurple,
@@ -68,14 +60,14 @@ class SosHubScreen extends StatelessWidget {
                   // My requests.
                   Material(
                     color: Colors.white,
-                    borderRadius: BorderRadius.circular(18),
+                    borderRadius: BorderRadius.circular(16),
                     child: InkWell(
-                      borderRadius: BorderRadius.circular(18),
+                      borderRadius: BorderRadius.circular(16),
                       onTap: () => context.push('/sos/mine'),
                       child: Ink(
-                        padding: const EdgeInsets.fromLTRB(14, 14, 10, 14),
+                        padding: const EdgeInsets.fromLTRB(16, 16, 10, 16),
                         decoration: BoxDecoration(
-                          borderRadius: BorderRadius.circular(18),
+                          borderRadius: BorderRadius.circular(16),
                           border: Border.all(color: AppColors.border),
                         ),
                         child: Row(
@@ -122,7 +114,7 @@ class SosHubScreen extends StatelessWidget {
                       ),
                     ),
                   ),
-                  const SizedBox(height: 20),
+                  const SizedBox(height: 24),
 
                   // Confidentiality.
                   Row(
@@ -156,8 +148,6 @@ class SosHubScreen extends StatelessWidget {
                       ),
                     ],
                   ),
-                  const SizedBox(height: 20),
-                  const SosVerse(),
                 ],
               ),
             ),
@@ -170,7 +160,7 @@ class SosHubScreen extends StatelessWidget {
 
 class _ActionCard extends StatelessWidget {
   const _ActionCard({
-    required this.emoji,
+    required this.icon,
     required this.title,
     required this.subtitle,
     required this.background,
@@ -178,7 +168,7 @@ class _ActionCard extends StatelessWidget {
     required this.onTap,
   });
 
-  final String emoji;
+  final IconData icon;
   final String title;
   final String subtitle;
   final Color background;
@@ -198,7 +188,7 @@ class _ActionCard extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(emoji, style: const TextStyle(fontSize: 30)),
+              Icon(icon, size: 26, color: foreground),
               const SizedBox(height: 12),
               Text(
                 title,

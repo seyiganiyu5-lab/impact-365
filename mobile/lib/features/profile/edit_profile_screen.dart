@@ -37,6 +37,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
     return Scaffold(
       backgroundColor: AppColors.warmWhite,
       body: AsyncView<Profile>(
+        skeleton: const FormSkeleton(),
         future: _future,
         onRetry: () => setState(() {
           _future = Repo.myProfile();
@@ -234,7 +235,7 @@ class _PersonalInfoViewState extends State<PersonalInfoView> {
         builder: (ctx) => AlertDialog(
           backgroundColor: AppColors.warmWhite,
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(24),
+            borderRadius: BorderRadius.circular(20),
           ),
           title: Text(
             l.journalUnsaved,
@@ -478,7 +479,7 @@ class _PersonalInfoViewState extends State<PersonalInfoView> {
               padding: const EdgeInsets.fromLTRB(20, 4, 20, 12),
               child: SizedBox(
                 width: double.infinity,
-                height: 54,
+                height: 52,
                 child: FilledButton.icon(
                   onPressed: _dirty && !_saving ? _save : null,
                   style: FilledButton.styleFrom(
@@ -493,14 +494,7 @@ class _PersonalInfoViewState extends State<PersonalInfoView> {
                     ),
                   ),
                   icon: _saving
-                      ? const SizedBox(
-                          width: 20,
-                          height: 20,
-                          child: CircularProgressIndicator(
-                            strokeWidth: 2.2,
-                            color: Colors.white,
-                          ),
-                        )
+                      ? const ButtonBusy()
                       : const Icon(Icons.check_rounded, size: 22),
                   label: Text(l.profileSave, style: AppText.labelLarge),
                 ),
@@ -532,7 +526,7 @@ class _Chip extends StatelessWidget {
         color: background,
         borderRadius: BorderRadius.circular(20),
       ),
-      child: Text(text, style: AppText.labelSmall.copyWith(color: color)),
+      child: Text(text, style: AppText.caption.copyWith(color: color)),
     );
   }
 }
@@ -577,7 +571,7 @@ class _Card extends StatelessWidget {
       padding: padding,
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(18),
+        borderRadius: BorderRadius.circular(16),
         border: Border.all(color: AppColors.border),
       ),
       child: child,
@@ -631,10 +625,7 @@ class _InfoRow extends StatelessWidget {
               if (note != null)
                 Text(
                   note!,
-                  style: AppText.caption.copyWith(
-                    fontSize: 11,
-                    color: AppColors.muted,
-                  ),
+                  style: AppText.caption.copyWith(color: AppColors.muted),
                 ),
             ],
           ),
@@ -680,16 +671,7 @@ class _EditableAvatar extends StatelessWidget {
                     color: Colors.black.withValues(alpha: 0.35),
                     shape: BoxShape.circle,
                   ),
-                  child: const Center(
-                    child: SizedBox(
-                      width: 26,
-                      height: 26,
-                      child: CircularProgressIndicator(
-                        strokeWidth: 2.6,
-                        color: Colors.white,
-                      ),
-                    ),
-                  ),
+                  child: const Center(child: ButtonBusy()),
                 ),
               Positioned(
                 right: 0,

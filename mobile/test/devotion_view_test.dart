@@ -76,21 +76,21 @@ void main() {
     await tester.pumpWidget(devotionApp('fr', sampleDevotion()));
     await tester.pump();
     for (final t in [
-      '5 MINUTES AVEC DIEU',
+      '5 minutes avec Dieu',
       'Matthieu 6:33',
       'JEUDI',
       '03',
       'SEPT',
-      'CE QUE DIEU DIT',
-      'CE QUE JE COMPRENDS',
-      'CE QUE JE FAIS',
-      "J'AI COMPRIS",
+      'Ce que Dieu dit',
+      'Ce que je comprends',
+      'Ce que je fais',
+      "J'ai compris",
       'Une question ?',
     ]) {
       expect(find.textContaining(t), findsWidgets, reason: t);
     }
     // No audio for this devotion: no audio button at all.
-    expect(find.text('ÉCOUTER EN AUDIO'), findsNothing);
+    expect(find.text('Écouter en audio'), findsNothing);
     expect(find.text('AUDIO BIENTÔT DISPONIBLE'), findsNothing);
   });
 
@@ -117,7 +117,7 @@ void main() {
     );
     await tester.pump();
     expect(find.text('Chercher Dieu en premier'), findsOneWidget);
-    expect(find.textContaining('SOIR'), findsOneWidget);
+    expect(find.textContaining('Soir'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 
@@ -131,6 +131,6 @@ void main() {
       devotionApp('fr', sampleDevotion(audio: 'https://x.test/a.mp3')),
     );
     await tester.pump();
-    expect(find.text('ÉCOUTER EN AUDIO'), findsOneWidget);
+    expect(find.text('Écouter en audio'), findsOneWidget);
   });
 }

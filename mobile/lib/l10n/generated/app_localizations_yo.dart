@@ -94,7 +94,7 @@ class AppLocalizationsYo extends AppLocalizations {
   String get homeVerseOfDay => 'Ẹsẹ ọjọ́ òní';
 
   @override
-  String get homeStartDevotion => 'BẸ̀RẸ̀ ÌFỌKÀNSÌN MI';
+  String get homeStartDevotion => 'Bẹ̀rẹ̀ ìfọkànsìn mi';
 
   @override
   String get homeThemeOfDay => 'Àkòrí ọjọ́ òní';
@@ -140,28 +140,28 @@ class AppLocalizationsYo extends AppLocalizations {
   String get slotNight => 'Alẹ́';
 
   @override
-  String get devotionTitle => 'ÌṢẸ́JÚ 5 PẸ̀LÚ ỌLỌ́RUN';
+  String get devotionTitle => 'Ìṣẹ́jú 5 pẹ̀lú Ọlọ́run';
 
   @override
-  String get devotionGodSays => 'OHUN TÍ ỌLỌ́RUN SỌ';
+  String get devotionGodSays => 'Ohun tí Ọlọ́run sọ';
 
   @override
-  String get devotionIUnderstand => 'OHUN TÍ MO LÓYE';
+  String get devotionIUnderstand => 'Ohun tí mo lóye';
 
   @override
-  String get devotionIDo => 'OHUN TÍ MO MÁA ṢE';
+  String get devotionIDo => 'Ohun tí mo máa ṣe';
 
   @override
-  String get devotionDone => 'MO TI LÓYE';
+  String get devotionDone => 'Mo ti lóye';
 
   @override
   String get devotionCompleted => 'Ó ti parí';
 
   @override
-  String get devotionListen => 'GBỌ́ OHÙN';
+  String get devotionListen => 'Gbọ́ ohùn';
 
   @override
-  String get devotionPause => 'DÁ OHÙN DÚRÓ';
+  String get devotionPause => 'Dá ohùn dúró';
 
   @override
   String get devotionQuestionTitle => 'Ṣé o ní ìbéèrè?';
@@ -318,10 +318,10 @@ class AppLocalizationsYo extends AppLocalizations {
   String get impactChallenge => 'Ìpèníjà ọjọ́ òní';
 
   @override
-  String get impactAccept => 'MO GBA ÌPÈNÍJÀ NÁÀ';
+  String get impactAccept => 'Mo gba ìpèníjà náà';
 
   @override
-  String get impactDone => 'MO TI ṢE ÌPÈNÍJÀ NÁÀ';
+  String get impactDone => 'Mo ti ṣe ìpèníjà náà';
 
   @override
   String get impactWeek => 'Ìtẹ̀síwájú mi ní ọ̀sẹ̀ yìí';
@@ -588,7 +588,7 @@ class AppLocalizationsYo extends AppLocalizations {
   }
 
   @override
-  String get newBadge => 'TUNTUN';
+  String get newBadge => 'Tuntun';
 
   @override
   String get commonCancel => 'Fagilé';
@@ -874,14 +874,14 @@ class AppLocalizationsYo extends AppLocalizations {
 
   @override
   String homeHello(String name) {
-    return 'Báwo ni $name 👋';
+    return 'Báwo ni $name';
   }
 
   @override
   String get homeTagline => 'Ọjọ́ tuntun,\nipa tuntun.';
 
   @override
-  String get homeReadAgain => 'TÚN ÌFỌKÀNSÌN MI KÀ';
+  String get homeReadAgain => 'Tún ìfọkànsìn mi kà';
 
   @override
   String get homeDevotionSoon => 'Ìfọkànsìn ń bọ̀ láìpẹ́';
@@ -979,7 +979,7 @@ class AppLocalizationsYo extends AppLocalizations {
       'Ọjọ́ Ajé,Ọjọ́ Ìsẹ́gun,Ọjọ́rú,Ọjọ́bọ̀,Ọjọ́ Ẹtì,Ọjọ́ Àbámẹ́ta,Ọjọ́ Àìkú';
 
   @override
-  String get devotionAudioSoon => 'OHÙN Ń BỌ̀ LÁÌPẸ́';
+  String get devotionAudioSoon => 'Ohùn ń bọ̀ láìpẹ́';
 
   @override
   String get devotionMenuSave => 'Fi ìfọkànsìn yìí pamọ́';
@@ -1133,7 +1133,7 @@ class AppLocalizationsYo extends AppLocalizations {
   String get impactConfirmTitle => 'O ti ṣe ìpèníjà náà?';
 
   @override
-  String get impactConfirmDone => 'MO TI ṢE É!';
+  String get impactConfirmDone => 'Mo ti ṣe é!';
 
   @override
   String get impactBravoTitle => 'Ẹ kú iṣẹ́!';
@@ -1199,7 +1199,7 @@ class AppLocalizationsYo extends AppLocalizations {
   String get sosDescribeRequired => 'Kọ ọ̀rọ̀ díẹ̀ nípa àìní rẹ.';
 
   @override
-  String get sosSentTitle => 'A ti fi ìbéèrè ránṣẹ́ 🙏';
+  String get sosSentTitle => 'A ti fi ìbéèrè ránṣẹ́';
 
   @override
   String get sosSentText =>
@@ -1303,14 +1303,14 @@ class AppLocalizationsYo extends AppLocalizations {
   String get prayerDeleteConfirm => 'Ṣé kí a pa kókó àdúrà yìí rẹ́?';
 
   @override
-  String get prayerAnsweredSheetTitle => 'Ògo ni fún Ọlọ́run! 🙌';
+  String get prayerAnsweredSheetTitle => 'Ògo ni fún Ọlọ́run!';
 
   @override
   String get prayerAnsweredSheetText =>
       'Sọ ohun tí Ọlọ́run ṣe. Ẹ̀rí rẹ yóò fún ìgbàgbọ́ rẹ lókun.';
 
   @override
-  String get prayerAnsweredDone => 'A ti fi kún àwọn àdúrà rẹ tí a gbà ✨';
+  String get prayerAnsweredDone => 'A ti fi kún àwọn àdúrà rẹ tí a gbà';
 
   @override
   String get prayerTitleRequired => 'Kọ kókó àdúrà rẹ.';

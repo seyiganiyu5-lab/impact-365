@@ -49,65 +49,70 @@ class AppColors {
 /// Inter is the app font; Source Serif 4 (italic) is used only for Bible
 /// verses so Scripture stands apart from the interface.
 ///
-/// One scale for the whole app — pick the role, not a size.
-/// Rule: titles are SemiBold/Bold; subtitles, descriptions and captions are
-/// always Regular (usually in [AppColors.muted]); labels (SemiBold) are only
-/// for buttons, chips, tabs and short overlines.
+/// One scale for the whole app: pick the role, never a size or a weight.
+/// Rules:
+/// * Bold (700) only for page titles and numbers (stats, dates).
+/// * SemiBold (600) for headings, item titles and buttons.
+/// * Medium (500) for chips, tabs and small links.
+/// * Everything that explains (subtitles, descriptions, captions, meta) is
+///   Regular (400), usually in [AppColors.muted]. Never bold.
+/// * Body text has no letter spacing; only the uppercase overline is tracked.
 ///
 /// | Role          | Size/line | Weight | Used for                                  |
 /// |---------------|-----------|--------|-------------------------------------------|
-/// | display       | 34/40     | 700    | Hero numbers, splash name                 |
-/// | headline      | 28/34     | 700    | Page heroes (welcome, onboarding, greeting)|
-/// | titleLarge    | 22/28     | 600    | Screen titles                             |
-/// | titleMedium   | 18/24     | 600    | Card & section headings                   |
-/// | titleSmall    | 16/22     | 600    | List item titles, emphasised lines        |
+/// | display       | 30/36     | 700    | Welcome and onboarding heroes             |
+/// | headline      | 24/30     | 700    | Tab page titles, big greeting             |
+/// | titleLarge    | 20/26     | 600    | Page titles in the top bar, hero cards    |
+/// | titleMedium   | 17/24     | 600    | Section and card headings                 |
+/// | titleSmall    | 15/20     | 600    | List item titles                          |
 /// | bodyLarge     | 16/24     | 400    | Reading text (devotions, long paragraphs) |
-/// | bodyMedium    | 14/20     | 400    | Default text                              |
-/// | bodyStrong    | 14/20     | 600    | Short emphasised text inside body         |
-/// | bodySmall     | 13/18     | 400    | Subtitles & secondary text                |
-/// | caption       | 12/16     | 400    | Tiny secondary text: stat labels, times   |
-/// | labelLarge    | 16/20     | 600    | Buttons                                   |
-/// | labelMedium   | 13/16     | 600    | Chips, tabs, navigation, small badges     |
-/// | labelSmall    | 11/14     | 600    | Overlines, tiny badges (tracked)          |
+/// | bodyMedium    | 15/22     | 400    | Default text                              |
+/// | bodyStrong    | 15/22     | 500    | A few emphasised words inside body text   |
+/// | bodySmall     | 13/18     | 400    | Subtitles and secondary text              |
+/// | caption       | 12/16     | 400    | Meta: times, counters, stat labels        |
+/// | stat          | 22/28     | 700    | Numbers in stat tiles and dates           |
+/// | labelLarge    | 15/20     | 600    | Buttons                                   |
+/// | labelMedium   | 13/18     | 500    | Chips, tabs, navigation, small links      |
+/// | labelSmall    | 11/14     | 600    | Uppercase overlines and tiny badges       |
 /// | scripture     | 17/26     | 400 i  | Bible verse text (serif italic)           |
-/// | scriptureLarge| 21/30     | 400 i  | Featured verse (verse of the day)         |
-/// | scriptureRef  | 13/16     | 600    | Verse reference ("Jean 3:16"), usually gold|
+/// | scriptureLarge| 21/30     | 400 i  | Featured verse                            |
+/// | scriptureRef  | 13/18     | 500    | Verse reference ("Jean 3:16")             |
 class AppText {
   static const fontFamily = 'Inter';
   static const scriptureFamily = 'SourceSerif4';
 
   static const display = TextStyle(
     fontFamily: fontFamily,
-    fontSize: 34,
-    height: 40 / 34,
-    fontWeight: FontWeight.w700,
-    letterSpacing: -0.8,
-  );
-  static const headline = TextStyle(
-    fontFamily: fontFamily,
-    fontSize: 28,
-    height: 34 / 28,
+    fontSize: 30,
+    height: 36 / 30,
     fontWeight: FontWeight.w700,
     letterSpacing: -0.6,
   );
+  static const headline = TextStyle(
+    fontFamily: fontFamily,
+    fontSize: 24,
+    height: 30 / 24,
+    fontWeight: FontWeight.w700,
+    letterSpacing: -0.4,
+  );
   static const titleLarge = TextStyle(
     fontFamily: fontFamily,
-    fontSize: 22,
-    height: 28 / 22,
+    fontSize: 20,
+    height: 26 / 20,
     fontWeight: FontWeight.w600,
-    letterSpacing: -0.4,
+    letterSpacing: -0.3,
   );
   static const titleMedium = TextStyle(
     fontFamily: fontFamily,
-    fontSize: 18,
-    height: 24 / 18,
+    fontSize: 17,
+    height: 24 / 17,
     fontWeight: FontWeight.w600,
     letterSpacing: -0.2,
   );
   static const titleSmall = TextStyle(
     fontFamily: fontFamily,
-    fontSize: 16,
-    height: 22 / 16,
+    fontSize: 15,
+    height: 20 / 15,
     fontWeight: FontWeight.w600,
     letterSpacing: -0.1,
   );
@@ -119,15 +124,15 @@ class AppText {
   );
   static const bodyMedium = TextStyle(
     fontFamily: fontFamily,
-    fontSize: 14,
-    height: 20 / 14,
+    fontSize: 15,
+    height: 22 / 15,
     fontWeight: FontWeight.w400,
   );
   static const bodyStrong = TextStyle(
     fontFamily: fontFamily,
-    fontSize: 14,
-    height: 20 / 14,
-    fontWeight: FontWeight.w600,
+    fontSize: 15,
+    height: 22 / 15,
+    fontWeight: FontWeight.w500,
   );
   static const bodySmall = TextStyle(
     fontFamily: fontFamily,
@@ -141,18 +146,25 @@ class AppText {
     height: 16 / 12,
     fontWeight: FontWeight.w400,
   );
+  static const stat = TextStyle(
+    fontFamily: fontFamily,
+    fontSize: 22,
+    height: 28 / 22,
+    fontWeight: FontWeight.w700,
+    letterSpacing: -0.4,
+    fontFeatures: [FontFeature.tabularFigures()],
+  );
   static const labelLarge = TextStyle(
     fontFamily: fontFamily,
-    fontSize: 16,
-    height: 20 / 16,
+    fontSize: 15,
+    height: 20 / 15,
     fontWeight: FontWeight.w600,
-    letterSpacing: 0.1,
   );
   static const labelMedium = TextStyle(
     fontFamily: fontFamily,
     fontSize: 13,
-    height: 16 / 13,
-    fontWeight: FontWeight.w600,
+    height: 18 / 13,
+    fontWeight: FontWeight.w500,
   );
   static const labelSmall = TextStyle(
     fontFamily: fontFamily,
@@ -179,9 +191,8 @@ class AppText {
   static const scriptureRef = TextStyle(
     fontFamily: fontFamily,
     fontSize: 13,
-    height: 16 / 13,
-    fontWeight: FontWeight.w600,
-    letterSpacing: 0.2,
+    height: 18 / 13,
+    fontWeight: FontWeight.w500,
   );
 
   /// Material text theme built from the scale above.
@@ -234,7 +245,7 @@ ThemeData buildTheme() {
       elevation: 0,
       scrolledUnderElevation: 0,
       centerTitle: true,
-      titleTextStyle: AppText.titleMedium.copyWith(color: AppColors.ink),
+      titleTextStyle: AppText.titleLarge.copyWith(color: AppColors.ink),
     ),
     inputDecorationTheme: InputDecorationTheme(
       filled: true,
@@ -274,17 +285,17 @@ ThemeData buildTheme() {
       style: FilledButton.styleFrom(
         backgroundColor: AppColors.purple,
         foregroundColor: Colors.white,
-        minimumSize: const Size.fromHeight(54),
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+        minimumSize: const Size.fromHeight(52),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
         textStyle: AppText.labelLarge,
       ),
     ),
     outlinedButtonTheme: OutlinedButtonThemeData(
       style: OutlinedButton.styleFrom(
         foregroundColor: AppColors.purple,
-        minimumSize: const Size.fromHeight(54),
+        minimumSize: const Size.fromHeight(52),
         side: const BorderSide(color: AppColors.purple),
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
         textStyle: AppText.labelLarge,
       ),
     ),

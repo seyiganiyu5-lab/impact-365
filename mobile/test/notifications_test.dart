@@ -8,6 +8,7 @@ import 'package:impact365/core/yoruba_fallback.dart';
 import 'package:impact365/data/models.dart';
 import 'package:impact365/features/profile/notifications_screen.dart';
 import 'package:impact365/l10n/generated/app_localizations.dart';
+import 'package:impact365/widgets/skeleton.dart';
 
 Widget app(String lang, Widget home) => MaterialApp(
   theme: buildTheme(),
@@ -129,10 +130,11 @@ void main() {
       expect(find.byType(Switch), findsNWidgets(4));
     });
 
-    testWidgets('loading shows spinners, error offers retry', (t) async {
+    testWidgets('loading shows skeletons, error offers retry', (t) async {
       await t.pumpWidget(app('fr', view(loading: true)));
       expect(find.byType(Switch), findsNothing);
-      expect(find.byType(CircularProgressIndicator), findsNWidgets(4));
+      expect(find.byType(CircularProgressIndicator), findsNothing);
+      expect(find.byType(Skeleton), findsNWidgets(4));
       await t.pumpWidget(app('fr', view(failed: true)));
       expect(find.text('Réessayer'), findsOneWidget);
     });

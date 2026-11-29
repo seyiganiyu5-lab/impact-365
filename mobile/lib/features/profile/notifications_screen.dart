@@ -311,14 +311,9 @@ class _SwitchRow extends StatelessWidget {
                 const SizedBox(width: 6),
                 if (v == null)
                   const Padding(
-                    padding: EdgeInsets.all(14),
-                    child: SizedBox(
-                      width: 22,
-                      height: 22,
-                      child: CircularProgressIndicator(
-                        strokeWidth: 2.4,
-                        color: AppColors.deepPurple,
-                      ),
+                    padding: EdgeInsets.symmetric(horizontal: 4),
+                    child: Skeleton(
+                      child: SkeletonBox(width: 52, height: 32, radius: 16),
                     ),
                   )
                 else

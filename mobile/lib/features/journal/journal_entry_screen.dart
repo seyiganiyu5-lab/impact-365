@@ -26,6 +26,7 @@ class _JournalEntryScreenState extends State<JournalEntryScreen> {
     return Scaffold(
       backgroundColor: AppColors.warmWhite,
       body: AsyncView<JournalEntry>(
+        skeleton: const SkeletonList(header: false, count: 3),
         future: _future,
         onRetry: () => setState(() {
           _future = Repo.journalFor(widget.day);
@@ -146,7 +147,7 @@ class _JournalEntryViewState extends State<JournalEntryView> {
       context: context,
       builder: (ctx) => AlertDialog(
         backgroundColor: AppColors.warmWhite,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
         title: Text(
           l.journalUnsaved,
           style: AppText.titleMedium.copyWith(color: AppColors.deepPurple),
@@ -242,7 +243,7 @@ class _JournalEntryViewState extends State<JournalEntryView> {
                 padding: const EdgeInsets.fromLTRB(20, 4, 20, 12),
                 child: SizedBox(
                   width: double.infinity,
-                  height: 54,
+                  height: 52,
                   child: FilledButton.icon(
                     onPressed: _saving ? null : _save,
                     style: FilledButton.styleFrom(
@@ -256,14 +257,7 @@ class _JournalEntryViewState extends State<JournalEntryView> {
                       ),
                     ),
                     icon: _saving
-                        ? const SizedBox(
-                            width: 20,
-                            height: 20,
-                            child: CircularProgressIndicator(
-                              strokeWidth: 2.2,
-                              color: Colors.white,
-                            ),
-                          )
+                        ? const ButtonBusy()
                         : const Icon(Icons.check_rounded, size: 22),
                     label: Text(l.journalSave, style: AppText.labelLarge),
                   ),
@@ -297,7 +291,7 @@ class _QuestionCard extends StatelessWidget {
       padding: const EdgeInsets.fromLTRB(16, 16, 16, 10),
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(18),
+        borderRadius: BorderRadius.circular(16),
         border: Border.all(color: AppColors.border),
       ),
       child: Column(
@@ -379,8 +373,8 @@ class _GratitudeCard extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.fromLTRB(16, 16, 16, 14),
       decoration: BoxDecoration(
-        gradient: AppColors.purpleGradient,
-        borderRadius: BorderRadius.circular(18),
+        color: AppColors.deepPurple,
+        borderRadius: BorderRadius.circular(16),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,

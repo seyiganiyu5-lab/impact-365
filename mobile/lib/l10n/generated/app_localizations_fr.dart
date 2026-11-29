@@ -98,7 +98,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get homeVerseOfDay => 'Verset du jour';
 
   @override
-  String get homeStartDevotion => 'COMMENCER MA DÉVOTION';
+  String get homeStartDevotion => 'Commencer ma dévotion';
 
   @override
   String get homeThemeOfDay => 'Thème du jour';
@@ -144,28 +144,28 @@ class AppLocalizationsFr extends AppLocalizations {
   String get slotNight => 'Soir';
 
   @override
-  String get devotionTitle => '5 MINUTES AVEC DIEU';
+  String get devotionTitle => '5 minutes avec Dieu';
 
   @override
-  String get devotionGodSays => 'CE QUE DIEU DIT';
+  String get devotionGodSays => 'Ce que Dieu dit';
 
   @override
-  String get devotionIUnderstand => 'CE QUE JE COMPRENDS';
+  String get devotionIUnderstand => 'Ce que je comprends';
 
   @override
-  String get devotionIDo => 'CE QUE JE FAIS';
+  String get devotionIDo => 'Ce que je fais';
 
   @override
-  String get devotionDone => 'J\'AI COMPRIS';
+  String get devotionDone => 'J\'ai compris';
 
   @override
   String get devotionCompleted => 'Terminé';
 
   @override
-  String get devotionListen => 'ÉCOUTER EN AUDIO';
+  String get devotionListen => 'Écouter en audio';
 
   @override
-  String get devotionPause => 'METTRE EN PAUSE';
+  String get devotionPause => 'Mettre en pause';
 
   @override
   String get devotionQuestionTitle => 'Une question ?';
@@ -321,10 +321,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String get impactChallenge => 'Défi du jour';
 
   @override
-  String get impactAccept => 'JE RELÈVE LE DÉFI';
+  String get impactAccept => 'Je relève le défi';
 
   @override
-  String get impactDone => 'DÉFI RELEVÉ';
+  String get impactDone => 'Défi relevé';
 
   @override
   String get impactWeek => 'Ma progression cette semaine';
@@ -594,7 +594,7 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get newBadge => 'NOUVEAU';
+  String get newBadge => 'Nouveau';
 
   @override
   String get commonCancel => 'Annuler';
@@ -882,14 +882,14 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String homeHello(String name) {
-    return 'Bonjour $name 👋';
+    return 'Bonjour $name';
   }
 
   @override
   String get homeTagline => 'Une nouvelle journée,\nun nouvel impact.';
 
   @override
-  String get homeReadAgain => 'RELIRE MA DÉVOTION';
+  String get homeReadAgain => 'Relire ma dévotion';
 
   @override
   String get homeDevotionSoon => 'Dévotion bientôt disponible';
@@ -987,7 +987,7 @@ class AppLocalizationsFr extends AppLocalizations {
       'Lundi,Mardi,Mercredi,Jeudi,Vendredi,Samedi,Dimanche';
 
   @override
-  String get devotionAudioSoon => 'AUDIO BIENTÔT DISPONIBLE';
+  String get devotionAudioSoon => 'Audio bientôt disponible';
 
   @override
   String get devotionMenuSave => 'Enregistrer la dévotion';
@@ -1141,7 +1141,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get impactConfirmTitle => 'Défi relevé ?';
 
   @override
-  String get impactConfirmDone => 'C\'EST FAIT !';
+  String get impactConfirmDone => 'C\'est fait !';
 
   @override
   String get impactBravoTitle => 'Bravo !';
@@ -1207,7 +1207,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get sosDescribeRequired => 'Écris quelques mots sur ton besoin.';
 
   @override
-  String get sosSentTitle => 'Demande envoyée 🙏';
+  String get sosSentTitle => 'Demande envoyée';
 
   @override
   String get sosSentText =>
@@ -1311,14 +1311,14 @@ class AppLocalizationsFr extends AppLocalizations {
   String get prayerDeleteConfirm => 'Supprimer ce sujet de prière ?';
 
   @override
-  String get prayerAnsweredSheetTitle => 'Gloire à Dieu ! 🙌';
+  String get prayerAnsweredSheetTitle => 'Gloire à Dieu !';
 
   @override
   String get prayerAnsweredSheetText =>
       'Raconte ce que Dieu a fait. Ton témoignage fortifiera ta foi.';
 
   @override
-  String get prayerAnsweredDone => 'Ajoutée à tes prières exaucées ✨';
+  String get prayerAnsweredDone => 'Ajoutée à tes prières exaucées';
 
   @override
   String get prayerTitleRequired => 'Écris ton sujet de prière.';

@@ -293,7 +293,7 @@ class _NextButton extends StatelessWidget {
   }
 }
 
-/// Small "🌐 FR" button to pick the app language before signing in.
+/// Small "FR" button to pick the app language before signing in.
 class _LanguageButton extends StatelessWidget {
   const _LanguageButton();
 

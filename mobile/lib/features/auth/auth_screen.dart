@@ -235,24 +235,10 @@ class _AuthScreenState extends State<AuthScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final size = MediaQuery.sizeOf(context);
     return Scaffold(
       backgroundColor: AppColors.warmWhite,
       body: Stack(
         children: [
-          // Same soft circle as the welcome page.
-          Positioned(
-            top: -size.width * 0.25,
-            right: -size.width * 0.2,
-            child: Container(
-              width: size.width * 0.7,
-              height: size.width * 0.7,
-              decoration: const BoxDecoration(
-                shape: BoxShape.circle,
-                color: Color(0xFFF3F1EB),
-              ),
-            ),
-          ),
           SafeArea(
             child: AnimatedSwitcher(
               duration: const Duration(milliseconds: 300),
@@ -743,7 +729,7 @@ class _VerifyCodeViewState extends State<_VerifyCodeView> {
             ),
             child: Text(
               _wait > 0 ? l.authResendIn(_wait) : l.authResend,
-              style: AppText.labelMedium.copyWith(fontSize: 14),
+              style: AppText.labelMedium,
             ),
           ),
         ],

@@ -57,6 +57,7 @@ class _MyHelpRequestsScreenState extends State<MyHelpRequestsScreen> {
               child: RefreshIndicator(
                 onRefresh: _refresh,
                 child: AsyncView<List<MyHelpRequest>>(
+                  skeleton: const SkeletonList(header: false),
                   future: _future,
                   onRetry: _refresh,
                   builder: (context, list) => MyHelpRequestsBody(
@@ -100,8 +101,8 @@ class MyHelpRequestsBody extends StatelessWidget {
         physics: const AlwaysScrollableScrollPhysics(),
         padding: const EdgeInsets.fromLTRB(32, 64, 32, 24),
         children: [
-          const Center(child: Text('🕊️', style: TextStyle(fontSize: 48))),
-          const SizedBox(height: 14),
+          const Center(child: EmptyIcon(Icons.inbox_outlined)),
+          const SizedBox(height: 16),
           Text(
             l.sosMyEmpty,
             textAlign: TextAlign.center,
@@ -114,7 +115,9 @@ class MyHelpRequestsBody extends StatelessWidget {
               style: FilledButton.styleFrom(
                 backgroundColor: AppColors.gold,
                 minimumSize: const Size(0, 48),
-                shape: const StadiumBorder(),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(14),
+                ),
               ),
               icon: const Icon(Icons.add_rounded),
               label: Text(l.sosNeedHelp, style: AppText.labelLarge),
@@ -199,7 +202,7 @@ class _RequestCardState extends State<_RequestCard> {
       padding: const EdgeInsets.fromLTRB(16, 14, 14, 12),
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(18),
+        borderRadius: BorderRadius.circular(16),
         border: Border.all(color: AppColors.border),
       ),
       child: Column(
@@ -256,10 +259,12 @@ class _RequestCardState extends State<_RequestCard> {
                         color: AppColors.deepPurple,
                       ),
                       const SizedBox(width: 6),
-                      Text(
-                        l.sosLeaderReply,
-                        style: AppText.labelSmall.copyWith(
-                          color: AppColors.deepPurple,
+                      Flexible(
+                        child: Text(
+                          l.sosLeaderReply,
+                          style: AppText.caption.copyWith(
+                            color: AppColors.deepPurple,
+                          ),
                         ),
                       ),
                     ],
@@ -279,7 +284,7 @@ class _RequestCardState extends State<_RequestCard> {
             const SizedBox(height: 12),
             Text(
               l.sosOffers(r.offers.length),
-              style: AppText.labelSmall.copyWith(color: AppColors.goldDark),
+              style: AppText.caption.copyWith(color: AppColors.goldDark),
             ),
             for (final o in r.offers)
               Padding(
@@ -306,7 +311,7 @@ class _RequestCardState extends State<_RequestCard> {
                             TextSpan(
                               text: '${o.helperName ?? l.sosHelperDefault} : ',
                               style: const TextStyle(
-                                fontWeight: FontWeight.w600,
+                                fontWeight: FontWeight.w500,
                               ),
                             ),
                             TextSpan(text: o.message),
@@ -329,13 +334,9 @@ class _RequestCardState extends State<_RequestCard> {
                   foregroundColor: const Color(0xFF2E7D4F),
                 ),
                 icon: _busy
-                    ? const SizedBox(
-                        width: 16,
-                        height: 16,
-                        child: CircularProgressIndicator(strokeWidth: 2),
-                      )
+                    ? const ButtonBusy(onDark: false)
                     : const Icon(Icons.check_circle_outline_rounded, size: 18),
-                label: Text(l.sosMarkResolved, style: AppText.labelSmall),
+                label: Text(l.sosMarkResolved, style: AppText.labelMedium),
               ),
             ),
           ],

@@ -42,6 +42,7 @@ class _CommunityPrayersScreenState extends State<CommunityPrayersScreen> {
               child: RefreshIndicator(
                 onRefresh: _refresh,
                 child: AsyncView<List<CommunityPrayer>>(
+                  skeleton: const SkeletonList(header: false),
                   future: _future,
                   onRetry: _refresh,
                   builder: (context, list) =>
@@ -71,55 +72,19 @@ class CommunityPrayersBody extends StatelessWidget {
       physics: const AlwaysScrollableScrollPhysics(),
       padding: const EdgeInsets.fromLTRB(20, 8, 20, 24),
       children: [
-        // Verse + invitation.
-        Container(
-          padding: const EdgeInsets.fromLTRB(16, 16, 16, 16),
-          decoration: BoxDecoration(
-            color: AppColors.deepPurple,
-            borderRadius: BorderRadius.circular(20),
-          ),
-          child: Row(
-            children: [
-              Container(
-                width: 46,
-                height: 46,
-                alignment: Alignment.center,
-                decoration: BoxDecoration(
-                  color: Colors.white.withValues(alpha: 0.12),
-                  shape: BoxShape.circle,
-                ),
-                child: const Text('🤲', style: TextStyle(fontSize: 24)),
-              ),
-              const SizedBox(width: 14),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      l.prayerCommunityVerse,
-                      style: AppText.titleSmall.copyWith(color: AppColors.gold),
-                    ),
-                    const SizedBox(height: 4),
-                    Text(
-                      l.prayerCommunityIntro,
-                      style: AppText.bodySmall.copyWith(
-                        color: Colors.white.withValues(alpha: 0.85),
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ],
-          ),
+        // Invitation, then the wall.
+        Text(
+          l.prayerCommunityIntro,
+          style: AppText.bodyMedium.copyWith(color: AppColors.muted),
         ),
-        const SizedBox(height: 16),
+        const SizedBox(height: 20),
         if (prayers.isEmpty)
           Padding(
             padding: const EdgeInsets.fromLTRB(16, 40, 16, 0),
             child: Column(
               children: [
-                const Text('🕊️', style: TextStyle(fontSize: 44)),
-                const SizedBox(height: 12),
+                const EmptyIcon(Icons.volunteer_activism_outlined),
+                const SizedBox(height: 16),
                 Text(
                   l.prayerCommunityEmpty,
                   textAlign: TextAlign.center,

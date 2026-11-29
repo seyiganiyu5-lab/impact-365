@@ -5,6 +5,7 @@ import '../../core/theme.dart';
 import '../../data/models.dart';
 import '../../data/repository.dart';
 import '../../widgets/common.dart';
+import '../../widgets/tab_header.dart';
 
 /// What the Impact tab shows (public so tests can render it).
 class ImpactData {
@@ -55,6 +56,7 @@ class _ImpactScreenState extends State<ImpactScreen> {
         child: RefreshIndicator(
           onRefresh: _refresh,
           child: AsyncView<ImpactData>(
+            skeleton: const TabSkeleton(hero: 220, items: 1),
             future: _future,
             onRetry: _refresh,
             builder: (context, data) =>
@@ -90,23 +92,7 @@ class ImpactBody extends StatelessWidget {
         24 + MediaQuery.paddingOf(context).bottom,
       ),
       children: [
-        const SizedBox(height: 12),
-        Text(
-          l.impactTitle,
-          textAlign: TextAlign.center,
-          style: AppText.titleLarge.copyWith(
-            color: AppColors.deepPurple,
-            fontSize: 24,
-            fontWeight: FontWeight.w700,
-          ),
-        ),
-        const SizedBox(height: 4),
-        Text(
-          l.impactSubtitle,
-          textAlign: TextAlign.center,
-          style: AppText.bodySmall.copyWith(color: AppColors.deepPurple),
-        ),
-        const SizedBox(height: 24),
+        TabHeader(title: l.impactTitle),
 
         if (c == null)
           const _NoChallengeCard()
@@ -117,7 +103,7 @@ class ImpactBody extends StatelessWidget {
                 ? null
                 : () => _showCompleteSheet(context, c, onComplete),
           ),
-        const SizedBox(height: 16),
+        const SizedBox(height: 12),
 
         // Three counters.
         IntrinsicHeight(
@@ -126,23 +112,20 @@ class ImpactBody extends StatelessWidget {
             children: [
               Expanded(
                 child: _StatTile(
-                  emoji: '🔥',
                   value: '${s.streak}',
                   label: l.impactStreakLabel,
                 ),
               ),
-              const SizedBox(width: 10),
+              const SizedBox(width: 12),
               Expanded(
                 child: _StatTile(
-                  emoji: '🏆',
                   value: '${s.challengesCompleted}',
                   label: l.impactTotalLabel,
                 ),
               ),
-              const SizedBox(width: 10),
+              const SizedBox(width: 12),
               Expanded(
                 child: _StatTile(
-                  emoji: '📅',
                   value: '${s.weekChallengeDays.length}/7',
                   label: l.impactWeekLabel,
                 ),
@@ -150,7 +133,7 @@ class ImpactBody extends StatelessWidget {
             ],
           ),
         ),
-        const SizedBox(height: 16),
+        const SizedBox(height: 12),
         _WeekCard(days: s.weekChallengeDays),
       ],
     );
@@ -206,10 +189,9 @@ class _ChallengeCard extends StatelessWidget {
                   borderRadius: BorderRadius.circular(20),
                 ),
                 child: Text(
-                  l.impactChallenge.toUpperCase(),
-                  style: AppText.labelSmall.copyWith(
+                  l.impactChallenge,
+                  style: AppText.labelMedium.copyWith(
                     color: AppColors.goldLight,
-                    letterSpacing: 0.8,
                   ),
                 ),
               ),
@@ -218,10 +200,8 @@ class _ChallengeCard extends StatelessWidget {
                 const Icon(
                   Icons.check_circle_rounded,
                   color: AppColors.gold,
-                  size: 28,
-                )
-              else
-                const Text('🎯', style: TextStyle(fontSize: 28)),
+                  size: 24,
+                ),
             ],
           ),
           const SizedBox(height: 16),
@@ -233,10 +213,7 @@ class _ChallengeCard extends StatelessWidget {
             const SizedBox(height: 8),
             Text(
               c.description!,
-              style: AppText.bodyMedium.copyWith(
-                color: Colors.white.withValues(alpha: 0.85),
-                height: 1.45,
-              ),
+              style: AppText.bodyMedium.copyWith(color: Colors.white70),
             ),
           ],
           if ((c.verseText ?? '').isNotEmpty) ...[
@@ -258,10 +235,7 @@ class _ChallengeCard extends StatelessWidget {
                 children: [
                   Text(
                     c.verseText!,
-                    style: AppText.scripture.copyWith(
-                      color: Colors.white,
-                      fontSize: 15,
-                    ),
+                    style: AppText.scripture.copyWith(color: Colors.white),
                   ),
                   if ((c.verseReference ?? '').isNotEmpty) ...[
                     const SizedBox(height: 6),
@@ -330,13 +304,13 @@ class _NoChallengeCard extends StatelessWidget {
       padding: const EdgeInsets.fromLTRB(20, 22, 20, 14),
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(24),
+        borderRadius: BorderRadius.circular(20),
         border: Border.all(color: AppColors.border),
       ),
       child: Column(
         children: [
-          const Text('🌱', style: TextStyle(fontSize: 40)),
-          const SizedBox(height: 10),
+          const EmptyIcon(Icons.flag_outlined),
+          const SizedBox(height: 16),
           Text(
             l.impactNoChallengeTitle,
             textAlign: TextAlign.center,
@@ -364,34 +338,27 @@ class _NoChallengeCard extends StatelessWidget {
 // ------------------------------------------------------------ stats + week
 
 class _StatTile extends StatelessWidget {
-  const _StatTile({
-    required this.emoji,
-    required this.value,
-    required this.label,
-  });
+  const _StatTile({required this.value, required this.label});
 
-  final String emoji;
   final String value;
   final String label;
 
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 14),
+      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 16),
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(18),
+        borderRadius: BorderRadius.circular(16),
         border: Border.all(color: AppColors.border),
       ),
       child: Column(
         children: [
-          Text(emoji, style: const TextStyle(fontSize: 22)),
-          const SizedBox(height: 6),
           Text(
             value,
-            style: AppText.titleLarge.copyWith(color: AppColors.deepPurple),
+            style: AppText.stat.copyWith(color: AppColors.deepPurple),
           ),
-          const SizedBox(height: 2),
+          const SizedBox(height: 4),
           Text(
             label,
             textAlign: TextAlign.center,
@@ -447,13 +414,11 @@ class _WeekCard extends StatelessWidget {
                       const SizedBox(height: 6),
                       Text(
                         letters[d - 1],
-                        style:
-                            (d == today ? AppText.labelSmall : AppText.caption)
-                                .copyWith(
-                                  color: d == today
-                                      ? AppColors.deepPurple
-                                      : AppColors.muted,
-                                ),
+                        style: AppText.caption.copyWith(
+                          color: d == today
+                              ? AppColors.deepPurple
+                              : AppColors.muted,
+                        ),
                       ),
                     ],
                   ),
@@ -590,7 +555,7 @@ class _CompleteSheetState extends State<_CompleteSheet> {
           const SizedBox(height: 12),
           SizedBox(
             width: double.infinity,
-            height: 54,
+            height: 52,
             child: FilledButton(
               onPressed: _busy ? null : _save,
               style: FilledButton.styleFrom(
@@ -600,14 +565,7 @@ class _CompleteSheetState extends State<_CompleteSheet> {
                 ),
               ),
               child: _busy
-                  ? const SizedBox(
-                      width: 22,
-                      height: 22,
-                      child: CircularProgressIndicator(
-                        strokeWidth: 2.4,
-                        color: Colors.white,
-                      ),
-                    )
+                  ? const ButtonBusy()
                   : Text(
                       l.impactConfirmDone,
                       style: AppText.labelLarge.copyWith(color: Colors.white),
@@ -637,17 +595,20 @@ class _BravoDialog extends StatelessWidget {
             Container(
               width: 84,
               height: 84,
-              decoration: const BoxDecoration(
-                color: AppColors.goldLight,
+              decoration: BoxDecoration(
+                color: AppColors.gold.withValues(alpha: 0.16),
                 shape: BoxShape.circle,
               ),
-              alignment: Alignment.center,
-              child: const Text('🎉', style: TextStyle(fontSize: 42)),
+              child: const Icon(
+                Icons.check_rounded,
+                color: AppColors.goldDark,
+                size: 40,
+              ),
             ),
             const SizedBox(height: 16),
             Text(
               l.impactBravoTitle,
-              style: AppText.headline.copyWith(color: AppColors.deepPurple),
+              style: AppText.titleLarge.copyWith(color: AppColors.deepPurple),
             ),
             const SizedBox(height: 8),
             Text(

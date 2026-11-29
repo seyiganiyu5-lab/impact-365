@@ -5,6 +5,7 @@ import '../../core/theme.dart';
 import '../../data/models.dart';
 import '../../data/repository.dart';
 import '../../widgets/common.dart';
+import '../../widgets/tab_header.dart';
 import 'add_prayer_sheet.dart';
 import 'prayer_widgets.dart';
 
@@ -59,6 +60,7 @@ class _PrayerRoomScreenState extends State<PrayerRoomScreen> {
           child: AsyncView<PrayerRoomData>(
             future: _future,
             onRetry: _refresh,
+            skeleton: const TabSkeleton(hero: 168),
             builder: (context, data) =>
                 PrayerRoomBody(data: data, onChanged: _refresh),
           ),
@@ -100,31 +102,14 @@ class PrayerRoomBody extends StatelessWidget {
         24 + MediaQuery.paddingOf(context).bottom,
       ),
       children: [
-        // Title, centred (like Parole).
-        const SizedBox(height: 12),
-        Text(
-          l.prayerRoomTitle,
-          textAlign: TextAlign.center,
-          style: AppText.titleLarge.copyWith(
-            color: AppColors.deepPurple,
-            fontSize: 24,
-            fontWeight: FontWeight.w700,
-          ),
-        ),
-        const SizedBox(height: 4),
-        Text(
-          l.prayerShortVerse,
-          textAlign: TextAlign.center,
-          style: AppText.bodySmall.copyWith(color: AppColors.deepPurple),
-        ),
-        const SizedBox(height: 24),
+        TabHeader(title: l.prayerRoomTitle),
 
         _PrayHeroCard(
           onAdd: () async {
             if (await showAddPrayerSheet(context)) onChanged();
           },
         ),
-        const SizedBox(height: 14),
+        const SizedBox(height: 12),
 
         // My prayers: one card, both counts, one page (with its two tabs).
         _MyPrayersCard(
@@ -132,7 +117,7 @@ class PrayerRoomBody extends StatelessWidget {
           answered: s.prayersAnswered,
           onTap: () => open('/prayers/mine'),
         ),
-        const SizedBox(height: 28),
+        const SizedBox(height: 32),
 
         // Community wall preview.
         Row(
@@ -152,13 +137,13 @@ class PrayerRoomBody extends StatelessWidget {
             ),
           ],
         ),
-        const SizedBox(height: 6),
+        const SizedBox(height: 8),
         if (data.community.isEmpty)
           Container(
-            padding: const EdgeInsets.all(18),
+            padding: const EdgeInsets.all(20),
             decoration: BoxDecoration(
               color: Colors.white,
-              borderRadius: BorderRadius.circular(18),
+              borderRadius: BorderRadius.circular(16),
               border: Border.all(color: AppColors.border),
             ),
             child: Text(
@@ -170,9 +155,9 @@ class PrayerRoomBody extends StatelessWidget {
         else
           for (final p in data.community) ...[
             CommunityPrayerCard(prayer: p),
-            const SizedBox(height: 10),
+            const SizedBox(height: 12),
           ],
-        const SizedBox(height: 20),
+        const SizedBox(height: 32),
 
         // More.
         Text(
@@ -221,24 +206,15 @@ class _PrayHeroCard extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.fromLTRB(20, 20, 20, 18),
       decoration: BoxDecoration(
-        gradient: AppColors.purpleGradient,
-        borderRadius: BorderRadius.circular(24),
+        color: AppColors.deepPurple,
+        borderRadius: BorderRadius.circular(20),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Expanded(
-                child: Text(
-                  l.prayerHeroTitle,
-                  style: AppText.titleLarge.copyWith(color: AppColors.gold),
-                ),
-              ),
-              const SizedBox(width: 8),
-              const Text('🙏', style: TextStyle(fontSize: 34)),
-            ],
+          Text(
+            l.prayerHeroTitle,
+            style: AppText.titleLarge.copyWith(color: AppColors.gold),
           ),
           const SizedBox(height: 8),
           Text.rich(
@@ -246,25 +222,19 @@ class _PrayHeroCard extends StatelessWidget {
               children: [
                 TextSpan(
                   text: '${l.prayerHeroText} ',
-                  style: AppText.bodyMedium.copyWith(
-                    color: Colors.white,
-                    fontStyle: FontStyle.italic,
-                  ),
+                  style: AppText.bodyMedium.copyWith(color: Colors.white70),
                 ),
                 TextSpan(
                   text: l.prayerHeroRef,
-                  style: AppText.bodySmall.copyWith(
-                    color: AppColors.goldLight,
-                    fontWeight: FontWeight.w600,
-                  ),
+                  style: AppText.bodySmall.copyWith(color: AppColors.goldLight),
                 ),
               ],
             ),
           ),
-          const SizedBox(height: 18),
+          const SizedBox(height: 20),
           SizedBox(
             width: double.infinity,
-            height: 50,
+            height: 48,
             child: FilledButton.icon(
               onPressed: onAdd,
               style: FilledButton.styleFrom(
@@ -301,14 +271,14 @@ class _MyPrayersCard extends StatelessWidget {
     final l = context.l10n;
     return Material(
       color: Colors.white,
-      borderRadius: BorderRadius.circular(18),
+      borderRadius: BorderRadius.circular(16),
       child: InkWell(
-        borderRadius: BorderRadius.circular(18),
+        borderRadius: BorderRadius.circular(16),
         onTap: onTap,
         child: Ink(
-          padding: const EdgeInsets.fromLTRB(16, 14, 10, 14),
+          padding: const EdgeInsets.fromLTRB(16, 16, 10, 16),
           decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(18),
+            borderRadius: BorderRadius.circular(16),
             border: Border.all(color: AppColors.border),
           ),
           child: Row(
@@ -374,7 +344,7 @@ class _MyPrayersCard extends StatelessWidget {
   }
 }
 
-/// "🔥 3 En cours" inside the "Mes prières" card.
+/// "3 En cours" inside the "Mes prières" card.
 class _Count extends StatelessWidget {
   const _Count({
     required this.icon,
@@ -397,7 +367,7 @@ class _Count extends StatelessWidget {
         const SizedBox(width: 4),
         Text(
           '$count',
-          style: AppText.labelLarge.copyWith(color: AppColors.ink),
+          style: AppText.titleSmall.copyWith(color: AppColors.ink),
         ),
         const SizedBox(width: 4),
         Text(label, style: AppText.bodySmall.copyWith(color: AppColors.muted)),
@@ -425,17 +395,17 @@ class _ShortcutTile extends StatelessWidget {
   Widget build(BuildContext context) {
     return Material(
       color: AppColors.deepPurple,
-      borderRadius: BorderRadius.circular(18),
+      borderRadius: BorderRadius.circular(16),
       child: InkWell(
-        borderRadius: BorderRadius.circular(18),
+        borderRadius: BorderRadius.circular(16),
         onTap: onTap,
         child: Padding(
-          padding: const EdgeInsets.all(14),
+          padding: const EdgeInsets.all(16),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Icon(icon, color: AppColors.gold, size: 26),
-              const SizedBox(height: 10),
+              Icon(icon, color: AppColors.gold, size: 24),
+              const SizedBox(height: 12),
               Text(
                 title,
                 maxLines: 1,

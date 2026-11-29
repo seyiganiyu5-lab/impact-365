@@ -86,6 +86,7 @@ class _JournalScreenState extends State<JournalScreen> {
               child: RefreshIndicator(
                 onRefresh: _refresh,
                 child: AsyncView<List<JournalEntry>>(
+                  skeleton: const TabSkeleton(hero: 200, items: 2),
                   future: _future,
                   onRetry: _refresh,
                   builder: (context, entries) =>
@@ -159,8 +160,8 @@ class JournalHomeBody extends StatelessWidget {
                   borderRadius: BorderRadius.circular(20),
                 ),
                 child: Text(
-                  '🔥 ${l.journalStreak(streak)}',
-                  style: AppText.labelSmall.copyWith(color: AppColors.goldDark),
+                  l.journalStreak(streak),
+                  style: AppText.caption.copyWith(color: AppColors.goldDark),
                 ),
               ),
           ],
@@ -178,13 +179,13 @@ class JournalHomeBody extends StatelessWidget {
             padding: const EdgeInsets.fromLTRB(20, 24, 20, 24),
             decoration: BoxDecoration(
               color: Colors.white,
-              borderRadius: BorderRadius.circular(18),
+              borderRadius: BorderRadius.circular(16),
               border: Border.all(color: AppColors.border),
             ),
             child: Column(
               children: [
-                const Text('📖', style: TextStyle(fontSize: 40)),
-                const SizedBox(height: 10),
+                const EmptyIcon(Icons.edit_note_rounded),
+                const SizedBox(height: 16),
                 Text(
                   l.journalEmpty,
                   textAlign: TextAlign.center,
@@ -197,7 +198,7 @@ class JournalHomeBody extends StatelessWidget {
           for (final e in entries)
             if (e.date != null) ...[
               _PageCard(entry: e, onTap: () => onOpen(_dayOf(e.date!))),
-              const SizedBox(height: 10),
+              const SizedBox(height: 12),
             ],
         const SizedBox(height: 16),
         _VerseCard(),
@@ -262,7 +263,6 @@ class JournalProgress extends StatelessWidget {
         Text(
           context.l10n.journalFilled(count),
           style: AppText.caption.copyWith(
-            fontSize: 11,
             color: onDark ? Colors.white70 : AppColors.muted,
           ),
         ),
@@ -289,15 +289,15 @@ class _TodayCard extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.fromLTRB(18, 18, 18, 18),
       decoration: BoxDecoration(
-        gradient: AppColors.purpleGradient,
-        borderRadius: BorderRadius.circular(22),
+        color: AppColors.deepPurple,
+        borderRadius: BorderRadius.circular(20),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
             '${l.commonToday} · ${formatDay(context, day)}',
-            style: AppText.labelSmall.copyWith(color: AppColors.gold),
+            style: AppText.caption.copyWith(color: AppColors.gold),
           ),
           const SizedBox(height: 6),
           Text(
@@ -367,7 +367,7 @@ class _WeekStrip extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 12),
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(18),
+        borderRadius: BorderRadius.circular(16),
         border: Border.all(color: AppColors.border),
       ),
       child: Row(
@@ -418,9 +418,7 @@ class _DayDot extends StatelessWidget {
             maxLines: 1,
             overflow: TextOverflow.clip,
             style: AppText.caption.copyWith(
-              fontSize: 11,
               color: isToday ? AppColors.deepPurple : AppColors.muted,
-              fontWeight: isToday ? FontWeight.w700 : FontWeight.w500,
             ),
           ),
           const SizedBox(height: 6),
@@ -442,7 +440,7 @@ class _DayDot extends StatelessWidget {
                 ? const Icon(Icons.check_rounded, color: Colors.white, size: 18)
                 : Text(
                     '${day.day}',
-                    style: AppText.labelSmall.copyWith(
+                    style: AppText.caption.copyWith(
                       color: future
                           ? AppColors.border
                           : isToday
@@ -471,14 +469,14 @@ class _PageCard extends StatelessWidget {
     final month = l.monthsShort.split(',')[d.month - 1];
     return Material(
       color: Colors.white,
-      borderRadius: BorderRadius.circular(18),
+      borderRadius: BorderRadius.circular(16),
       child: InkWell(
-        borderRadius: BorderRadius.circular(18),
+        borderRadius: BorderRadius.circular(16),
         onTap: onTap,
         child: Ink(
           padding: const EdgeInsets.fromLTRB(12, 12, 10, 12),
           decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(18),
+            borderRadius: BorderRadius.circular(16),
             border: Border.all(color: AppColors.border),
           ),
           child: Row(
@@ -496,13 +494,12 @@ class _PageCard extends StatelessWidget {
                       weekday,
                       maxLines: 1,
                       style: AppText.caption.copyWith(
-                        fontSize: 10.5,
                         color: AppColors.deepPurple,
                       ),
                     ),
                     Text(
                       '${d.day}',
-                      style: AppText.titleLarge.copyWith(
+                      style: AppText.stat.copyWith(
                         color: AppColors.deepPurple,
                         height: 1.1,
                       ),
@@ -511,7 +508,6 @@ class _PageCard extends StatelessWidget {
                       month,
                       maxLines: 1,
                       style: AppText.caption.copyWith(
-                        fontSize: 10.5,
                         color: AppColors.deepPurple,
                       ),
                     ),
@@ -551,7 +547,7 @@ class _VerseCard extends StatelessWidget {
       padding: const EdgeInsets.fromLTRB(16, 16, 16, 16),
       decoration: BoxDecoration(
         color: AppColors.beige,
-        borderRadius: BorderRadius.circular(18),
+        borderRadius: BorderRadius.circular(16),
       ),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,

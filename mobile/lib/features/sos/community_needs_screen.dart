@@ -42,6 +42,7 @@ class _CommunityNeedsScreenState extends State<CommunityNeedsScreen> {
               child: RefreshIndicator(
                 onRefresh: _refresh,
                 child: AsyncView<List<HelpNeed>>(
+                  skeleton: const SkeletonList(header: false),
                   future: _future,
                   onRetry: _refresh,
                   builder: (context, needs) =>
@@ -103,7 +104,7 @@ class _CommunityNeedsBodyState extends State<CommunityNeedsBody> {
               ),
               for (final c in HelpCategory.values)
                 _FilterChip(
-                  label: '${categoryEmoji(c)} ${categoryLabel(context, c)}',
+                  label: categoryLabel(context, c),
                   selected: _filter == c,
                   onTap: () => setState(() => _filter = c),
                 ),
@@ -116,8 +117,8 @@ class _CommunityNeedsBodyState extends State<CommunityNeedsBody> {
             padding: const EdgeInsets.fromLTRB(32, 48, 32, 0),
             child: Column(
               children: [
-                const Text('🌿', style: TextStyle(fontSize: 44)),
-                const SizedBox(height: 12),
+                const EmptyIcon(Icons.handshake_outlined),
+                const SizedBox(height: 16),
                 Text(
                   l.sosEmpty,
                   textAlign: TextAlign.center,
@@ -184,8 +185,7 @@ class _FilterChip extends StatelessWidget {
             padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
             child: Text(
               label,
-              style: AppText.labelSmall.copyWith(
-                fontSize: 12.5,
+              style: AppText.labelMedium.copyWith(
                 color: selected ? Colors.white : AppColors.ink,
               ),
             ),
@@ -215,7 +215,7 @@ class _NeedCard extends StatelessWidget {
       padding: const EdgeInsets.fromLTRB(16, 14, 14, 14),
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(18),
+        borderRadius: BorderRadius.circular(16),
         border: Border.all(color: AppColors.border),
       ),
       child: Column(
@@ -274,7 +274,7 @@ class _NeedCard extends StatelessWidget {
                     const SizedBox(width: 4),
                     Text(
                       l.sosOffered,
-                      style: AppText.labelSmall.copyWith(
+                      style: AppText.caption.copyWith(
                         color: AppColors.goldDark,
                       ),
                     ),
@@ -291,10 +291,7 @@ class _NeedCard extends StatelessWidget {
                     shape: const StadiumBorder(),
                   ),
                   icon: const Icon(Icons.handshake_outlined, size: 18),
-                  label: Text(
-                    l.sosOffer,
-                    style: AppText.labelSmall.copyWith(fontSize: 12.5),
-                  ),
+                  label: Text(l.sosOffer, style: AppText.labelMedium),
                 ),
             ],
           ),
@@ -381,7 +378,7 @@ class _OfferSheetState extends State<_OfferSheet> {
           ],
           const SizedBox(height: 12),
           SizedBox(
-            height: 54,
+            height: 52,
             child: FilledButton.icon(
               onPressed: _busy ? null : _send,
               style: FilledButton.styleFrom(
@@ -391,14 +388,7 @@ class _OfferSheetState extends State<_OfferSheet> {
                 ),
               ),
               icon: _busy
-                  ? const SizedBox(
-                      width: 20,
-                      height: 20,
-                      child: CircularProgressIndicator(
-                        strokeWidth: 2.2,
-                        color: Colors.white,
-                      ),
-                    )
+                  ? const ButtonBusy()
                   : const Icon(Icons.send_rounded, size: 20),
               label: Text(l.commonSubmit, style: AppText.labelLarge),
             ),

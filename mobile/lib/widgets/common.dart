@@ -7,6 +7,9 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../core/theme.dart';
 import '../l10n/generated/app_localizations.dart';
+import 'skeleton.dart';
+
+export 'skeleton.dart';
 
 extension L10nX on BuildContext {
   AppLocalizations get l10n => AppLocalizations.of(this);
@@ -61,19 +64,17 @@ class BrandLogo extends StatelessWidget {
           children: [
             Text(
               'IMPACT-365',
-              style: TextStyle(
+              style: AppText.headline.copyWith(
                 fontSize: size * 0.5,
-                fontWeight: FontWeight.w800,
+                height: 1.1,
                 color: color,
-                letterSpacing: 0.5,
               ),
             ),
             Text(
-              '— ${context.l10n.appTagline} —',
-              style: TextStyle(
-                fontSize: size * 0.24,
+              context.l10n.appTagline,
+              style: AppText.caption.copyWith(
+                fontSize: size * 0.26,
                 color: AppColors.gold,
-                fontWeight: FontWeight.w500,
               ),
             ),
           ],
@@ -126,7 +127,7 @@ class AppCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final radius = BorderRadius.circular(20);
+    final radius = BorderRadius.circular(16);
     return Padding(
       padding: margin,
       child: Material(
@@ -136,13 +137,9 @@ class AppCard extends StatelessWidget {
             color: gradient == null ? color : null,
             gradient: gradient,
             borderRadius: radius,
-            boxShadow: const [
-              BoxShadow(
-                color: AppColors.shadow,
-                blurRadius: 18,
-                offset: Offset(0, 6),
-              ),
-            ],
+            border: gradient == null && color == Colors.white
+                ? Border.all(color: AppColors.border)
+                : null,
           ),
           child: InkWell(
             borderRadius: radius,
@@ -292,13 +289,13 @@ class GoldButton extends StatelessWidget {
       child: Material(
         color: Colors.transparent,
         child: Ink(
-          height: 54,
+          height: 52,
           decoration: BoxDecoration(
-            gradient: AppColors.goldGradient,
-            borderRadius: BorderRadius.circular(16),
+            color: AppColors.gold,
+            borderRadius: BorderRadius.circular(14),
           ),
           child: InkWell(
-            borderRadius: BorderRadius.circular(16),
+            borderRadius: BorderRadius.circular(14),
             onTap: onPressed,
             child: Padding(
               padding: const EdgeInsets.symmetric(horizontal: 20),
@@ -407,15 +404,36 @@ class EmptyState extends StatelessWidget {
       padding: const EdgeInsets.symmetric(vertical: 48, horizontal: 24),
       child: Column(
         children: [
-          Icon(icon ?? Icons.spa_outlined, size: 48, color: AppColors.gold),
-          const SizedBox(height: 12),
+          EmptyIcon(icon ?? Icons.spa_outlined),
+          const SizedBox(height: 16),
           Text(
             message,
             textAlign: TextAlign.center,
-            style: AppText.bodyLarge.copyWith(color: AppColors.muted),
+            style: AppText.bodyMedium.copyWith(color: AppColors.muted),
           ),
         ],
       ),
+    );
+  }
+}
+
+/// The quiet icon at the top of an empty list: a line icon in a soft circle.
+class EmptyIcon extends StatelessWidget {
+  const EmptyIcon(this.icon, {super.key, this.size = 64});
+
+  final IconData icon;
+  final double size;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: size,
+      height: size,
+      decoration: const BoxDecoration(
+        color: AppColors.lavender,
+        shape: BoxShape.circle,
+      ),
+      child: Icon(icon, size: size * 0.44, color: AppColors.deepPurple),
     );
   }
 }
@@ -428,13 +446,18 @@ class AsyncView<T> extends StatelessWidget {
     required this.builder,
     this.onRetry,
     this.onDark = false,
+    this.skeleton,
   });
 
   final Future<T> future;
+
+  /// Shown while loading: grey shapes in the layout of the page.
+  /// Default: a list of cards.
+  final Widget? skeleton;
   final Widget Function(BuildContext context, T data) builder;
   final VoidCallback? onRetry;
 
-  /// Light spinner and text, for pages with a purple background.
+  /// Light skeleton and text, for pages with a purple background.
   final bool onDark;
 
   @override
@@ -443,14 +466,22 @@ class AsyncView<T> extends StatelessWidget {
       future: future,
       builder: (context, snap) {
         if (snap.connectionState != ConnectionState.done) {
-          return Center(
-            child: Padding(
-              padding: const EdgeInsets.all(32),
-              child: CircularProgressIndicator(
-                color: onDark ? AppColors.gold : AppColors.purple,
-              ),
-            ),
-          );
+          return skeleton ??
+              (onDark
+                  ? const Skeleton(
+                      onDark: true,
+                      child: Padding(
+                        padding: EdgeInsets.all(20),
+                        child: Column(
+                          children: [
+                            SkeletonBox(height: 120, radius: 16),
+                            SizedBox(height: 12),
+                            SkeletonBox(height: 72, radius: 16),
+                          ],
+                        ),
+                      ),
+                    )
+                  : const SkeletonList());
         }
         if (snap.hasError) {
           debugPrint('AsyncView error: ${snap.error}');

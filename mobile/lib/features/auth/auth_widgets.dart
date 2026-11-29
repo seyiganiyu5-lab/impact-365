@@ -143,7 +143,7 @@ class AuthButton extends StatelessWidget {
   Widget build(BuildContext context) {
     return SizedBox(
       width: double.infinity,
-      height: 56,
+      height: 52,
       child: FilledButton(
         onPressed: busy ? null : onPressed,
         style: FilledButton.styleFrom(
@@ -156,14 +156,7 @@ class AuthButton extends StatelessWidget {
           elevation: 0,
         ),
         child: busy
-            ? const SizedBox(
-                width: 22,
-                height: 22,
-                child: CircularProgressIndicator(
-                  strokeWidth: 2.4,
-                  color: Colors.white,
-                ),
-              )
+            ? const ButtonBusy()
             : Text(label, style: AppText.labelLarge),
       ),
     );
@@ -462,14 +455,7 @@ class SocialButton extends StatelessWidget {
             ),
           ),
           child: busy
-              ? SizedBox(
-                  width: 20,
-                  height: 20,
-                  child: CircularProgressIndicator(
-                    strokeWidth: 2.2,
-                    color: foreground,
-                  ),
-                )
+              ? const ButtonBusy(onDark: false)
               : Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [

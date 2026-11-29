@@ -91,7 +91,7 @@ class CountBadge extends StatelessWidget {
       ),
       child: Text(
         count > 99 ? '99+' : '$count',
-        style: AppText.labelSmall.copyWith(color: Colors.white, fontSize: 11),
+        style: AppText.labelSmall.copyWith(color: Colors.white),
       ),
     );
   }

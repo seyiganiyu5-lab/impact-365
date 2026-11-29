@@ -295,7 +295,7 @@ void main() {
     expect(find.text('Écris ton message.'), findsOneWidget);
     expect(started, isNull);
 
-    await tester.tap(find.text('🙏 Demande de prière'));
+    await tester.tap(find.text('Demande de prière'));
     await tester.pumpAndSettle();
     expect(find.text('Indique un sujet.'), findsNothing);
     await tester.enterText(find.byType(TextField).last, 'Pour ma santé');

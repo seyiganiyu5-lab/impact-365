@@ -103,7 +103,7 @@ class _SosRequestScreenState extends State<SosRequestScreen> {
                       mainAxisSpacing: 10,
                       crossAxisSpacing: 10,
                       // Square-ish tiles that grow with the phone's text
-                      // size (emoji + 2-line label always fit).
+                      // size (icon + 2-line label always fit).
                       mainAxisExtent: _tileHeight(context),
                     ),
                     children: [
@@ -138,7 +138,7 @@ class _SosRequestScreenState extends State<SosRequestScreen> {
                   Container(
                     decoration: BoxDecoration(
                       color: Colors.white,
-                      borderRadius: BorderRadius.circular(18),
+                      borderRadius: BorderRadius.circular(16),
                       border: Border.all(color: AppColors.border),
                     ),
                     child: Column(
@@ -166,11 +166,9 @@ class _SosRequestScreenState extends State<SosRequestScreen> {
                       ],
                     ),
                   ),
-                  const SizedBox(height: 20),
-                  const SosVerse(),
-                  const SizedBox(height: 20),
+                  const SizedBox(height: 32),
                   SizedBox(
-                    height: 56,
+                    height: 52,
                     child: FilledButton.icon(
                       onPressed: _sending ? null : _send,
                       style: FilledButton.styleFrom(
@@ -184,14 +182,7 @@ class _SosRequestScreenState extends State<SosRequestScreen> {
                         ),
                       ),
                       icon: _sending
-                          ? const SizedBox(
-                              width: 20,
-                              height: 20,
-                              child: CircularProgressIndicator(
-                                strokeWidth: 2.2,
-                                color: Colors.white,
-                              ),
-                            )
+                          ? const ButtonBusy()
                           : const Icon(Icons.send_rounded, size: 20),
                       label: Text(l.sosSend, style: AppText.labelLarge),
                     ),
@@ -211,7 +202,8 @@ double _tileHeight(BuildContext context) {
   final width = MediaQuery.sizeOf(context).width;
   final tile = (width - 40 - 20) / 3;
   final scale = MediaQuery.textScalerOf(context).scale(10) / 10;
-  final content = 12 + 6 + 4 + 38 * scale + 2 * 18 * scale;
+  // padding 12 + icon 24 + gap 8 + two label lines (18 each) + margin 4.
+  final content = 12 + 24 + 8 + 4 + 2 * 18 * scale;
   return tile / 1.05 > content ? tile / 1.05 : content;
 }
 
@@ -273,25 +265,24 @@ class _CategoryTile extends StatelessWidget {
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(16),
             border: Border.all(
-              color: selected ? AppColors.gold : AppColors.border,
-              width: selected ? 1.5 : 1,
+              color: selected ? AppColors.deepPurple : AppColors.border,
             ),
           ),
           padding: const EdgeInsets.all(6),
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              Text(
-                categoryEmoji(category),
-                style: const TextStyle(fontSize: 26),
+              Icon(
+                categoryIcon(category),
+                size: 24,
+                color: selected ? AppColors.gold : AppColors.deepPurple,
               ),
-              const SizedBox(height: 6),
+              const SizedBox(height: 8),
               Text(
                 categoryLabel(context, category),
                 textAlign: TextAlign.center,
                 maxLines: 2,
-                style: AppText.labelSmall.copyWith(
-                  fontSize: 12,
+                style: AppText.labelMedium.copyWith(
                   color: selected ? Colors.white : AppColors.ink,
                 ),
               ),

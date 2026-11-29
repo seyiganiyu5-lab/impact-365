@@ -16,15 +16,6 @@ String categoryLabel(BuildContext context, HelpCategory c) {
   };
 }
 
-String categoryEmoji(HelpCategory c) => switch (c) {
-  HelpCategory.prayer => '🙏',
-  HelpCategory.financial => '💰',
-  HelpCategory.health => '🩺',
-  HelpCategory.emotional => '💜',
-  HelpCategory.studiesWork => '🎓',
-  HelpCategory.other => '✨',
-};
-
 IconData categoryIcon(HelpCategory c) => switch (c) {
   HelpCategory.prayer => Icons.volunteer_activism_rounded,
   HelpCategory.financial => Icons.payments_outlined,
@@ -65,13 +56,13 @@ class StatusChip extends StatelessWidget {
       ),
       child: Text(
         statusLabel(context, status),
-        style: AppText.labelSmall.copyWith(color: color),
+        style: AppText.caption.copyWith(color: color),
       ),
     );
   }
 }
 
-/// Emoji in a soft circle, for a help category.
+/// The category's icon in a soft circle.
 class CategoryBadge extends StatelessWidget {
   const CategoryBadge({super.key, required this.category, this.size = 40});
 
@@ -83,14 +74,14 @@ class CategoryBadge extends StatelessWidget {
     return Container(
       width: size,
       height: size,
-      alignment: Alignment.center,
       decoration: const BoxDecoration(
         color: AppColors.lavender,
         shape: BoxShape.circle,
       ),
-      child: Text(
-        categoryEmoji(category),
-        style: TextStyle(fontSize: size * 0.48),
+      child: Icon(
+        categoryIcon(category),
+        size: size * 0.48,
+        color: AppColors.deepPurple,
       ),
     );
   }
@@ -106,105 +97,20 @@ class SosBanner extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.fromLTRB(20, 20, 18, 18),
       decoration: BoxDecoration(
-        gradient: AppColors.purpleGradient,
-        borderRadius: BorderRadius.circular(24),
+        color: AppColors.deepPurple,
+        borderRadius: BorderRadius.circular(20),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Expanded(
-                child: Text(
-                  l.sosBannerTitle,
-                  style: AppText.titleLarge.copyWith(color: AppColors.gold),
-                ),
-              ),
-              Container(
-                width: 48,
-                height: 48,
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  border: Border.all(color: AppColors.gold, width: 1.5),
-                ),
-                child: const Icon(
-                  Icons.favorite_rounded,
-                  color: Colors.white,
-                  size: 24,
-                ),
-              ),
-            ],
+          Text(
+            l.sosBannerTitle,
+            style: AppText.titleLarge.copyWith(color: AppColors.gold),
           ),
           const SizedBox(height: 8),
           Text(
             l.sosBannerText,
-            style: AppText.bodySmall.copyWith(
-              color: Colors.white.withValues(alpha: 0.85),
-              height: 1.45,
-            ),
-          ),
-          const SizedBox(height: 12),
-          Container(
-            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
-            decoration: BoxDecoration(
-              color: AppColors.gold.withValues(alpha: 0.16),
-              borderRadius: BorderRadius.circular(20),
-            ),
-            child: Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                const Icon(
-                  Icons.lock_outline_rounded,
-                  color: AppColors.goldLight,
-                  size: 14,
-                ),
-                const SizedBox(width: 6),
-                Flexible(
-                  child: Text(
-                    l.sosBannerTags,
-                    style: AppText.labelSmall.copyWith(
-                      color: AppColors.goldLight,
-                    ),
-                  ),
-                ),
-              ],
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-/// Matthieu 6:8, framed, at the bottom of the Holy SOS pages.
-class SosVerse extends StatelessWidget {
-  const SosVerse({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    final l = context.l10n;
-    return Container(
-      padding: const EdgeInsets.fromLTRB(16, 12, 16, 12),
-      decoration: BoxDecoration(
-        color: AppColors.lavender.withValues(alpha: 0.6),
-        borderRadius: BorderRadius.circular(16),
-        border: const Border(left: BorderSide(color: AppColors.gold, width: 3)),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(
-            l.sosVerse,
-            style: AppText.scripture.copyWith(
-              color: AppColors.deepPurple,
-              fontSize: 15,
-            ),
-          ),
-          const SizedBox(height: 4),
-          Text(
-            l.sosVerseRef,
-            style: AppText.scriptureRef.copyWith(color: AppColors.goldDark),
+            style: AppText.bodySmall.copyWith(color: Colors.white70),
           ),
         ],
       ),
