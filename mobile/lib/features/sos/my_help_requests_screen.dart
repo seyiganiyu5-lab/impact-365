@@ -54,7 +54,7 @@ class _MyHelpRequestsScreenState extends State<MyHelpRequestsScreen> {
               ),
             ),
             Expanded(
-              child: RefreshIndicator(
+              child: RefreshIndicator.noSpinner(
                 onRefresh: _refresh,
                 child: AsyncView<List<MyHelpRequest>>(
                   skeleton: const SkeletonList(header: false),

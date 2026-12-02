@@ -53,7 +53,7 @@ class _ImpactScreenState extends State<ImpactScreen> {
       body: SafeArea(
         // Content scrolls under the floating menu bar (like Home).
         bottom: false,
-        child: RefreshIndicator(
+        child: RefreshIndicator.noSpinner(
           onRefresh: _refresh,
           child: AsyncView<ImpactData>(
             skeleton: const TabSkeleton(hero: 220, items: 1),

@@ -39,7 +39,7 @@ class _CommunityNeedsScreenState extends State<CommunityNeedsScreen> {
           children: [
             PageTopBar(title: l.sosWantHelp),
             Expanded(
-              child: RefreshIndicator(
+              child: RefreshIndicator.noSpinner(
                 onRefresh: _refresh,
                 child: AsyncView<List<HelpNeed>>(
                   skeleton: const SkeletonList(header: false),

@@ -36,7 +36,7 @@ class _WordScreenState extends State<WordScreen> {
       body: SafeArea(
         // Content scrolls under the floating menu bar (like Home).
         bottom: false,
-        child: RefreshIndicator(
+        child: RefreshIndicator.noSpinner(
           onRefresh: _refresh,
           child: AsyncView<List<Devotion>>(
             future: _future,

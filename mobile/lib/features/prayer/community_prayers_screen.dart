@@ -39,7 +39,7 @@ class _CommunityPrayersScreenState extends State<CommunityPrayersScreen> {
           children: [
             PageTopBar(title: l.prayerCommunityTitle),
             Expanded(
-              child: RefreshIndicator(
+              child: RefreshIndicator.noSpinner(
                 onRefresh: _refresh,
                 child: AsyncView<List<CommunityPrayer>>(
                   skeleton: const SkeletonList(header: false),

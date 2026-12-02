@@ -129,9 +129,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
         backgroundColor: AppColors.deepPurple,
         body: SafeArea(
           bottom: false,
-          child: RefreshIndicator(
-            color: AppColors.deepPurple,
-            backgroundColor: AppColors.gold,
+          child: RefreshIndicator.noSpinner(
             onRefresh: _refresh,
             child: AsyncView<HomeData>(
               skeleton: const HomeSkeleton(),

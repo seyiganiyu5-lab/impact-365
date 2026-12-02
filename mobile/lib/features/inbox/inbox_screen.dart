@@ -97,7 +97,7 @@ class _InboxBodyState extends State<InboxBody> {
           ),
         ),
         Expanded(
-          child: RefreshIndicator(
+          child: RefreshIndicator.noSpinner(
             onRefresh: widget.onRefresh,
             child: _tab == 0
                 ? _ConversationList(

@@ -60,7 +60,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
       body: SafeArea(
         // Content scrolls under the floating menu bar (like Home).
         bottom: false,
-        child: RefreshIndicator(
+        child: RefreshIndicator.noSpinner(
           onRefresh: _refresh,
           child: AsyncView<ProfileData>(
             skeleton: const TabSkeleton(hero: 112),

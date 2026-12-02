@@ -83,7 +83,7 @@ class _JournalScreenState extends State<JournalScreen> {
               ),
             ),
             Expanded(
-              child: RefreshIndicator(
+              child: RefreshIndicator.noSpinner(
                 onRefresh: _refresh,
                 child: AsyncView<List<JournalEntry>>(
                   skeleton: const TabSkeleton(hero: 200, items: 2),

@@ -13,6 +13,10 @@ import 'package:impact365/l10n/generated/app_localizations.dart';
 
 final _now = DateTime.now();
 
+/// Midnight today: sample messages sit clearly in "Hier" and
+/// "Aujourd'hui" whatever time the tests run (even just after midnight).
+final _today = DateTime(_now.year, _now.month, _now.day);
+
 List<Conversation> convs() => [
   Conversation(
     id: 'c1',
@@ -47,21 +51,21 @@ List<ChatMessage> msgs() => [
     body: "Bonjour, j'ai besoin d'un conseil pour mon travail.",
     senderId: 'me',
     isFromStaff: false,
-    createdAt: _now.subtract(const Duration(days: 1, hours: 2)),
+    createdAt: _today.subtract(const Duration(hours: 3)),
   ),
   ChatMessage(
     id: 'm2',
     body: 'Bonjour ! Nous sommes là pour toi. Raconte-nous.',
     senderId: 'pastor',
     isFromStaff: true,
-    createdAt: _now.subtract(const Duration(days: 1, hours: 1)),
+    createdAt: _today.subtract(const Duration(hours: 2)),
   ),
   ChatMessage(
     id: 'm3',
     body: 'Merci, je vous explique ce soir.',
     senderId: 'me',
     isFromStaff: false,
-    createdAt: _now.subtract(const Duration(minutes: 5)),
+    createdAt: _today.add(const Duration(minutes: 1)),
   ),
 ];
 

@@ -222,7 +222,7 @@ class _MyPrayersBodyState extends State<MyPrayersBody> {
           ),
         ),
         Expanded(
-          child: RefreshIndicator(
+          child: RefreshIndicator.noSpinner(
             onRefresh: widget.onRefresh,
             child: list.isEmpty
                 ? _Empty(answered: _tab == 1)

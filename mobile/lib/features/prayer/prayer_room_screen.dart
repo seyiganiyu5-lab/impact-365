@@ -55,7 +55,7 @@ class _PrayerRoomScreenState extends State<PrayerRoomScreen> {
       body: SafeArea(
         // Content scrolls under the floating menu bar (like Home).
         bottom: false,
-        child: RefreshIndicator(
+        child: RefreshIndicator.noSpinner(
           onRefresh: _refresh,
           child: AsyncView<PrayerRoomData>(
             future: _future,
