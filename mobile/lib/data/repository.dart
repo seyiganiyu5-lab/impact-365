@@ -14,6 +14,10 @@ class Repo {
   static String get _uid => _db.auth.currentUser!.id;
   static String get _lang => LocaleController.instance.languageCode;
 
+  /// "Today" for devotions and challenges: the church's day (Abidjan = UTC),
+  /// the same day the database uses, not the phone's (Lagos is an hour ahead).
+  static DateTime get _churchToday => DateTime.now().toUtc();
+
   static String _dateOnly(DateTime d) =>
       '${d.year.toString().padLeft(4, '0')}-${d.month.toString().padLeft(2, '0')}-${d.day.toString().padLeft(2, '0')}';
 
@@ -159,7 +163,7 @@ class Repo {
         .from('devotions')
         .select(_devotionSelect)
         .gte('devotion_date', _dateOnly(from))
-        .lte('devotion_date', _dateOnly(DateTime.now()))
+        .lte('devotion_date', _dateOnly(_churchToday))
         .order('devotion_date', ascending: false);
     final done = await _myCompletedDevotionIds(
       rows.map((r) => r['id'] as String).toList(),
@@ -196,7 +200,7 @@ class Repo {
     final rows = await _db
         .from('devotions')
         .select(_devotionSelect)
-        .eq('devotion_date', _dateOnly(DateTime.now()));
+        .eq('devotion_date', _dateOnly(_churchToday));
     final done = await _myCompletedDevotionIds(
       rows.map((r) => r['id'] as String).toList(),
     );
@@ -233,7 +237,7 @@ class Repo {
           'id, challenge_date, image_url, '
           'challenge_translations(lang, title, description, verse_reference, verse_text)',
         )
-        .eq('challenge_date', _dateOnly(DateTime.now()))
+        .eq('challenge_date', _dateOnly(_churchToday))
         .maybeSingle();
     if (row == null) return null;
     final done = await _db
@@ -383,34 +387,41 @@ class Repo {
       .insert({'request_id': requestId, 'helper_id': _uid, 'message': message});
 
   static Future<List<MyHelpRequest>> myHelpRequests() async {
-    final rows = await _db
-        .from('help_requests')
-        .select(
-          'id, category, description, status, staff_note, created_at, '
-          'help_offers(id, message, created_at, helper:profiles(full_name))',
+    final (rows, offerRows) = await (
+      _db
+          .from('help_requests')
+          .select('id, category, description, status, staff_note, created_at')
+          .eq('user_id', _uid)
+          .order('created_at', ascending: false),
+      // Offers with the helper's name (members can't read other profiles).
+      _db.from('my_help_offers').select().order('created_at'),
+    ).wait;
+    final offersByRequest = <String, List<HelpOffer>>{};
+    for (final o in offerRows) {
+      offersByRequest
+          .putIfAbsent(o['request_id'] as String, () => [])
+          .add(
+            HelpOffer(
+              id: o['id'] as String,
+              message: o['message'] as String,
+              helperName: o['helper_name'] as String?,
+              createdAt: DateTime.parse(o['created_at'] as String),
+            ),
+          );
+    }
+    return rows
+        .map(
+          (r) => MyHelpRequest(
+            id: r['id'] as String,
+            category: HelpCategory.fromDb(r['category'] as String),
+            description: r['description'] as String,
+            status: r['status'] as String,
+            staffNote: r['staff_note'] as String?,
+            createdAt: DateTime.parse(r['created_at'] as String),
+            offers: offersByRequest[r['id']] ?? const [],
+          ),
         )
-        .eq('user_id', _uid)
-        .order('created_at', ascending: false);
-    return rows.map((r) {
-      final offers = (r['help_offers'] as List).map((o) {
-        final helper = o['helper'] as Map<String, dynamic>?;
-        return HelpOffer(
-          id: o['id'] as String,
-          message: o['message'] as String,
-          helperName: helper?['full_name'] as String?,
-          createdAt: DateTime.parse(o['created_at'] as String),
-        );
-      }).toList();
-      return MyHelpRequest(
-        id: r['id'] as String,
-        category: HelpCategory.fromDb(r['category'] as String),
-        description: r['description'] as String,
-        status: r['status'] as String,
-        staffNote: r['staff_note'] as String?,
-        createdAt: DateTime.parse(r['created_at'] as String),
-        offers: offers,
-      );
-    }).toList();
+        .toList();
   }
 
   // ------------------------------------------- Conversations with leaders

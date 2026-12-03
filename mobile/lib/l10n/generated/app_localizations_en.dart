@@ -27,12 +27,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get navProfile => 'Profile';
 
   @override
-  String get authWelcome => 'Welcome to Impact-365';
-
-  @override
-  String get authSubtitle => 'A new day. A new encounter with God.';
-
-  @override
   String get authEmail => 'Email';
 
   @override
@@ -48,28 +42,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get authSignUp => 'Create my account';
 
   @override
-  String get authNoAccount => 'No account yet? Sign up';
-
-  @override
-  String get authHaveAccount => 'Already have an account? Sign in';
-
-  @override
-  String get authCheckEmail => 'Check your email to confirm your account.';
-
-  @override
-  String get authInvalid =>
-      'Please fill in all fields (password: 6 characters minimum).';
-
-  @override
-  String homeGreeting(String name) {
-    return 'Good day, $name.';
-  }
-
-  @override
   String get homeGreetingDefault => 'Impacter';
-
-  @override
-  String get homeSubtitle => 'A new day.\nA new encounter with God.';
 
   @override
   String homeDayCounter(int day) {
@@ -77,28 +50,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get homeCurrentStreak => 'Current streak';
-
-  @override
-  String daysCount(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count days',
-      one: '1 day',
-      zero: '0 days',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get homeVerseOfDay => 'Verse of the day';
-
-  @override
   String get homeStartDevotion => 'Start my devotion';
-
-  @override
-  String get homeThemeOfDay => 'Theme of the day';
 
   @override
   String get homeToday => 'Today';
@@ -113,24 +65,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get homeYourImpact => 'Your impact';
 
   @override
-  String get homeDiscover => 'Discover';
-
-  @override
-  String get homePray => 'Pray';
-
-  @override
-  String get homeAct => 'Act';
-
-  @override
   String get homeFaithJourney => 'Faith journey';
 
   @override
   String get homeFaithJourneyText =>
       'Your consistency shapes your eternal impact.';
-
-  @override
-  String get homeNoDevotion =>
-      'No devotion published yet for today. Come back soon.';
 
   @override
   String get slotMorning => 'Morning';
@@ -175,13 +114,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get devotionAskQuestion => 'Ask my question';
 
   @override
-  String get wordTodayTitle => 'Today\'s devotions';
-
-  @override
   String get wordHistory => 'Previous days';
-
-  @override
-  String get wordNotAvailable => 'Not yet available';
 
   @override
   String get journalTitle => 'My Journal';
@@ -229,34 +162,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get prayerRoomTitle => 'My Prayer Room';
 
   @override
-  String get prayerRoomSubtitle => 'Talk to God. Lay it down. Wait. Receive.';
-
-  @override
-  String get prayerMyTopics => 'My prayer points';
-
-  @override
-  String get prayerMyTopicsSub => 'Your intentions, your needs.';
-
-  @override
-  String get prayerAnswered => 'My answered prayers';
-
-  @override
-  String get prayerAnsweredSub => 'God has already acted. Keep track.';
-
-  @override
   String get prayerForSomeone => 'Pray for someone';
-
-  @override
-  String get prayerForSomeoneSub => 'Intercede. Carry. Love.';
-
-  @override
-  String get prayerJournal => 'Keep a heart of prayer';
-
-  @override
-  String get prayerJournalSub => 'Open my journal.';
-
-  @override
-  String get prayerVerse => 'Prayer verse';
 
   @override
   String get prayerAdd => 'New prayer point';
@@ -266,9 +172,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get prayerDetailsField => 'Details (optional)';
-
-  @override
-  String get prayerShare => 'Share with the community so they can pray';
 
   @override
   String get prayerAnonymous => 'Stay anonymous';
@@ -310,9 +213,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get impactTitle => 'Your impact of the day';
 
   @override
-  String get impactSubtitle => 'A small gesture. A great impact.';
-
-  @override
   String get impactChallenge => 'Challenge of the day';
 
   @override
@@ -320,21 +220,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get impactDone => 'Challenge completed';
-
-  @override
-  String get impactWeek => 'My progress this week';
-
-  @override
-  String get impactStreak => 'Impact Streak';
-
-  @override
-  String get impactTotal => 'Total impacts';
-
-  @override
-  String get impactTotalSub => 'Small gestures. Great changes.';
-
-  @override
-  String get impactNoChallenge => 'No challenge published for today yet.';
 
   @override
   String get impactNotePrompt => 'How did it go? (optional)';
@@ -349,18 +234,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get sosTitle => 'Holy SOS';
 
   @override
-  String get sosSubtitle =>
-      'You are not alone. Share your need, we pray and act with you.';
-
-  @override
   String get sosBannerTitle => 'God sees. The family acts.';
 
   @override
   String get sosBannerText =>
       'Share your need in full confidentiality. Our community prays for you and brings real support.';
-
-  @override
-  String get sosBannerTags => 'Confidential. Caring. Brotherly.';
 
   @override
   String get sosNeedHelp => 'I need help';
@@ -381,29 +259,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get sosMyRequestsSub => 'Follow your requests and responses';
 
   @override
-  String get sosQ1 => '1. What kind of need do you want to share?';
-
-  @override
-  String get sosQ2 => '2. Describe your need';
-
-  @override
   String get sosQ2Hint =>
       'Write your need here. Feel free to be as precise as you wish...';
 
   @override
-  String get sosQ3 => '3. Do you want to stay anonymous?';
-
-  @override
-  String get sosQ3Sub => 'Your identity will remain confidential.';
-
-  @override
-  String get sosLeadersOnly => 'Only the leaders can see this request';
-
-  @override
   String get sosSend => 'Send my request';
-
-  @override
-  String get sosSent => 'Your request has been sent. We are praying for you.';
 
   @override
   String get sosOffer => 'Offer help';
@@ -471,9 +331,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get inboxTitle => 'Messages & Notifications';
 
   @override
-  String get inboxSubtitle => 'Stay connected. Don\'t miss anything important.';
-
-  @override
   String get inboxMessages => 'Messages';
 
   @override
@@ -523,9 +380,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get profileTitle => 'My Profile';
 
   @override
-  String get profileSubtitle => 'God knows you. Walk with Him.';
-
-  @override
   String get profileStreak => 'Days in a row';
 
   @override
@@ -541,31 +395,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get profilePersonalInfo => 'Personal information';
 
   @override
-  String get profilePersonalInfoSub => 'Manage your profile and preferences.';
-
-  @override
   String get profileLanguage => 'Language';
-
-  @override
-  String get profileLanguageSub => 'Français, English, Yorùbá';
-
-  @override
-  String get profileSos => 'Needs & Requests (Holy SOS)';
-
-  @override
-  String get profileSosSub => 'Share a need. Receive support.';
 
   @override
   String get profileMessages => 'Messages & Notifications';
 
   @override
-  String get profileMessagesSub => 'Talk to your leaders.';
-
-  @override
   String get profileAbout => 'About';
-
-  @override
-  String get profileAboutSub => 'Learn more about Impact-365.';
 
   @override
   String get profileAboutText =>
@@ -586,9 +422,6 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get newBadge => 'NEW';
-
-  @override
   String get commonCancel => 'Cancel';
 
   @override
@@ -601,20 +434,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get commonError => 'Something went wrong. Please try again.';
 
   @override
-  String get commonSeeAll => 'See all';
-
-  @override
   String get commonToday => 'Today';
 
   @override
   String get commonYesterday => 'Yesterday';
-
-  @override
-  String get profileVerse =>
-      'I can do all things through Christ who strengthens me.';
-
-  @override
-  String get profileVerseRef => 'Philippians 4:13';
 
   @override
   String get journalVerse =>
@@ -622,19 +445,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get journalVerseRef => 'Joshua 1:8';
-
-  @override
-  String get prayerRoomVerse =>
-      'Do not be anxious about anything, but in every situation, by prayer and petition, with thanksgiving, present your requests to God.';
-
-  @override
-  String get prayerRoomVerseRef => 'Philippians 4:6';
-
-  @override
-  String get sosVerse => '« Your Father knows what you need. »';
-
-  @override
-  String get sosVerseRef => 'Matthew 6:8';
 
   @override
   String get sosMyEmpty => 'You have not submitted any request yet.';
@@ -769,9 +579,6 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get authBackToSignIn => 'Back to sign in';
-
-  @override
   String get authResetTitle => 'Reset your password';
 
   @override
@@ -880,9 +687,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get homeReadAgain => 'Read my devotion again';
 
   @override
-  String get homeDevotionSoon => 'Devotion coming soon';
-
-  @override
   String get homeWeekDays => 'Days';
 
   @override
@@ -929,10 +733,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get wordTitle => 'The Word';
 
   @override
-  String get wordVerse =>
-      'Thy word is a lamp unto my feet, and a light unto my path.';
-
-  @override
   String get wordMorning => 'Morning';
 
   @override
@@ -973,9 +773,6 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get weekdaysLong =>
       'Monday,Tuesday,Wednesday,Thursday,Friday,Saturday,Sunday';
-
-  @override
-  String get devotionAudioSoon => 'Audio coming soon';
 
   @override
   String get devotionMenuSave => 'Save this devotion';
@@ -1019,10 +816,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get profileDeleteAccount => 'Delete my account';
-
-  @override
-  String get profileDeleteAccountSub =>
-      'Permanently erase your account and your data';
 
   @override
   String get changePwTitle => 'Change password';
@@ -1102,9 +895,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get prayerSosShortSub => 'Ask for or offer help';
-
-  @override
-  String get prayerShortVerse => 'Pray without ceasing. — 1 Thessalonians 5:17';
 
   @override
   String get impactStreakLabel => 'Days in a row';
@@ -1325,9 +1115,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get prayerWithCommunitySub => 'Members pray with you.';
-
-  @override
-  String get prayerCommunityVerse => 'Pray for one another. — James 5:16';
 
   @override
   String get prayerCommunityIntro =>

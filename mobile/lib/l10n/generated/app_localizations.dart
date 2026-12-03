@@ -136,18 +136,6 @@ abstract class AppLocalizations {
   /// **'Profile'**
   String get navProfile;
 
-  /// No description provided for @authWelcome.
-  ///
-  /// In en, this message translates to:
-  /// **'Welcome to Impact-365'**
-  String get authWelcome;
-
-  /// No description provided for @authSubtitle.
-  ///
-  /// In en, this message translates to:
-  /// **'A new day. A new encounter with God.'**
-  String get authSubtitle;
-
   /// No description provided for @authEmail.
   ///
   /// In en, this message translates to:
@@ -178,47 +166,11 @@ abstract class AppLocalizations {
   /// **'Create my account'**
   String get authSignUp;
 
-  /// No description provided for @authNoAccount.
-  ///
-  /// In en, this message translates to:
-  /// **'No account yet? Sign up'**
-  String get authNoAccount;
-
-  /// No description provided for @authHaveAccount.
-  ///
-  /// In en, this message translates to:
-  /// **'Already have an account? Sign in'**
-  String get authHaveAccount;
-
-  /// No description provided for @authCheckEmail.
-  ///
-  /// In en, this message translates to:
-  /// **'Check your email to confirm your account.'**
-  String get authCheckEmail;
-
-  /// No description provided for @authInvalid.
-  ///
-  /// In en, this message translates to:
-  /// **'Please fill in all fields (password: 6 characters minimum).'**
-  String get authInvalid;
-
-  /// No description provided for @homeGreeting.
-  ///
-  /// In en, this message translates to:
-  /// **'Good day, {name}.'**
-  String homeGreeting(String name);
-
   /// No description provided for @homeGreetingDefault.
   ///
   /// In en, this message translates to:
   /// **'Impacter'**
   String get homeGreetingDefault;
-
-  /// No description provided for @homeSubtitle.
-  ///
-  /// In en, this message translates to:
-  /// **'A new day.\nA new encounter with God.'**
-  String get homeSubtitle;
 
   /// No description provided for @homeDayCounter.
   ///
@@ -226,35 +178,11 @@ abstract class AppLocalizations {
   /// **'Day {day} / 365'**
   String homeDayCounter(int day);
 
-  /// No description provided for @homeCurrentStreak.
-  ///
-  /// In en, this message translates to:
-  /// **'Current streak'**
-  String get homeCurrentStreak;
-
-  /// No description provided for @daysCount.
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, =0{0 days} =1{1 day} other{{count} days}}'**
-  String daysCount(int count);
-
-  /// No description provided for @homeVerseOfDay.
-  ///
-  /// In en, this message translates to:
-  /// **'Verse of the day'**
-  String get homeVerseOfDay;
-
   /// No description provided for @homeStartDevotion.
   ///
   /// In en, this message translates to:
   /// **'Start my devotion'**
   String get homeStartDevotion;
-
-  /// No description provided for @homeThemeOfDay.
-  ///
-  /// In en, this message translates to:
-  /// **'Theme of the day'**
-  String get homeThemeOfDay;
 
   /// No description provided for @homeToday.
   ///
@@ -280,24 +208,6 @@ abstract class AppLocalizations {
   /// **'Your impact'**
   String get homeYourImpact;
 
-  /// No description provided for @homeDiscover.
-  ///
-  /// In en, this message translates to:
-  /// **'Discover'**
-  String get homeDiscover;
-
-  /// No description provided for @homePray.
-  ///
-  /// In en, this message translates to:
-  /// **'Pray'**
-  String get homePray;
-
-  /// No description provided for @homeAct.
-  ///
-  /// In en, this message translates to:
-  /// **'Act'**
-  String get homeAct;
-
   /// No description provided for @homeFaithJourney.
   ///
   /// In en, this message translates to:
@@ -309,12 +219,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Your consistency shapes your eternal impact.'**
   String get homeFaithJourneyText;
-
-  /// No description provided for @homeNoDevotion.
-  ///
-  /// In en, this message translates to:
-  /// **'No devotion published yet for today. Come back soon.'**
-  String get homeNoDevotion;
 
   /// No description provided for @slotMorning.
   ///
@@ -400,23 +304,11 @@ abstract class AppLocalizations {
   /// **'Ask my question'**
   String get devotionAskQuestion;
 
-  /// No description provided for @wordTodayTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Today\'s devotions'**
-  String get wordTodayTitle;
-
   /// No description provided for @wordHistory.
   ///
   /// In en, this message translates to:
   /// **'Previous days'**
   String get wordHistory;
-
-  /// No description provided for @wordNotAvailable.
-  ///
-  /// In en, this message translates to:
-  /// **'Not yet available'**
-  String get wordNotAvailable;
 
   /// No description provided for @journalTitle.
   ///
@@ -502,65 +394,11 @@ abstract class AppLocalizations {
   /// **'My Prayer Room'**
   String get prayerRoomTitle;
 
-  /// No description provided for @prayerRoomSubtitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Talk to God. Lay it down. Wait. Receive.'**
-  String get prayerRoomSubtitle;
-
-  /// No description provided for @prayerMyTopics.
-  ///
-  /// In en, this message translates to:
-  /// **'My prayer points'**
-  String get prayerMyTopics;
-
-  /// No description provided for @prayerMyTopicsSub.
-  ///
-  /// In en, this message translates to:
-  /// **'Your intentions, your needs.'**
-  String get prayerMyTopicsSub;
-
-  /// No description provided for @prayerAnswered.
-  ///
-  /// In en, this message translates to:
-  /// **'My answered prayers'**
-  String get prayerAnswered;
-
-  /// No description provided for @prayerAnsweredSub.
-  ///
-  /// In en, this message translates to:
-  /// **'God has already acted. Keep track.'**
-  String get prayerAnsweredSub;
-
   /// No description provided for @prayerForSomeone.
   ///
   /// In en, this message translates to:
   /// **'Pray for someone'**
   String get prayerForSomeone;
-
-  /// No description provided for @prayerForSomeoneSub.
-  ///
-  /// In en, this message translates to:
-  /// **'Intercede. Carry. Love.'**
-  String get prayerForSomeoneSub;
-
-  /// No description provided for @prayerJournal.
-  ///
-  /// In en, this message translates to:
-  /// **'Keep a heart of prayer'**
-  String get prayerJournal;
-
-  /// No description provided for @prayerJournalSub.
-  ///
-  /// In en, this message translates to:
-  /// **'Open my journal.'**
-  String get prayerJournalSub;
-
-  /// No description provided for @prayerVerse.
-  ///
-  /// In en, this message translates to:
-  /// **'Prayer verse'**
-  String get prayerVerse;
 
   /// No description provided for @prayerAdd.
   ///
@@ -579,12 +417,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Details (optional)'**
   String get prayerDetailsField;
-
-  /// No description provided for @prayerShare.
-  ///
-  /// In en, this message translates to:
-  /// **'Share with the community so they can pray'**
-  String get prayerShare;
 
   /// No description provided for @prayerAnonymous.
   ///
@@ -646,12 +478,6 @@ abstract class AppLocalizations {
   /// **'Your impact of the day'**
   String get impactTitle;
 
-  /// No description provided for @impactSubtitle.
-  ///
-  /// In en, this message translates to:
-  /// **'A small gesture. A great impact.'**
-  String get impactSubtitle;
-
   /// No description provided for @impactChallenge.
   ///
   /// In en, this message translates to:
@@ -669,36 +495,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Challenge completed'**
   String get impactDone;
-
-  /// No description provided for @impactWeek.
-  ///
-  /// In en, this message translates to:
-  /// **'My progress this week'**
-  String get impactWeek;
-
-  /// No description provided for @impactStreak.
-  ///
-  /// In en, this message translates to:
-  /// **'Impact Streak'**
-  String get impactStreak;
-
-  /// No description provided for @impactTotal.
-  ///
-  /// In en, this message translates to:
-  /// **'Total impacts'**
-  String get impactTotal;
-
-  /// No description provided for @impactTotalSub.
-  ///
-  /// In en, this message translates to:
-  /// **'Small gestures. Great changes.'**
-  String get impactTotalSub;
-
-  /// No description provided for @impactNoChallenge.
-  ///
-  /// In en, this message translates to:
-  /// **'No challenge published for today yet.'**
-  String get impactNoChallenge;
 
   /// No description provided for @impactNotePrompt.
   ///
@@ -724,12 +520,6 @@ abstract class AppLocalizations {
   /// **'Holy SOS'**
   String get sosTitle;
 
-  /// No description provided for @sosSubtitle.
-  ///
-  /// In en, this message translates to:
-  /// **'You are not alone. Share your need, we pray and act with you.'**
-  String get sosSubtitle;
-
   /// No description provided for @sosBannerTitle.
   ///
   /// In en, this message translates to:
@@ -741,12 +531,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Share your need in full confidentiality. Our community prays for you and brings real support.'**
   String get sosBannerText;
-
-  /// No description provided for @sosBannerTags.
-  ///
-  /// In en, this message translates to:
-  /// **'Confidential. Caring. Brotherly.'**
-  String get sosBannerTags;
 
   /// No description provided for @sosNeedHelp.
   ///
@@ -784,53 +568,17 @@ abstract class AppLocalizations {
   /// **'Follow your requests and responses'**
   String get sosMyRequestsSub;
 
-  /// No description provided for @sosQ1.
-  ///
-  /// In en, this message translates to:
-  /// **'1. What kind of need do you want to share?'**
-  String get sosQ1;
-
-  /// No description provided for @sosQ2.
-  ///
-  /// In en, this message translates to:
-  /// **'2. Describe your need'**
-  String get sosQ2;
-
   /// No description provided for @sosQ2Hint.
   ///
   /// In en, this message translates to:
   /// **'Write your need here. Feel free to be as precise as you wish...'**
   String get sosQ2Hint;
 
-  /// No description provided for @sosQ3.
-  ///
-  /// In en, this message translates to:
-  /// **'3. Do you want to stay anonymous?'**
-  String get sosQ3;
-
-  /// No description provided for @sosQ3Sub.
-  ///
-  /// In en, this message translates to:
-  /// **'Your identity will remain confidential.'**
-  String get sosQ3Sub;
-
-  /// No description provided for @sosLeadersOnly.
-  ///
-  /// In en, this message translates to:
-  /// **'Only the leaders can see this request'**
-  String get sosLeadersOnly;
-
   /// No description provided for @sosSend.
   ///
   /// In en, this message translates to:
   /// **'Send my request'**
   String get sosSend;
-
-  /// No description provided for @sosSent.
-  ///
-  /// In en, this message translates to:
-  /// **'Your request has been sent. We are praying for you.'**
-  String get sosSent;
 
   /// No description provided for @sosOffer.
   ///
@@ -940,12 +688,6 @@ abstract class AppLocalizations {
   /// **'Messages & Notifications'**
   String get inboxTitle;
 
-  /// No description provided for @inboxSubtitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Stay connected. Don\'t miss anything important.'**
-  String get inboxSubtitle;
-
   /// No description provided for @inboxMessages.
   ///
   /// In en, this message translates to:
@@ -1036,12 +778,6 @@ abstract class AppLocalizations {
   /// **'My Profile'**
   String get profileTitle;
 
-  /// No description provided for @profileSubtitle.
-  ///
-  /// In en, this message translates to:
-  /// **'God knows you. Walk with Him.'**
-  String get profileSubtitle;
-
   /// No description provided for @profileStreak.
   ///
   /// In en, this message translates to:
@@ -1072,35 +808,11 @@ abstract class AppLocalizations {
   /// **'Personal information'**
   String get profilePersonalInfo;
 
-  /// No description provided for @profilePersonalInfoSub.
-  ///
-  /// In en, this message translates to:
-  /// **'Manage your profile and preferences.'**
-  String get profilePersonalInfoSub;
-
   /// No description provided for @profileLanguage.
   ///
   /// In en, this message translates to:
   /// **'Language'**
   String get profileLanguage;
-
-  /// No description provided for @profileLanguageSub.
-  ///
-  /// In en, this message translates to:
-  /// **'Français, English, Yorùbá'**
-  String get profileLanguageSub;
-
-  /// No description provided for @profileSos.
-  ///
-  /// In en, this message translates to:
-  /// **'Needs & Requests (Holy SOS)'**
-  String get profileSos;
-
-  /// No description provided for @profileSosSub.
-  ///
-  /// In en, this message translates to:
-  /// **'Share a need. Receive support.'**
-  String get profileSosSub;
 
   /// No description provided for @profileMessages.
   ///
@@ -1108,23 +820,11 @@ abstract class AppLocalizations {
   /// **'Messages & Notifications'**
   String get profileMessages;
 
-  /// No description provided for @profileMessagesSub.
-  ///
-  /// In en, this message translates to:
-  /// **'Talk to your leaders.'**
-  String get profileMessagesSub;
-
   /// No description provided for @profileAbout.
   ///
   /// In en, this message translates to:
   /// **'About'**
   String get profileAbout;
-
-  /// No description provided for @profileAboutSub.
-  ///
-  /// In en, this message translates to:
-  /// **'Learn more about Impact-365.'**
-  String get profileAboutSub;
 
   /// No description provided for @profileAboutText.
   ///
@@ -1156,12 +856,6 @@ abstract class AppLocalizations {
   /// **'Impacter for {days} days'**
   String profileImpacterSince(int days);
 
-  /// No description provided for @newBadge.
-  ///
-  /// In en, this message translates to:
-  /// **'NEW'**
-  String get newBadge;
-
   /// No description provided for @commonCancel.
   ///
   /// In en, this message translates to:
@@ -1186,12 +880,6 @@ abstract class AppLocalizations {
   /// **'Something went wrong. Please try again.'**
   String get commonError;
 
-  /// No description provided for @commonSeeAll.
-  ///
-  /// In en, this message translates to:
-  /// **'See all'**
-  String get commonSeeAll;
-
   /// No description provided for @commonToday.
   ///
   /// In en, this message translates to:
@@ -1204,18 +892,6 @@ abstract class AppLocalizations {
   /// **'Yesterday'**
   String get commonYesterday;
 
-  /// No description provided for @profileVerse.
-  ///
-  /// In en, this message translates to:
-  /// **'I can do all things through Christ who strengthens me.'**
-  String get profileVerse;
-
-  /// No description provided for @profileVerseRef.
-  ///
-  /// In en, this message translates to:
-  /// **'Philippians 4:13'**
-  String get profileVerseRef;
-
   /// No description provided for @journalVerse.
   ///
   /// In en, this message translates to:
@@ -1227,30 +903,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Joshua 1:8'**
   String get journalVerseRef;
-
-  /// No description provided for @prayerRoomVerse.
-  ///
-  /// In en, this message translates to:
-  /// **'Do not be anxious about anything, but in every situation, by prayer and petition, with thanksgiving, present your requests to God.'**
-  String get prayerRoomVerse;
-
-  /// No description provided for @prayerRoomVerseRef.
-  ///
-  /// In en, this message translates to:
-  /// **'Philippians 4:6'**
-  String get prayerRoomVerseRef;
-
-  /// No description provided for @sosVerse.
-  ///
-  /// In en, this message translates to:
-  /// **'« Your Father knows what you need. »'**
-  String get sosVerse;
-
-  /// No description provided for @sosVerseRef.
-  ///
-  /// In en, this message translates to:
-  /// **'Matthew 6:8'**
-  String get sosVerseRef;
 
   /// No description provided for @sosMyEmpty.
   ///
@@ -1498,12 +1150,6 @@ abstract class AppLocalizations {
   /// **'We sent a 6-digit code to {email}. Enter it below to activate your account.'**
   String authCheckEmailText(String email);
 
-  /// No description provided for @authBackToSignIn.
-  ///
-  /// In en, this message translates to:
-  /// **'Back to sign in'**
-  String get authBackToSignIn;
-
   /// No description provided for @authResetTitle.
   ///
   /// In en, this message translates to:
@@ -1684,12 +1330,6 @@ abstract class AppLocalizations {
   /// **'Read my devotion again'**
   String get homeReadAgain;
 
-  /// No description provided for @homeDevotionSoon.
-  ///
-  /// In en, this message translates to:
-  /// **'Devotion coming soon'**
-  String get homeDevotionSoon;
-
   /// No description provided for @homeWeekDays.
   ///
   /// In en, this message translates to:
@@ -1755,12 +1395,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The Word'**
   String get wordTitle;
-
-  /// No description provided for @wordVerse.
-  ///
-  /// In en, this message translates to:
-  /// **'Thy word is a lamp unto my feet, and a light unto my path.'**
-  String get wordVerse;
 
   /// No description provided for @wordMorning.
   ///
@@ -1839,12 +1473,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Monday,Tuesday,Wednesday,Thursday,Friday,Saturday,Sunday'**
   String get weekdaysLong;
-
-  /// No description provided for @devotionAudioSoon.
-  ///
-  /// In en, this message translates to:
-  /// **'Audio coming soon'**
-  String get devotionAudioSoon;
 
   /// No description provided for @devotionMenuSave.
   ///
@@ -1929,12 +1557,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Delete my account'**
   String get profileDeleteAccount;
-
-  /// No description provided for @profileDeleteAccountSub.
-  ///
-  /// In en, this message translates to:
-  /// **'Permanently erase your account and your data'**
-  String get profileDeleteAccountSub;
 
   /// No description provided for @changePwTitle.
   ///
@@ -2079,12 +1701,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Ask for or offer help'**
   String get prayerSosShortSub;
-
-  /// No description provided for @prayerShortVerse.
-  ///
-  /// In en, this message translates to:
-  /// **'Pray without ceasing. — 1 Thessalonians 5:17'**
-  String get prayerShortVerse;
 
   /// No description provided for @impactStreakLabel.
   ///
@@ -2505,12 +2121,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Members pray with you.'**
   String get prayerWithCommunitySub;
-
-  /// No description provided for @prayerCommunityVerse.
-  ///
-  /// In en, this message translates to:
-  /// **'Pray for one another. — James 5:16'**
-  String get prayerCommunityVerse;
 
   /// No description provided for @prayerCommunityIntro.
   ///

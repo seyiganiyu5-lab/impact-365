@@ -27,12 +27,6 @@ class AppLocalizationsYo extends AppLocalizations {
   String get navProfile => 'Profáìlì';
 
   @override
-  String get authWelcome => 'Ẹ kú àbọ̀ sí Impact-365';
-
-  @override
-  String get authSubtitle => 'Ọjọ́ tuntun. Ìpàdé tuntun pẹ̀lú Ọlọ́run.';
-
-  @override
   String get authEmail => 'Ímeèlì';
 
   @override
@@ -48,27 +42,7 @@ class AppLocalizationsYo extends AppLocalizations {
   String get authSignUp => 'Ṣẹ̀dá àkáǹtì mi';
 
   @override
-  String get authNoAccount => 'O kò ní àkáǹtì? Forúkọsílẹ̀';
-
-  @override
-  String get authHaveAccount => 'O ti ní àkáǹtì? Wọlé';
-
-  @override
-  String get authCheckEmail => 'Ṣàyẹ̀wò ímeèlì rẹ láti jẹ́rìí àkáǹtì rẹ.';
-
-  @override
-  String get authInvalid => 'Kún gbogbo àyè (ọ̀rọ̀ aṣínà: ó kéré tán lẹ́tà 6).';
-
-  @override
-  String homeGreeting(String name) {
-    return 'Ẹ kú ọjọ́, $name.';
-  }
-
-  @override
   String get homeGreetingDefault => 'Olùfipa';
-
-  @override
-  String get homeSubtitle => 'Ọjọ́ tuntun.\nÌpàdé tuntun pẹ̀lú Ọlọ́run.';
 
   @override
   String homeDayCounter(int day) {
@@ -76,28 +50,7 @@ class AppLocalizationsYo extends AppLocalizations {
   }
 
   @override
-  String get homeCurrentStreak => 'Ìtẹ̀léra lọ́wọ́lọ́wọ́';
-
-  @override
-  String daysCount(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'Ọjọ́ $count',
-      one: 'Ọjọ́ 1',
-      zero: 'Ọjọ́ 0',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get homeVerseOfDay => 'Ẹsẹ ọjọ́ òní';
-
-  @override
   String get homeStartDevotion => 'Bẹ̀rẹ̀ ìfọkànsìn mi';
-
-  @override
-  String get homeThemeOfDay => 'Àkòrí ọjọ́ òní';
 
   @override
   String get homeToday => 'Òní';
@@ -112,23 +65,11 @@ class AppLocalizationsYo extends AppLocalizations {
   String get homeYourImpact => 'Ipa rẹ';
 
   @override
-  String get homeDiscover => 'Ṣàwárí';
-
-  @override
-  String get homePray => 'Gbàdúrà';
-
-  @override
-  String get homeAct => 'Ṣe é';
-
-  @override
   String get homeFaithJourney => 'Ìrìn àjò ìgbàgbọ́';
 
   @override
   String get homeFaithJourneyText =>
       'Ìdúróṣinṣin rẹ ń ṣe àgbékalẹ̀ ipa ayérayé rẹ.';
-
-  @override
-  String get homeNoDevotion => 'Kò sí ìfọkànsìn fún òní síbẹ̀. Padà wá láìpẹ́.';
 
   @override
   String get slotMorning => 'Òwúrọ̀';
@@ -174,13 +115,7 @@ class AppLocalizationsYo extends AppLocalizations {
   String get devotionAskQuestion => 'Béèrè ìbéèrè mi';
 
   @override
-  String get wordTodayTitle => 'Àwọn ìfọkànsìn òní';
-
-  @override
   String get wordHistory => 'Àwọn ọjọ́ tó kọjá';
-
-  @override
-  String get wordNotAvailable => 'Kò tíì sí';
 
   @override
   String get journalTitle => 'Ìwé Àkọsílẹ̀ Mi';
@@ -229,35 +164,7 @@ class AppLocalizationsYo extends AppLocalizations {
   String get prayerRoomTitle => 'Yàrá Àdúrà Mi';
 
   @override
-  String get prayerRoomSubtitle =>
-      'Bá Ọlọ́run sọ̀rọ̀. Gbé e kalẹ̀. Dúró. Gbà á.';
-
-  @override
-  String get prayerMyTopics => 'Àwọn kókó àdúrà mi';
-
-  @override
-  String get prayerMyTopicsSub => 'Àwọn èrò rẹ, àwọn àìní rẹ.';
-
-  @override
-  String get prayerAnswered => 'Àwọn àdúrà mi tí a ti dáhùn';
-
-  @override
-  String get prayerAnsweredSub => 'Ọlọ́run ti ṣe é. Ṣe àkọsílẹ̀.';
-
-  @override
   String get prayerForSomeone => 'Gbàdúrà fún ẹnìkan';
-
-  @override
-  String get prayerForSomeoneSub => 'Bẹ̀bẹ̀. Rù ú. Nífẹ̀ẹ́.';
-
-  @override
-  String get prayerJournal => 'Pa ọkàn àdúrà mọ́';
-
-  @override
-  String get prayerJournalSub => 'Ṣí ìwé àkọsílẹ̀ mi.';
-
-  @override
-  String get prayerVerse => 'Ẹsẹ àdúrà';
 
   @override
   String get prayerAdd => 'Kókó àdúrà tuntun';
@@ -267,9 +174,6 @@ class AppLocalizationsYo extends AppLocalizations {
 
   @override
   String get prayerDetailsField => 'Àlàyé (kò pọndandan)';
-
-  @override
-  String get prayerShare => 'Pín pẹ̀lú ìjọ kí wọ́n lè gbàdúrà';
 
   @override
   String get prayerAnonymous => 'Má ṣe fi orúkọ hàn';
@@ -312,9 +216,6 @@ class AppLocalizationsYo extends AppLocalizations {
   String get impactTitle => 'Ipa rẹ lónìí';
 
   @override
-  String get impactSubtitle => 'Ìṣe kékeré. Ipa ńlá.';
-
-  @override
   String get impactChallenge => 'Ìpèníjà ọjọ́ òní';
 
   @override
@@ -322,21 +223,6 @@ class AppLocalizationsYo extends AppLocalizations {
 
   @override
   String get impactDone => 'Mo ti ṣe ìpèníjà náà';
-
-  @override
-  String get impactWeek => 'Ìtẹ̀síwájú mi ní ọ̀sẹ̀ yìí';
-
-  @override
-  String get impactStreak => 'Ìtẹ̀léra Ipa';
-
-  @override
-  String get impactTotal => 'Àpapọ̀ ipa';
-
-  @override
-  String get impactTotalSub => 'Ìṣe kékeré. Àyípadà ńlá.';
-
-  @override
-  String get impactNoChallenge => 'Kò sí ìpèníjà fún òní síbẹ̀.';
 
   @override
   String get impactNotePrompt => 'Báwo ló ṣe lọ? (kò pọndandan)';
@@ -352,18 +238,11 @@ class AppLocalizationsYo extends AppLocalizations {
   String get sosTitle => 'Holy SOS';
 
   @override
-  String get sosSubtitle =>
-      'O kò dá wà. Pín àìní rẹ, a ń gbàdúrà a sì ń ṣiṣẹ́ pẹ̀lú rẹ.';
-
-  @override
   String get sosBannerTitle => 'Ọlọ́run rí i. Ìdílé ń ṣiṣẹ́.';
 
   @override
   String get sosBannerText =>
       'Fi àìní rẹ lé wa lọ́wọ́ ní àṣírí. Ìjọ wa ń gbàdúrà fún ọ, ó sì ń ràn ọ́ lọ́wọ́ ní tòótọ́.';
-
-  @override
-  String get sosBannerTags => 'Àṣírí. Ìfẹ́. Ẹgbẹ́ ará.';
 
   @override
   String get sosNeedHelp => 'Mo nílò ìrànlọ́wọ́';
@@ -384,29 +263,11 @@ class AppLocalizationsYo extends AppLocalizations {
   String get sosMyRequestsSub => 'Tẹ̀lé àwọn ìbéèrè àti ìdáhùn rẹ';
 
   @override
-  String get sosQ1 => '1. Irú àìní wo ni o fẹ́ pín?';
-
-  @override
-  String get sosQ2 => '2. Ṣàpèjúwe àìní rẹ';
-
-  @override
   String get sosQ2Hint =>
       'Kọ àìní rẹ síbí. Ní òmìnira láti ṣàlàyé bí o ṣe fẹ́...';
 
   @override
-  String get sosQ3 => '3. Ṣé o fẹ́ fi orúkọ rẹ pamọ́?';
-
-  @override
-  String get sosQ3Sub => 'Ìdánimọ̀ rẹ yóò wà ní àṣírí.';
-
-  @override
-  String get sosLeadersOnly => 'Àwọn olórí nìkan ni yóò rí ìbéèrè yìí';
-
-  @override
   String get sosSend => 'Fi ìbéèrè mi ránṣẹ́';
-
-  @override
-  String get sosSent => 'A ti fi ìbéèrè rẹ ránṣẹ́. A ń gbàdúrà fún ọ.';
 
   @override
   String get sosOffer => 'Fún ní ìrànlọ́wọ́';
@@ -475,9 +336,6 @@ class AppLocalizationsYo extends AppLocalizations {
   String get inboxTitle => 'Ìfiránṣẹ́ & Ìkéde';
 
   @override
-  String get inboxSubtitle => 'Dúró ní àsopọ̀. Má ṣe pàdánù ohun pàtàkì.';
-
-  @override
   String get inboxMessages => 'Ìfiránṣẹ́';
 
   @override
@@ -525,9 +383,6 @@ class AppLocalizationsYo extends AppLocalizations {
   String get profileTitle => 'Profáìlì Mi';
 
   @override
-  String get profileSubtitle => 'Ọlọ́run mọ̀ ọ́. Bá A rìn.';
-
-  @override
   String get profileStreak => 'Ọjọ́ ní ìtẹ̀léra';
 
   @override
@@ -543,31 +398,13 @@ class AppLocalizationsYo extends AppLocalizations {
   String get profilePersonalInfo => 'Ìwífún ti ara ẹni';
 
   @override
-  String get profilePersonalInfoSub => 'Ṣàkóso profáìlì àti àṣàyàn rẹ.';
-
-  @override
   String get profileLanguage => 'Èdè';
-
-  @override
-  String get profileLanguageSub => 'Français, English, Yorùbá';
-
-  @override
-  String get profileSos => 'Àìní & Ìbéèrè (Holy SOS)';
-
-  @override
-  String get profileSosSub => 'Pín àìní kan. Gba ìrànlọ́wọ́.';
 
   @override
   String get profileMessages => 'Ìfiránṣẹ́ & Ìkéde';
 
   @override
-  String get profileMessagesSub => 'Bá àwọn olórí rẹ sọ̀rọ̀.';
-
-  @override
   String get profileAbout => 'Nípa wa';
-
-  @override
-  String get profileAboutSub => 'Mọ̀ síi nípa Impact-365.';
 
   @override
   String get profileAboutText =>
@@ -588,9 +425,6 @@ class AppLocalizationsYo extends AppLocalizations {
   }
 
   @override
-  String get newBadge => 'Tuntun';
-
-  @override
   String get commonCancel => 'Fagilé';
 
   @override
@@ -603,20 +437,10 @@ class AppLocalizationsYo extends AppLocalizations {
   String get commonError => 'Àṣìṣe kan ṣẹlẹ̀. Jọ̀wọ́ gbìyànjú lẹ́ẹ̀kan síi.';
 
   @override
-  String get commonSeeAll => 'Wo gbogbo rẹ̀';
-
-  @override
   String get commonToday => 'Òní';
 
   @override
   String get commonYesterday => 'Àná';
-
-  @override
-  String get profileVerse =>
-      'Mo lè ṣe ohun gbogbo nípasẹ̀ Kírísítì tí ń fún mi ní agbára.';
-
-  @override
-  String get profileVerseRef => 'Fílípì 4:13';
 
   @override
   String get journalVerse =>
@@ -624,19 +448,6 @@ class AppLocalizationsYo extends AppLocalizations {
 
   @override
   String get journalVerseRef => 'Jóṣúà 1:8';
-
-  @override
-  String get prayerRoomVerse =>
-      'Ẹ má ṣe ṣàníyàn nípa ohunkóhun; ṣùgbọ́n nínú ohun gbogbo, nípa àdúrà àti ẹ̀bẹ̀ pẹ̀lú ọpẹ́, ẹ jẹ́ kí ìbéèrè yín di mímọ̀ fún Ọlọ́run.';
-
-  @override
-  String get prayerRoomVerseRef => 'Fílípì 4:6';
-
-  @override
-  String get sosVerse => '« Baba yín mọ ohun tí ẹ ṣe aláìní. »';
-
-  @override
-  String get sosVerseRef => 'Mátíù 6:8';
 
   @override
   String get sosMyEmpty => 'O kò tíì fi ìbéèrè kankan sílẹ̀.';
@@ -773,9 +584,6 @@ class AppLocalizationsYo extends AppLocalizations {
   }
 
   @override
-  String get authBackToSignIn => 'Padà sí ìwọlé';
-
-  @override
   String get authResetTitle => 'Tún ọ̀rọ̀ aṣínà rẹ ṣe';
 
   @override
@@ -884,9 +692,6 @@ class AppLocalizationsYo extends AppLocalizations {
   String get homeReadAgain => 'Tún ìfọkànsìn mi kà';
 
   @override
-  String get homeDevotionSoon => 'Ìfọkànsìn ń bọ̀ láìpẹ́';
-
-  @override
   String get homeWeekDays => 'Ọjọ́';
 
   @override
@@ -933,10 +738,6 @@ class AppLocalizationsYo extends AppLocalizations {
   String get wordTitle => 'Ọ̀rọ̀ Ọlọ́run';
 
   @override
-  String get wordVerse =>
-      'Ọ̀rọ̀ rẹ ni fìtílà fún ẹsẹ̀ mi, àti ìmọ́lẹ̀ sí ipa ọ̀nà mi.';
-
-  @override
   String get wordMorning => 'Òwúrọ̀';
 
   @override
@@ -977,9 +778,6 @@ class AppLocalizationsYo extends AppLocalizations {
   @override
   String get weekdaysLong =>
       'Ọjọ́ Ajé,Ọjọ́ Ìsẹ́gun,Ọjọ́rú,Ọjọ́bọ̀,Ọjọ́ Ẹtì,Ọjọ́ Àbámẹ́ta,Ọjọ́ Àìkú';
-
-  @override
-  String get devotionAudioSoon => 'Ohùn ń bọ̀ láìpẹ́';
 
   @override
   String get devotionMenuSave => 'Fi ìfọkànsìn yìí pamọ́';
@@ -1023,10 +821,6 @@ class AppLocalizationsYo extends AppLocalizations {
 
   @override
   String get profileDeleteAccount => 'Pa àkáǹtì mi rẹ́';
-
-  @override
-  String get profileDeleteAccountSub =>
-      'Pa àkáǹtì rẹ àti àwọn ìwífún rẹ rẹ́ pátápátá';
 
   @override
   String get changePwTitle => 'Yí ọ̀rọ̀ aṣínà padà';
@@ -1106,9 +900,6 @@ class AppLocalizationsYo extends AppLocalizations {
 
   @override
   String get prayerSosShortSub => 'Béèrè tàbí fúnni ní ìrànlọ́wọ́';
-
-  @override
-  String get prayerShortVerse => 'Ẹ máa gbàdúrà láìsinmi. — 1 Tẹsalóníkà 5:17';
 
   @override
   String get impactStreakLabel => 'Ọjọ́ léraléra';
@@ -1329,10 +1120,6 @@ class AppLocalizationsYo extends AppLocalizations {
 
   @override
   String get prayerWithCommunitySub => 'Àwọn ọmọ ìjọ ń gbàdúrà pẹ̀lú rẹ.';
-
-  @override
-  String get prayerCommunityVerse =>
-      'Ẹ máa gbàdúrà fún ara yín. — Jákọ́bù 5:16';
 
   @override
   String get prayerCommunityIntro =>

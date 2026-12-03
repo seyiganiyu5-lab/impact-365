@@ -390,9 +390,12 @@ export class Pusher {
       else if (r === "dead") dead.push(d.token);
       else failed++;
     });
+    // Best effort: the alerts are already sent, so a failure here must not
+    // mark the line as failed (it would be retried and sent again).
     for (let i = 0; i < dead.length; i += 50) {
       const list = dead.slice(i, i + 50).map((t) => `"${t.replace(/"/g, "")}"`).join(",");
-      await this.rest(`push_devices?token=in.(${encodeURIComponent(list)})`, { method: "DELETE" });
+      await this.rest(`push_devices?token=in.(${encodeURIComponent(list)})`, { method: "DELETE" })
+        .catch((e) => console.warn("could not remove dead phones", e));
     }
     return { sent, removed: dead.length, failed };
   }

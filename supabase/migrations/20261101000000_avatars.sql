@@ -33,6 +33,7 @@ revoke execute on function public.avatar_file_count(uuid) from public, anon;
 grant execute on function public.avatar_file_count(uuid) to authenticated;
 
 -- Owner sees their own files (needed to list and remove them).
+drop policy if exists "avatars: owner reads own folder" on storage.objects;
 create policy "avatars: owner reads own folder"
   on storage.objects for select to authenticated
   using (
@@ -42,6 +43,7 @@ create policy "avatars: owner reads own folder"
 
 -- Owner uploads into their own folder only, and keeps at most 3 files there
 -- (the app removes the previous photo after each upload).
+drop policy if exists "avatars: owner uploads to own folder" on storage.objects;
 create policy "avatars: owner uploads to own folder"
   on storage.objects for insert to authenticated
   with check (
@@ -50,6 +52,7 @@ create policy "avatars: owner uploads to own folder"
     and public.avatar_file_count(auth.uid()) < 3
   );
 
+drop policy if exists "avatars: owner updates own files" on storage.objects;
 create policy "avatars: owner updates own files"
   on storage.objects for update to authenticated
   using (
@@ -61,6 +64,7 @@ create policy "avatars: owner updates own files"
     and (storage.foldername(name))[1] = auth.uid()::text
   );
 
+drop policy if exists "avatars: owner deletes own files" on storage.objects;
 create policy "avatars: owner deletes own files"
   on storage.objects for delete to authenticated
   using (
