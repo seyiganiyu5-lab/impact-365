@@ -4,19 +4,14 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import {
   ArrowRight,
-  BookOpen,
-  CalendarClock,
   CheckCircle2,
-  HandHeart,
   MessageCircle,
   Plus,
   ShieldAlert,
-  Users,
 } from "lucide-react";
 import { supabase } from "@/lib/supabase/client";
 import { SLOTS, useI18n, type Slot } from "@/lib/i18n";
-import { useStaff } from "@/lib/staff";
-import { todayISO } from "@/components/ui";
+import { PageHeader, todayISO } from "@/components/ui";
 
 type Stats = {
   members: number;
@@ -43,7 +38,6 @@ type TodayChallenge = {
 
 export default function DashboardPage() {
   const { t, lang } = useI18n();
-  const staff = useStaff();
   const [stats, setStats] = useState<Stats | null>(null);
   const [devotions, setDevotions] = useState<TodayDevotion[] | null>(null);
   const [challenge, setChallenge] = useState<TodayChallenge | null | undefined>(undefined);
@@ -62,9 +56,6 @@ export default function DashboardPage() {
       .then(({ data }) => setChallenge(((data as TodayChallenge[]) ?? [])[0] ?? null));
   }, []);
 
-  const hour = new Date().getHours();
-  const greeting = hour < 12 ? t.ui.morning : hour < 18 ? t.ui.afternoon : t.ui.evening;
-  const firstName = staff.full_name?.split(" ")[0] ?? "";
   const todayLabel = new Date().toLocaleDateString(lang === "fr" ? "fr-FR" : "en-GB", {
     weekday: "long",
     day: "numeric",
@@ -75,27 +66,20 @@ export default function DashboardPage() {
   const sos = stats?.open_help_requests ?? 0;
 
   return (
-    <div className="space-y-9">
-      {/* Greeting */}
-      <section className="relative overflow-hidden rounded-3xl bg-purple p-6 text-white sm:p-8">
-        <div className="relative flex flex-wrap items-end justify-between gap-6">
-          <div>
-            <p className="text-sm font-semibold text-gold first-letter:uppercase">{todayLabel}</p>
-            <h1 className="mt-1 text-2xl font-bold tracking-tight sm:text-3xl">
-              {greeting}, {firstName}
-            </h1>
-            <p className="mt-2 text-sm text-white/75">{t.tagline}</p>
-          </div>
+    <div className="space-y-10">
+      <PageHeader
+        title={todayLabel.charAt(0).toUpperCase() + todayLabel.slice(1)}
+        action={
           <div className="flex flex-wrap gap-2">
-            <Link href="/devotions/new" className="btn bg-white/10 text-white ring-1 ring-white/25 hover:bg-white/20">
+            <Link href="/devotions/new" className="btn-ghost">
               <Plus className="h-4 w-4" /> {t.dashboard.addDevotion}
             </Link>
-            <Link href="/announcements" className="btn-gold">
+            <Link href="/announcements" className="btn-primary">
               <Plus className="h-4 w-4" /> {t.announcements.newAnnouncement}
             </Link>
           </div>
-        </div>
-      </section>
+        }
+      />
 
       {/* To do */}
       <section>
@@ -166,15 +150,14 @@ export default function DashboardPage() {
       <section>
         <h2 className="mb-3 text-lg font-semibold text-purple">{t.ui.overview}</h2>
         <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-          <Stat icon={<Users />} value={stats?.members} label={t.dashboard.members} href="/members" />
-          <Stat icon={<HandHeart />} value={stats?.prayers_this_week} label={t.dashboard.prayersWeek} href="/prayers" />
+          <Stat value={stats?.members} label={t.dashboard.members} href="/members" />
+          <Stat value={stats?.prayers_this_week} label={t.dashboard.prayersWeek} href="/prayers" />
           <Stat
-            icon={<CalendarClock />}
             value={stats?.devotions_scheduled}
             label={t.dashboard.devotionsScheduled}
             href="/devotions"
           />
-          <Stat icon={<BookOpen />} value={stats?.completions_today} label={t.dashboard.completionsToday} href="/devotions" />
+          <Stat value={stats?.completions_today} label={t.dashboard.completionsToday} href="/devotions" />
         </div>
       </section>
     </div>
@@ -210,7 +193,7 @@ function TodoCard({
         {icon}
       </span>
       <div className="min-w-0 flex-1">
-        <div className="text-2xl font-bold leading-none text-ink">{count ?? "–"}</div>
+        <div className="text-2xl font-semibold leading-none text-ink">{count ?? "–"}</div>
         <div className="mt-1 text-sm text-muted">{label}</div>
       </div>
       <span className="inline-flex items-center gap-1 text-sm font-semibold text-purple">
@@ -250,7 +233,7 @@ function ContentTile({
       }`}
     >
       <div className="flex items-center justify-between gap-2">
-        <span className="text-xs font-semibold uppercase tracking-wider text-[#9a7a17]">
+        <span className="text-xs font-semiboldr text-[#9a7a17]">
           {label}
         </span>
         {exists && (
@@ -275,25 +258,18 @@ function ContentTile({
 }
 
 function Stat({
-  icon,
   value,
   label,
   href,
 }: {
-  icon: React.ReactElement<{ className?: string }>;
   value: number | undefined;
   label: string;
   href: string;
 }) {
   return (
-    <Link href={href} className="card flex flex-col gap-3 p-4 transition hover:border-purple/40">
-      <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-lavender text-purple [&>svg]:h-5 [&>svg]:w-5">
-        {icon}
-      </span>
-      <div>
-        <div className="text-2xl font-bold text-ink">{value ?? "–"}</div>
-        <div className="text-xs text-muted">{label}</div>
-      </div>
+    <Link href={href} className="card flex flex-col gap-1 p-4 transition hover:border-purple/40">
+      <div className="text-2xl font-semibold tabular-nums text-ink">{value?.toLocaleString("fr-FR") ?? "–"}</div>
+      <div className="text-xs text-muted">{label}</div>
     </Link>
   );
 }

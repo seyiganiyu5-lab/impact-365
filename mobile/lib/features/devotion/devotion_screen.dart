@@ -539,7 +539,7 @@ class _DateBadge extends StatelessWidget {
     final l = context.l10n;
     final day = l.weekdaysLong.split(',')[date.weekday - 1];
     final month = l.monthsShort.split(',')[date.month - 1].replaceAll('.', '');
-    final small = AppText.labelSmall.copyWith(color: AppColors.gold);
+    final small = AppText.caption.copyWith(color: AppColors.gold);
     return Container(
       width: 72,
       padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 10),
@@ -552,13 +552,13 @@ class _DateBadge extends StatelessWidget {
         children: [
           FittedBox(
             fit: BoxFit.scaleDown,
-            child: Text(day.toUpperCase(), maxLines: 1, style: small),
+            child: Text(day, maxLines: 1, style: small),
           ),
           Text(
             date.day.toString().padLeft(2, '0'),
             style: AppText.display.copyWith(color: Colors.white),
           ),
-          Text(month.toUpperCase(), style: small),
+          Text(month, style: small),
         ],
       ),
     );

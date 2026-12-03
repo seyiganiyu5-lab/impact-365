@@ -187,7 +187,6 @@ class _OnboardingScreenState extends State<OnboardingScreen>
                           '0${_index + 1} / 0${texts.length}',
                           style: AppText.labelMedium.copyWith(
                             color: AppColors.gold,
-                            letterSpacing: 2,
                           ),
                         ),
                         const SizedBox(height: 10),
@@ -266,15 +265,8 @@ class _NextButton extends StatelessWidget {
           height: 56,
           padding: EdgeInsets.symmetric(horizontal: isLast ? 28 : 22),
           decoration: BoxDecoration(
-            gradient: AppColors.goldGradient,
+            color: AppColors.gold,
             borderRadius: BorderRadius.circular(30),
-            boxShadow: [
-              BoxShadow(
-                color: AppColors.gold.withValues(alpha: 0.35),
-                blurRadius: 18,
-                offset: const Offset(0, 6),
-              ),
-            ],
           ),
           child: Row(
             mainAxisSize: MainAxisSize.min,

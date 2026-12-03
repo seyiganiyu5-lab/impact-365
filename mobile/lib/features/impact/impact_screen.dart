@@ -159,7 +159,7 @@ class _ChallengeCard extends StatelessWidget {
     return Container(
       clipBehavior: Clip.antiAlias,
       decoration: BoxDecoration(
-        gradient: AppColors.purpleGradient,
+        color: AppColors.deepPurple,
         borderRadius: BorderRadius.circular(26),
         border: done ? Border.all(color: AppColors.gold, width: 1.5) : null,
         image: c.imageUrl == null
@@ -277,7 +277,7 @@ class _ChallengeCard extends StatelessWidget {
                       done ? l.impactDone : l.impactAccept,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style: AppText.labelLarge.copyWith(letterSpacing: 0.4),
+                      style: AppText.labelLarge,
                     ),
                   ),
                   if (!done) ...[

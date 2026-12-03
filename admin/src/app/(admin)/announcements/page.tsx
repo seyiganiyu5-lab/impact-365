@@ -95,7 +95,7 @@ export default function AnnouncementsPage() {
 
           {/* Same look as the "Notifications" tab of the app */}
           <div>
-            <div className="mb-2 text-xs font-semibold uppercase tracking-wider text-muted">{t.ui.preview}</div>
+            <div className="mb-2 text-xs font-semiboldr text-muted">{t.ui.preview}</div>
             <div className="rounded-2xl bg-cream p-3">
               <div className="flex gap-3 rounded-2xl border border-line bg-white p-3.5">
                 <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-lavender text-purple"><Megaphone className="h-5 w-5" strokeWidth={1.75} /></span>

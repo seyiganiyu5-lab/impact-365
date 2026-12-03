@@ -85,7 +85,7 @@ export default function LoginPage() {
         </div>
         <form onSubmit={onSubmit} className="card space-y-4 p-7">
           <div>
-            <h1 className="text-2xl font-bold text-purple">{t.login.title}</h1>
+            <h1 className="text-2xl font-semibold text-purple">{t.login.title}</h1>
             <p className="mt-1 text-sm text-muted">{t.login.subtitle}</p>
           </div>
           <div>

@@ -172,9 +172,6 @@ const fr = {
     roles: { member: "Membre", leader: "Responsable", pastor: "Pasteur", admin: "Admin" },
   },
   ui: {
-    morning: "Bonjour",
-    afternoon: "Bon après-midi",
-    evening: "Bonsoir",
     todo: "À traiter",
     allCaughtUp: "Tout est à jour. Merci pour ton service.",
     waitingReply: "Messages en attente de réponse",
@@ -378,9 +375,6 @@ const en: Dict = {
     roles: { member: "Member", leader: "Leader", pastor: "Pastor", admin: "Admin" },
   },
   ui: {
-    morning: "Good morning",
-    afternoon: "Good afternoon",
-    evening: "Good evening",
     todo: "To do",
     allCaughtUp: "All caught up. Thank you for serving.",
     waitingReply: "Messages waiting for a reply",

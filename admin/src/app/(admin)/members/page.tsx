@@ -126,7 +126,7 @@ export default function MembersPage() {
           {/* Larger screens: table */}
           <div className="card hidden overflow-hidden p-0 md:block">
             <table className="w-full text-left text-sm">
-              <thead className="bg-cream text-xs font-semibold uppercase tracking-wide text-muted">
+              <thead className="bg-cream text-xs font-semibold text-muted">
                 <tr>
                   <th className="px-5 py-3">{t.members.name}</th>
                   <th className="px-5 py-3">{t.members.language}</th>

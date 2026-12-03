@@ -128,7 +128,7 @@ class AppLocalizationsYo extends AppLocalizations {
       'Ìdúróṣinṣin rẹ ń ṣe àgbékalẹ̀ ipa ayérayé rẹ.';
 
   @override
-  String get homeNoDevotion => 'Kò sí ìfọkànsìn fún òní síbẹ̀. Padà wá láìpẹ́!';
+  String get homeNoDevotion => 'Kò sí ìfọkànsìn fún òní síbẹ̀. Padà wá láìpẹ́.';
 
   @override
   String get slotMorning => 'Òwúrọ̀';
@@ -275,7 +275,7 @@ class AppLocalizationsYo extends AppLocalizations {
   String get prayerAnonymous => 'Má ṣe fi orúkọ hàn';
 
   @override
-  String get prayerMarkAnswered => 'Ọlọ́run ti dáhùn!';
+  String get prayerMarkAnswered => 'Ọlọ́run ti dáhùn';
 
   @override
   String get prayerTestimony => 'Ẹ̀rí rẹ (kò pọndandan)';
@@ -416,7 +416,7 @@ class AppLocalizationsYo extends AppLocalizations {
       'Kọ ọ̀rọ̀ ìyànjú tàbí ṣàlàyé bí o ṣe lè ṣèrànwọ́...';
 
   @override
-  String get sosOfferSent => 'O ṣé o! A ti fi ìrànlọ́wọ́ rẹ ránṣẹ́.';
+  String get sosOfferSent => 'O ṣé o. A ti fi ìrànlọ́wọ́ rẹ ránṣẹ́.';
 
   @override
   String sosOffers(int count) {
@@ -432,7 +432,7 @@ class AppLocalizationsYo extends AppLocalizations {
 
   @override
   String get sosEmpty =>
-      'Kò sí àìní tí a pín lọ́wọ́lọ́wọ́. Ògo ni fún Ọlọ́run!';
+      'Kò sí àìní tí a pín lọ́wọ́lọ́wọ́. Ògo ni fún Ọlọ́run.';
 
   @override
   String get sosConfidential => 'Àṣírí tí a ṣèlérí';
@@ -786,7 +786,7 @@ class AppLocalizationsYo extends AppLocalizations {
   String get authResetSend => 'Fi koodu ránṣẹ́';
 
   @override
-  String get authResetSent => 'A ti fi koodu ránṣẹ́! Ṣàyẹ̀wò àpótí ímeèlì rẹ.';
+  String get authResetSent => 'A ti fi koodu ránṣẹ́. Ṣàyẹ̀wò àpótí ímeèlì rẹ.';
 
   @override
   String get authResend => 'Tún koodu náà fi ránṣẹ́';
@@ -797,7 +797,7 @@ class AppLocalizationsYo extends AppLocalizations {
   }
 
   @override
-  String get authResent => 'A ti fi koodu tuntun ránṣẹ́!';
+  String get authResent => 'A ti fi koodu tuntun ránṣẹ́';
 
   @override
   String get authCheckSpam =>
@@ -816,7 +816,7 @@ class AppLocalizationsYo extends AppLocalizations {
   String get newPasswordSave => 'Fi ọ̀rọ̀ aṣínà mi pamọ́';
 
   @override
-  String get newPasswordDone => 'A ti ṣe àtúnṣe ọ̀rọ̀ aṣínà. Ẹ kú àbọ̀ padà!';
+  String get newPasswordDone => 'A ti ṣe àtúnṣe ọ̀rọ̀ aṣínà. Ẹ kú àbọ̀ padà.';
 
   @override
   String get authErrSamePassword =>
@@ -956,7 +956,7 @@ class AppLocalizationsYo extends AppLocalizations {
 
   @override
   String get wordNotYet =>
-      'Ìfọkànsìn yìí kò tíì sí. Padà wá ní àsìkò díẹ̀ sí i!';
+      'Ìfọkànsìn yìí kò tíì sí. Padà wá ní àsìkò díẹ̀ sí i.';
 
   @override
   String get wordDone => 'O ti kà á';
@@ -1064,7 +1064,7 @@ class AppLocalizationsYo extends AppLocalizations {
   String get deleteConfirm => 'Pa á rẹ́ pátápátá';
 
   @override
-  String get deleteDone => 'A ti pa àkáǹtì rẹ rẹ́. Ọlọ́run bù kún ọ!';
+  String get deleteDone => 'A ti pa àkáǹtì rẹ rẹ́. Ọlọ́run bù kún ọ.';
 
   @override
   String get deleteErrLastAdmin =>
@@ -1133,10 +1133,10 @@ class AppLocalizationsYo extends AppLocalizations {
   String get impactConfirmTitle => 'O ti ṣe ìpèníjà náà?';
 
   @override
-  String get impactConfirmDone => 'Mo ti ṣe é!';
+  String get impactConfirmDone => 'Mo ti ṣe é';
 
   @override
-  String get impactBravoTitle => 'Ẹ kú iṣẹ́!';
+  String get impactBravoTitle => 'Ẹ kú iṣẹ́';
 
   @override
   String get impactBravoText =>
@@ -1225,11 +1225,11 @@ class AppLocalizationsYo extends AppLocalizations {
 
   @override
   String get sosResolveText =>
-      'Àwùjọ kò ní rí ìbéèrè rẹ mọ́. Ògo ni fún Ọlọ́run!';
+      'Àwùjọ kò ní rí ìbéèrè rẹ mọ́. Ògo ni fún Ọlọ́run.';
 
   @override
   String get sosResolvedToast =>
-      'Ògo ni fún Ọlọ́run! A ti sàmì sí ìbéèrè rẹ pé ó ti parí.';
+      'Ògo ni fún Ọlọ́run. A ti sàmì sí ìbéèrè rẹ pé ó ti parí.';
 
   @override
   String get sosNewRequest => 'Ìbéèrè tuntun';
@@ -1303,7 +1303,7 @@ class AppLocalizationsYo extends AppLocalizations {
   String get prayerDeleteConfirm => 'Ṣé kí a pa kókó àdúrà yìí rẹ́?';
 
   @override
-  String get prayerAnsweredSheetTitle => 'Ògo ni fún Ọlọ́run!';
+  String get prayerAnsweredSheetTitle => 'Ògo ni fún Ọlọ́run';
 
   @override
   String get prayerAnsweredSheetText =>

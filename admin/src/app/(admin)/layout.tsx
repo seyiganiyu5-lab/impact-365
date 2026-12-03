@@ -110,7 +110,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
       <div className="flex min-h-screen items-center justify-center p-4">
         <div className="card max-w-md space-y-4 text-center">
           <div className="flex justify-center"><Logo /></div>
-          <h1 className="text-xl font-bold text-purple">{t.denied.title}</h1>
+          <h1 className="text-xl font-semibold text-purple">{t.denied.title}</h1>
           <p className="text-sm text-muted">{t.denied.text}</p>
           <button onClick={signOut} className="btn-ghost">{t.common.signOut}</button>
         </div>

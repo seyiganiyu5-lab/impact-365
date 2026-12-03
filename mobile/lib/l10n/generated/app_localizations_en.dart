@@ -130,7 +130,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get homeNoDevotion =>
-      'No devotion published yet for today. Come back soon!';
+      'No devotion published yet for today. Come back soon.';
 
   @override
   String get slotMorning => 'Morning';
@@ -274,7 +274,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get prayerAnonymous => 'Stay anonymous';
 
   @override
-  String get prayerMarkAnswered => 'God answered!';
+  String get prayerMarkAnswered => 'God answered';
 
   @override
   String get prayerTestimony => 'Your testimony (optional)';
@@ -413,7 +413,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'Write an encouraging message or explain how you can help...';
 
   @override
-  String get sosOfferSent => 'Thank you! Your offer has been sent.';
+  String get sosOfferSent => 'Thank you. Your offer has been sent.';
 
   @override
   String sosOffers(int count) {
@@ -428,7 +428,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get sosEmpty => 'No needs shared right now. Praise God!';
+  String get sosEmpty => 'No needs shared right now. Praise God.';
 
   @override
   String get sosConfidential => 'Guaranteed confidentiality';
@@ -782,7 +782,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get authResetSend => 'Send the code';
 
   @override
-  String get authResetSent => 'Code sent! Check your inbox.';
+  String get authResetSent => 'Code sent. Check your inbox.';
 
   @override
   String get authResend => 'Resend the code';
@@ -793,7 +793,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get authResent => 'New code sent!';
+  String get authResent => 'New code sent';
 
   @override
   String get authCheckSpam =>
@@ -812,7 +812,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get newPasswordSave => 'Save my new password';
 
   @override
-  String get newPasswordDone => 'Password updated. Welcome back!';
+  String get newPasswordDone => 'Password updated. Welcome back.';
 
   @override
   String get authErrSamePassword =>
@@ -952,7 +952,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get wordNotYet =>
-      'This devotion isn\'t available yet. Come back a little later!';
+      'This devotion isn\'t available yet. Come back a little later.';
 
   @override
   String get wordDone => 'Already read';
@@ -1060,7 +1060,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get deleteConfirm => 'Delete permanently';
 
   @override
-  String get deleteDone => 'Your account has been deleted. God bless you!';
+  String get deleteDone => 'Your account has been deleted. God bless you.';
 
   @override
   String get deleteErrLastAdmin =>
@@ -1129,10 +1129,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get impactConfirmTitle => 'Challenge done?';
 
   @override
-  String get impactConfirmDone => 'It\'s done!';
+  String get impactConfirmDone => 'It\'s done';
 
   @override
-  String get impactBravoTitle => 'Well done!';
+  String get impactBravoTitle => 'Well done';
 
   @override
   String get impactBravoText =>
@@ -1221,11 +1221,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get sosResolveText =>
-      'Your request will no longer be visible to the community. Glory to God!';
+      'Your request will no longer be visible to the community. Glory to God.';
 
   @override
   String get sosResolvedToast =>
-      'Glory to God! Your request is marked as resolved.';
+      'Glory to God. Your request is marked as resolved.';
 
   @override
   String get sosNewRequest => 'New request';
@@ -1299,7 +1299,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get prayerDeleteConfirm => 'Delete this prayer request?';
 
   @override
-  String get prayerAnsweredSheetTitle => 'Glory to God!';
+  String get prayerAnsweredSheetTitle => 'Glory to God';
 
   @override
   String get prayerAnsweredSheetText =>

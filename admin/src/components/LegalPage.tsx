@@ -95,7 +95,7 @@ export function LegalPage({
           </nav>
         </div>
         <div className="mx-auto max-w-3xl px-5 pb-10 pt-10">
-          <h1 className="text-3xl font-bold leading-tight sm:text-4xl">{doc.title}</h1>
+          <h1 className="text-3xl font-semibold leading-tight sm:text-4xl">{doc.title}</h1>
           <p className="mt-2 text-sm text-gold-light">{doc.updatedLabel}</p>
           <p className="mt-5 max-w-2xl leading-relaxed text-white/85">{doc.intro}</p>
         </div>
@@ -104,7 +104,7 @@ export function LegalPage({
       <main className="mx-auto max-w-3xl px-5 py-8">
         {showContents && (
           <nav aria-label={t.contents} className="card mb-6">
-            <h2 className="mb-3 text-sm font-semibold uppercase tracking-wide text-muted">{t.contents}</h2>
+            <h2 className="mb-3 text-sm font-semibold text-muted">{t.contents}</h2>
             <ol className="grid grid-cols-1 gap-1.5 text-sm sm:grid-cols-2">
               {doc.sections.map((s) => (
                 <li key={s.id}>

@@ -24,24 +24,6 @@ class AppColors {
   static const muted = Color(0xFF6B6680);
   static const border = Color(0xFFE6E3DA);
   static const danger = Color(0xFFC0392B);
-  static const shadow = Color(0x0F3B1E7B);
-
-  static const purpleGradient = LinearGradient(
-    begin: Alignment.topLeft,
-    end: Alignment.bottomRight,
-    colors: [purpleDark, purple, purpleLight],
-  );
-
-  static const goldGradient = LinearGradient(
-    colors: [Color(0xFFE0BF55), Color(0xFFBF9A2A)],
-  );
-
-  static const sunsetGradient = LinearGradient(
-    begin: Alignment.topCenter,
-    end: Alignment.bottomCenter,
-    colors: [purpleDark, deepPurple, Color(0xFF7A4E8C), Color(0xFFD4AF37)],
-    stops: [0, 0.35, 0.75, 1],
-  );
 }
 
 /// IMPACT-365 typography.
@@ -51,17 +33,17 @@ class AppColors {
 ///
 /// One scale for the whole app: pick the role, never a size or a weight.
 /// Rules:
-/// * Bold (700) only for page titles and numbers (stats, dates).
-/// * SemiBold (600) for headings, item titles and buttons.
+/// * SemiBold (600) is the heaviest weight: titles, headings, numbers and
+///   buttons. Hierarchy comes from size and colour, never from 700+.
 /// * Medium (500) for chips, tabs and small links.
 /// * Everything that explains (subtitles, descriptions, captions, meta) is
 ///   Regular (400), usually in [AppColors.muted]. Never bold.
-/// * Body text has no letter spacing; only the uppercase overline is tracked.
+/// * Sentence case everywhere, no tracked capitals; small text never tracked.
 ///
 /// | Role          | Size/line | Weight | Used for                                  |
 /// |---------------|-----------|--------|-------------------------------------------|
-/// | display       | 30/36     | 700    | Welcome and onboarding heroes             |
-/// | headline      | 24/30     | 700    | Tab page titles, big greeting             |
+/// | display       | 30/36     | 600    | Welcome and onboarding heroes             |
+/// | headline      | 24/30     | 600    | Tab page titles, big greeting             |
 /// | titleLarge    | 20/26     | 600    | Page titles in the top bar, hero cards    |
 /// | titleMedium   | 17/24     | 600    | Section and card headings                 |
 /// | titleSmall    | 15/20     | 600    | List item titles                          |
@@ -70,10 +52,10 @@ class AppColors {
 /// | bodyStrong    | 15/22     | 500    | A few emphasised words inside body text   |
 /// | bodySmall     | 13/18     | 400    | Subtitles and secondary text              |
 /// | caption       | 12/16     | 400    | Meta: times, counters, stat labels        |
-/// | stat          | 22/28     | 700    | Numbers in stat tiles and dates           |
+/// | stat          | 22/28     | 600    | Numbers in stat tiles and dates           |
 /// | labelLarge    | 15/20     | 600    | Buttons                                   |
 /// | labelMedium   | 13/18     | 500    | Chips, tabs, navigation, small links      |
-/// | labelSmall    | 11/14     | 600    | Uppercase overlines and tiny badges       |
+/// | labelSmall    | 11/14     | 600    | Tiny badges and counters       |
 /// | scripture     | 17/26     | 400 i  | Bible verse text (serif italic)           |
 /// | scriptureLarge| 21/30     | 400 i  | Featured verse                            |
 /// | scriptureRef  | 13/18     | 500    | Verse reference ("Jean 3:16")             |
@@ -85,14 +67,14 @@ class AppText {
     fontFamily: fontFamily,
     fontSize: 30,
     height: 36 / 30,
-    fontWeight: FontWeight.w700,
+    fontWeight: FontWeight.w600,
     letterSpacing: -0.6,
   );
   static const headline = TextStyle(
     fontFamily: fontFamily,
     fontSize: 24,
     height: 30 / 24,
-    fontWeight: FontWeight.w700,
+    fontWeight: FontWeight.w600,
     letterSpacing: -0.4,
   );
   static const titleLarge = TextStyle(
@@ -150,7 +132,7 @@ class AppText {
     fontFamily: fontFamily,
     fontSize: 22,
     height: 28 / 22,
-    fontWeight: FontWeight.w700,
+    fontWeight: FontWeight.w600,
     letterSpacing: -0.4,
     fontFeatures: [FontFeature.tabularFigures()],
   );
@@ -171,7 +153,6 @@ class AppText {
     fontSize: 11,
     height: 14 / 11,
     fontWeight: FontWeight.w600,
-    letterSpacing: 0.6,
   );
   static const scripture = TextStyle(
     fontFamily: scriptureFamily,

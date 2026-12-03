@@ -78,9 +78,9 @@ void main() {
     for (final t in [
       '5 minutes avec Dieu',
       'Matthieu 6:33',
-      'JEUDI',
+      'Jeudi',
       '03',
-      'SEPT',
+      'sept',
       'Ce que Dieu dit',
       'Ce que je comprends',
       'Ce que je fais',

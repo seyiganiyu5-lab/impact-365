@@ -102,7 +102,7 @@ export default function DevotionsPage() {
                       className="flex min-h-[104px] flex-col gap-1.5 rounded-2xl bg-cream p-4 transition hover:bg-lavender"
                     >
                       <div className="flex items-center justify-between gap-2">
-                        <span className="text-xs font-semibold uppercase tracking-wider text-[#9a7a17]">
+                        <span className="text-xs font-semiboldr text-[#9a7a17]">
                           {t.slots[slot]}
                         </span>
                         <Chip tone={d.is_published ? "green" : "muted"}>

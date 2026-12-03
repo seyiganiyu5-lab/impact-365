@@ -161,7 +161,7 @@ function SosCard({
 
       {/* Offers of help */}
       <div>
-        <div className="mb-2 flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-muted">
+        <div className="mb-2 flex items-center gap-1.5 text-xs font-semiboldr text-muted">
           <HeartHandshake className="h-4 w-4 text-gold" /> {t.sos.offers} · {r.help_offers.length}
         </div>
         {r.help_offers.length === 0 ? (

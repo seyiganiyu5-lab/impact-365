@@ -65,15 +65,6 @@ class _WelcomeScreenState extends State<WelcomeScreen>
                             child: Container(
                               decoration: BoxDecoration(
                                 borderRadius: BorderRadius.circular(20),
-                                boxShadow: [
-                                  BoxShadow(
-                                    color: AppColors.deepPurple.withValues(
-                                      alpha: 0.18,
-                                    ),
-                                    blurRadius: 22,
-                                    offset: const Offset(0, 8),
-                                  ),
-                                ],
                               ),
                               child: Image.asset(
                                 'assets/images/logo_full.png',
@@ -150,14 +141,6 @@ class _BottomPanel extends StatelessWidget {
       decoration: BoxDecoration(
         color: AppColors.deepPurple,
         borderRadius: const BorderRadius.vertical(top: Radius.circular(36)),
-        // The soft, glowing edge from the design.
-        boxShadow: [
-          BoxShadow(
-            color: AppColors.deepPurple.withValues(alpha: 0.35),
-            blurRadius: 40,
-            offset: const Offset(0, -6),
-          ),
-        ],
       ),
       child: SafeArea(
         top: false,

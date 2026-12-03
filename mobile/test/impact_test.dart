@@ -113,10 +113,10 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Défi relevé ?'), findsOneWidget);
     await tester.enterText(find.byType(TextField), 'Mon ami était ravi');
-    await tester.tap(find.text("C'est fait !"));
+    await tester.tap(find.text("C'est fait"));
     await tester.pumpAndSettle();
     expect(savedNote, 'Mon ami était ravi');
-    expect(find.text('Bravo !'), findsOneWidget);
+    expect(find.text('Bravo'), findsOneWidget);
   });
 
   testWidgets('a completed challenge cannot be done twice', (tester) async {

@@ -313,7 +313,7 @@ abstract class AppLocalizations {
   /// No description provided for @homeNoDevotion.
   ///
   /// In en, this message translates to:
-  /// **'No devotion published yet for today. Come back soon!'**
+  /// **'No devotion published yet for today. Come back soon.'**
   String get homeNoDevotion;
 
   /// No description provided for @slotMorning.
@@ -595,7 +595,7 @@ abstract class AppLocalizations {
   /// No description provided for @prayerMarkAnswered.
   ///
   /// In en, this message translates to:
-  /// **'God answered!'**
+  /// **'God answered'**
   String get prayerMarkAnswered;
 
   /// No description provided for @prayerTestimony.
@@ -847,7 +847,7 @@ abstract class AppLocalizations {
   /// No description provided for @sosOfferSent.
   ///
   /// In en, this message translates to:
-  /// **'Thank you! Your offer has been sent.'**
+  /// **'Thank you. Your offer has been sent.'**
   String get sosOfferSent;
 
   /// No description provided for @sosOffers.
@@ -859,7 +859,7 @@ abstract class AppLocalizations {
   /// No description provided for @sosEmpty.
   ///
   /// In en, this message translates to:
-  /// **'No needs shared right now. Praise God!'**
+  /// **'No needs shared right now. Praise God.'**
   String get sosEmpty;
 
   /// No description provided for @sosConfidential.
@@ -1525,7 +1525,7 @@ abstract class AppLocalizations {
   /// No description provided for @authResetSent.
   ///
   /// In en, this message translates to:
-  /// **'Code sent! Check your inbox.'**
+  /// **'Code sent. Check your inbox.'**
   String get authResetSent;
 
   /// No description provided for @authResend.
@@ -1543,7 +1543,7 @@ abstract class AppLocalizations {
   /// No description provided for @authResent.
   ///
   /// In en, this message translates to:
-  /// **'New code sent!'**
+  /// **'New code sent'**
   String get authResent;
 
   /// No description provided for @authCheckSpam.
@@ -1579,7 +1579,7 @@ abstract class AppLocalizations {
   /// No description provided for @newPasswordDone.
   ///
   /// In en, this message translates to:
-  /// **'Password updated. Welcome back!'**
+  /// **'Password updated. Welcome back.'**
   String get newPasswordDone;
 
   /// No description provided for @authErrSamePassword.
@@ -1801,7 +1801,7 @@ abstract class AppLocalizations {
   /// No description provided for @wordNotYet.
   ///
   /// In en, this message translates to:
-  /// **'This devotion isn\'t available yet. Come back a little later!'**
+  /// **'This devotion isn\'t available yet. Come back a little later.'**
   String get wordNotYet;
 
   /// No description provided for @wordDone.
@@ -1999,7 +1999,7 @@ abstract class AppLocalizations {
   /// No description provided for @deleteDone.
   ///
   /// In en, this message translates to:
-  /// **'Your account has been deleted. God bless you!'**
+  /// **'Your account has been deleted. God bless you.'**
   String get deleteDone;
 
   /// No description provided for @deleteErrLastAdmin.
@@ -2131,13 +2131,13 @@ abstract class AppLocalizations {
   /// No description provided for @impactConfirmDone.
   ///
   /// In en, this message translates to:
-  /// **'It\'s done!'**
+  /// **'It\'s done'**
   String get impactConfirmDone;
 
   /// No description provided for @impactBravoTitle.
   ///
   /// In en, this message translates to:
-  /// **'Well done!'**
+  /// **'Well done'**
   String get impactBravoTitle;
 
   /// No description provided for @impactBravoText.
@@ -2305,13 +2305,13 @@ abstract class AppLocalizations {
   /// No description provided for @sosResolveText.
   ///
   /// In en, this message translates to:
-  /// **'Your request will no longer be visible to the community. Glory to God!'**
+  /// **'Your request will no longer be visible to the community. Glory to God.'**
   String get sosResolveText;
 
   /// No description provided for @sosResolvedToast.
   ///
   /// In en, this message translates to:
-  /// **'Glory to God! Your request is marked as resolved.'**
+  /// **'Glory to God. Your request is marked as resolved.'**
   String get sosResolvedToast;
 
   /// No description provided for @sosNewRequest.
@@ -2455,7 +2455,7 @@ abstract class AppLocalizations {
   /// No description provided for @prayerAnsweredSheetTitle.
   ///
   /// In en, this message translates to:
-  /// **'Glory to God!'**
+  /// **'Glory to God'**
   String get prayerAnsweredSheetTitle;
 
   /// No description provided for @prayerAnsweredSheetText.

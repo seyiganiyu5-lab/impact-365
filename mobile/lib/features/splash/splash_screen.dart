@@ -28,7 +28,6 @@ class _SplashScreenState extends State<SplashScreen>
   late final Animation<double> _ringTurn;
   late final Animation<double> _starTravel;
   late final Animation<double> _starFade;
-  late final Animation<double> _flash;
   late final Animation<double> _title;
   late final Animation<double> _tagline;
   late final Animation<double> _exit;
@@ -61,7 +60,6 @@ class _SplashScreenState extends State<SplashScreen>
     ).animate(step(0.0, 0.32, Curves.easeOutCubic));
     _starTravel = step(0.22, 0.46, Curves.easeOutCubic);
     _starFade = step(0.22, 0.30);
-    _flash = step(0.44, 0.66);
     _title = step(0.46, 0.68, Curves.easeOutCubic);
     _tagline = step(0.60, 0.78);
     _exit = step(0.90, 1.0, Curves.easeIn);
@@ -120,26 +118,6 @@ class _SplashScreenState extends State<SplashScreen>
           child: Stack(
             fit: StackFit.expand,
             children: [
-              // Soft glow behind the logo.
-              DecoratedBox(
-                decoration: BoxDecoration(
-                  gradient: RadialGradient(
-                    center: const Alignment(0, -0.15),
-                    radius: 0.9,
-                    colors: [
-                      Color.lerp(
-                        AppColors.deepPurple,
-                        AppColors.purpleLight,
-                        _ringFade.value,
-                      )!,
-                      AppColors.deepPurple,
-                      AppColors.purpleDark,
-                    ],
-                    stops: const [0, 0.55, 1],
-                  ),
-                ),
-              ),
-              CustomPaint(painter: _SparklePainter(_c.value)),
               Center(
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
@@ -151,7 +129,6 @@ class _SplashScreenState extends State<SplashScreen>
                         clipBehavior: Clip.none,
                         children: [
                           _buildRing(markWidth, markHeight),
-                          _buildFlash(markWidth, markHeight),
                           _buildStar(markWidth, markHeight),
                         ],
                       ),
@@ -207,32 +184,6 @@ class _SplashScreenState extends State<SplashScreen>
     );
   }
 
-  Widget _buildFlash(double w, double h) {
-    // Gold burst where the star tip lands (top-right of the mark).
-    final v = _flash.value;
-    if (v == 0 || v == 1) return const SizedBox.shrink();
-    final d = w * (0.3 + 0.9 * v);
-    return Positioned(
-      left: w * 0.80 - d / 2,
-      top: h * 0.10 - d / 2,
-      width: d,
-      height: d,
-      child: DecoratedBox(
-        decoration: BoxDecoration(
-          shape: BoxShape.circle,
-          gradient: RadialGradient(
-            colors: [
-              AppColors.goldLight.withValues(alpha: 0.85 * (1 - v)),
-              AppColors.gold.withValues(alpha: 0.35 * (1 - v)),
-              AppColors.gold.withValues(alpha: 0),
-            ],
-            stops: const [0, 0.35, 1],
-          ),
-        ),
-      ),
-    );
-  }
-
   Widget _buildTitle() {
     final v = _title.value;
     return Opacity(
@@ -241,10 +192,7 @@ class _SplashScreenState extends State<SplashScreen>
         offset: Offset(0, 18 * (1 - v)),
         child: Text(
           'IMPACT-365',
-          style: AppText.display.copyWith(
-            color: Colors.white, // Letters start spread out and close up.
-            letterSpacing: 2 + 14 * (1 - v),
-          ),
+          style: AppText.display.copyWith(color: Colors.white),
         ),
       ),
     );
@@ -261,10 +209,7 @@ class _SplashScreenState extends State<SplashScreen>
           const SizedBox(width: 10),
           Text(
             context.l10n.appTagline,
-            style: AppText.bodyLarge.copyWith(
-              color: AppColors.gold,
-              letterSpacing: 1.2,
-            ),
+            style: AppText.bodyLarge.copyWith(color: AppColors.gold),
           ),
           const SizedBox(width: 10),
           Container(width: 28 * v, height: 1.5, color: AppColors.gold),
@@ -272,39 +217,4 @@ class _SplashScreenState extends State<SplashScreen>
       ),
     );
   }
-}
-
-/// A few gold specks that twinkle softly in the background.
-class _SparklePainter extends CustomPainter {
-  _SparklePainter(this.t);
-
-  final double t;
-
-  // Fixed positions (fractions of the screen) and phase offsets.
-  static const _specks = [
-    (0.12, 0.18, 0.0, 2.2),
-    (0.85, 0.12, 0.3, 1.6),
-    (0.78, 0.32, 0.6, 2.6),
-    (0.20, 0.42, 0.15, 1.8),
-    (0.90, 0.58, 0.45, 2.0),
-    (0.08, 0.70, 0.75, 2.4),
-    (0.30, 0.86, 0.5, 1.5),
-    (0.70, 0.82, 0.9, 2.2),
-    (0.55, 0.08, 0.2, 1.4),
-    (0.45, 0.94, 0.65, 1.9),
-  ];
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    final paint = Paint();
-    for (final (x, y, phase, radius) in _specks) {
-      final twinkle = (math.sin((t * 3 + phase) * math.pi * 2) + 1) / 2;
-      final appear = (t * 4 - phase).clamp(0.0, 1.0);
-      paint.color = AppColors.gold.withValues(alpha: 0.55 * twinkle * appear);
-      canvas.drawCircle(Offset(x * size.width, y * size.height), radius, paint);
-    }
-  }
-
-  @override
-  bool shouldRepaint(_SparklePainter old) => old.t != t;
 }

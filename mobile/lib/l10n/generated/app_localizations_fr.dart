@@ -132,7 +132,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get homeNoDevotion =>
-      'Aucune dévotion publiée pour aujourd\'hui. Reviens bientôt !';
+      'Aucune dévotion publiée pour aujourd\'hui. Reviens bientôt.';
 
   @override
   String get slotMorning => 'Matin';
@@ -278,7 +278,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get prayerAnonymous => 'Rester anonyme';
 
   @override
-  String get prayerMarkAnswered => 'Dieu a exaucé !';
+  String get prayerMarkAnswered => 'Dieu a exaucé';
 
   @override
   String get prayerTestimony => 'Ton témoignage (facultatif)';
@@ -420,7 +420,7 @@ class AppLocalizationsFr extends AppLocalizations {
       'Écris un message d\'encouragement ou explique comment tu peux aider...';
 
   @override
-  String get sosOfferSent => 'Merci ! Ta proposition a été envoyée.';
+  String get sosOfferSent => 'Merci. Ta proposition a été envoyée.';
 
   @override
   String sosOffers(int count) {
@@ -435,7 +435,7 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get sosEmpty => 'Aucun besoin partagé pour le moment. Gloire à Dieu !';
+  String get sosEmpty => 'Aucun besoin partagé pour le moment. Gloire à Dieu.';
 
   @override
   String get sosConfidential => 'Confidentialité garantie';
@@ -791,7 +791,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get authResetSend => 'Envoyer le code';
 
   @override
-  String get authResetSent => 'Code envoyé ! Vérifie ta boîte mail.';
+  String get authResetSent => 'Code envoyé. Vérifie ta boîte mail.';
 
   @override
   String get authResend => 'Renvoyer le code';
@@ -802,7 +802,7 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get authResent => 'Nouveau code envoyé !';
+  String get authResent => 'Nouveau code envoyé';
 
   @override
   String get authCheckSpam =>
@@ -823,7 +823,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get newPasswordDone =>
-      'Mot de passe mis à jour. Content de te revoir !';
+      'Mot de passe mis à jour. Content de te revoir.';
 
   @override
   String get authErrSamePassword =>
@@ -964,7 +964,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get wordNotYet =>
-      'Cette dévotion n\'est pas encore disponible. Reviens un peu plus tard !';
+      'Cette dévotion n\'est pas encore disponible. Reviens un peu plus tard.';
 
   @override
   String get wordDone => 'Déjà lue';
@@ -1072,7 +1072,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get deleteConfirm => 'Supprimer définitivement';
 
   @override
-  String get deleteDone => 'Ton compte a été supprimé. Que Dieu te bénisse !';
+  String get deleteDone => 'Ton compte a été supprimé. Que Dieu te bénisse.';
 
   @override
   String get deleteErrLastAdmin =>
@@ -1141,10 +1141,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String get impactConfirmTitle => 'Défi relevé ?';
 
   @override
-  String get impactConfirmDone => 'C\'est fait !';
+  String get impactConfirmDone => 'C\'est fait';
 
   @override
-  String get impactBravoTitle => 'Bravo !';
+  String get impactBravoTitle => 'Bravo';
 
   @override
   String get impactBravoText =>
@@ -1233,11 +1233,11 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get sosResolveText =>
-      'Ta demande ne sera plus visible par la communauté. Gloire à Dieu !';
+      'Ta demande ne sera plus visible par la communauté. Gloire à Dieu.';
 
   @override
   String get sosResolvedToast =>
-      'Gloire à Dieu ! Ta demande est marquée comme résolue.';
+      'Gloire à Dieu. Ta demande est marquée comme résolue.';
 
   @override
   String get sosNewRequest => 'Nouvelle demande';
@@ -1311,7 +1311,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get prayerDeleteConfirm => 'Supprimer ce sujet de prière ?';
 
   @override
-  String get prayerAnsweredSheetTitle => 'Gloire à Dieu !';
+  String get prayerAnsweredSheetTitle => 'Gloire à Dieu';
 
   @override
   String get prayerAnsweredSheetText =>

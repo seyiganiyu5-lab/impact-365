@@ -348,7 +348,7 @@ class _BlockedCard extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.fromLTRB(16, 16, 16, 14),
       decoration: BoxDecoration(
-        gradient: AppColors.purpleGradient,
+        color: AppColors.deepPurple,
         borderRadius: BorderRadius.circular(20),
       ),
       child: Column(
