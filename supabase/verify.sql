@@ -105,9 +105,12 @@ with checks(item, ok, hint) as (
          'Run supabase/migrations/20261126000000_push_notifications.sql'
   union all
   select 'Alerts: devotion schedule (pg_cron)',
-         to_regnamespace('cron') is not null
-           and (select count(*) from cron.job where jobname like 'push-devotion-%') = 3,
-         'Run supabase/migrations/20261126000000_push_notifications.sql'
+         -- Read cron.job only when pg_cron exists (a plain reference fails without it).
+         to_regclass('cron.job') is not null
+           and (xpath('/row/n/text()', query_to_xml(
+                 'select count(*) as n from cron.job where jobname like ''push-devotion-%''',
+                 false, true, '')))[1]::text::int = 3,
+         'Database → Extensions: turn on pg_cron and pg_net, then run supabase/migrations/20261126000000_push_notifications.sql again'
   union all
   select 'Alerts: address of the push function saved',
          exists (select 1 from public.push_settings
