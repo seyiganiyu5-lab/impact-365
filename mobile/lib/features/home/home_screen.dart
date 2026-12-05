@@ -76,10 +76,14 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
   // ...and when the user comes back to the app.
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
-    if (state == AppLifecycleState.resumed && _lastLoadFailed) _refresh();
+    if (state == AppLifecycleState.resumed) {
+      if (_lastLoadFailed) _refresh();
+      unawaited(Push.refreshUnread());
+    }
   }
 
   Future<HomeData> _load() async {
+    unawaited(Push.refreshUnread());
     try {
       final results = await Future.wait([
         Repo.myProfile(),
@@ -174,14 +178,7 @@ class HomeBody extends StatelessWidget {
                 children: [
                   _StreakChip(streak: data.stats.streak),
                   const Spacer(),
-                  IconButton(
-                    onPressed: () => context.push('/inbox'),
-                    icon: const Icon(
-                      Icons.notifications_none_rounded,
-                      size: 28,
-                      color: Colors.white,
-                    ),
-                  ),
+                  const _Bell(),
                 ],
               ),
               const _HomeLogo(),
@@ -1131,6 +1128,37 @@ class HomeSkeleton extends StatelessWidget {
             SizedBox(height: 16),
             SkeletonBox(height: 92, radius: 20),
           ],
+        ),
+      ),
+    );
+  }
+}
+
+/// The bell: opens Messages & Notifications, with the number of unread
+/// leader replies and new announcements.
+class _Bell extends StatelessWidget {
+  const _Bell();
+
+  @override
+  Widget build(BuildContext context) {
+    return ValueListenableBuilder<int>(
+      valueListenable: Push.unread,
+      builder: (context, n, _) => IconButton(
+        tooltip: context.l10n.inboxTitle,
+        onPressed: () async {
+          await context.push('/inbox');
+          unawaited(Push.refreshUnread());
+        },
+        icon: Badge(
+          isLabelVisible: n > 0,
+          label: Text(n > 99 ? '99+' : '$n'),
+          backgroundColor: AppColors.gold,
+          textColor: AppColors.deepPurple,
+          child: const Icon(
+            Icons.notifications_none_rounded,
+            size: 28,
+            color: Colors.white,
+          ),
         ),
       ),
     );

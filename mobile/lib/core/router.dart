@@ -304,7 +304,10 @@ final appRouter = GoRouter(
     GoRoute(
       parentNavigatorKey: _rootKey,
       path: '/inbox',
-      pageBuilder: (_, s) => appPage(s, const InboxScreen()),
+      pageBuilder: (_, s) => appPage(
+        s,
+        InboxScreen(initialTab: s.uri.queryParameters['tab'] == '1' ? 1 : 0),
+      ),
     ),
     GoRoute(
       parentNavigatorKey: _rootKey,

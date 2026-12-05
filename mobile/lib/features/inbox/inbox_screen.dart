@@ -1,6 +1,9 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../core/push.dart';
 import '../../core/theme.dart';
 import '../../data/models.dart';
 import '../../data/repository.dart';
@@ -10,7 +13,10 @@ import '../../widgets/segmented_switch.dart';
 
 /// "Messages & Notifications": private chats with leaders + announcements.
 class InboxScreen extends StatefulWidget {
-  const InboxScreen({super.key});
+  const InboxScreen({super.key, this.initialTab = 0});
+
+  /// 0 = Messages, 1 = Notifications (announcements).
+  final int initialTab;
 
   @override
   State<InboxScreen> createState() => _InboxScreenState();
@@ -48,6 +54,7 @@ class _InboxScreenState extends State<InboxScreen> {
             conversations: data.$1,
             announcements: data.$2,
             onRefresh: _refresh,
+            initialTab: widget.initialTab,
           ),
         ),
       ),
@@ -61,8 +68,10 @@ class InboxBody extends StatefulWidget {
     required this.conversations,
     required this.announcements,
     required this.onRefresh,
+    this.initialTab = 0,
   });
 
+  final int initialTab;
   final List<Conversation> conversations;
   final List<Announcement> announcements;
   final Future<void> Function() onRefresh;
@@ -72,7 +81,13 @@ class InboxBody extends StatefulWidget {
 }
 
 class _InboxBodyState extends State<InboxBody> {
-  int _tab = 0;
+  late int _tab = widget.initialTab;
+
+  @override
+  void initState() {
+    super.initState();
+    if (_tab == 1) unawaited(Push.markAnnouncementsSeen());
+  }
 
   Future<void> _open(String path) async {
     await context.push(path);
@@ -92,8 +107,15 @@ class _InboxBodyState extends State<InboxBody> {
           child: SegmentedSwitch(
             index: _tab,
             labels: [l.inboxMessages, l.inboxNotifications],
-            badges: [unread, 0],
-            onChanged: (i) => setState(() => _tab = i),
+            // New announcements = bell total minus unread replies.
+            badges: [
+              unread,
+              _tab == 1 ? 0 : (Push.unread.value - unread).clamp(0, 99),
+            ],
+            onChanged: (i) {
+              setState(() => _tab = i);
+              if (i == 1) unawaited(Push.markAnnouncementsSeen());
+            },
           ),
         ),
         Expanded(

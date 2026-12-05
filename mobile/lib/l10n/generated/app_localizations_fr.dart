@@ -1327,7 +1327,4 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get notifPrivacy =>
       'Par discrétion, une alerte ne montre jamais le contenu de tes messages ou de tes demandes.';
-
-  @override
-  String get pushOpen => 'Voir';
 }

@@ -521,6 +521,5 @@
   "notifAllow": "Allow",
   "notifBlockedHelp": "If nothing appears: phone Settings → Apps → Impact-365 → Notifications.",
   "notifUnavailable": "Alerts are not available yet in this version of the app. Your choices are still saved.",
-  "notifPrivacy": "For discretion, an alert never shows the content of your messages or requests.",
-  "pushOpen": "Open"
+  "notifPrivacy": "For discretion, an alert never shows the content of your messages or requests."
 }

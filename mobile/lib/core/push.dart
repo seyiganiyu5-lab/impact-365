@@ -1,17 +1,16 @@
 import 'dart:async';
+import 'dart:ui' show Color;
 
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
+import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:url_launcher/url_launcher.dart';
 
-import '../l10n/generated/app_localizations.dart';
 import 'env.dart';
 import 'locale_controller.dart';
-import 'theme.dart';
 
 /// Phone alerts (push notifications) through Firebase Cloud Messaging.
 ///
@@ -28,8 +27,14 @@ class Push {
   // it deprecated in favour of a newer "installation ID" flow; it still
   // works, and switching would need the server changed at the same time.
 
-  /// Shows alerts that arrive while the app is open.
-  static final messengerKey = GlobalKey<ScaffoldMessengerState>();
+  /// Shows alerts that arrive while the app is open (Android only shows
+  /// Firebase alerts by itself when the app is in the background).
+  static final _local = FlutterLocalNotificationsPlugin();
+
+  /// Unread leader replies + announcements not opened yet: the number on
+  /// the bell on the home page.
+  static final unread = ValueNotifier<int>(0);
+  static const _seenKey = 'announcements_seen_at';
 
   static bool _ready = false;
   static String? _token;
@@ -86,7 +91,16 @@ class Push {
       _token = t;
       unawaited(_register());
     });
-    FirebaseMessaging.onMessage.listen(_showInApp);
+    await _local.initialize(
+      settings: const InitializationSettings(
+        android: AndroidInitializationSettings('ic_notification'),
+      ),
+      onDidReceiveNotificationResponse: (r) => _openLink(r.payload),
+    );
+    FirebaseMessaging.onMessage.listen((msg) {
+      unawaited(_showNow(msg));
+      unawaited(refreshUnread());
+    });
     FirebaseMessaging.onMessageOpenedApp.listen((msg) => open(msg.data));
     final first = await m.getInitialMessage().catchError((_) => null);
     if (first != null) _pending = linkOf(first.data);
@@ -189,8 +203,9 @@ class Push {
   }
 
   /// Opens what an alert points to.
-  static void open(Map<String, dynamic> data) {
-    final link = linkOf(data);
+  static void open(Map<String, dynamic> data) => _openLink(linkOf(data));
+
+  static void _openLink(String? link) {
     if (link == null) return;
     if (link.startsWith('https://')) {
       unawaited(
@@ -208,45 +223,65 @@ class Push {
     return p;
   }
 
-  static void _showInApp(RemoteMessage msg) {
+  /// The same alert as when the app is closed: in the phone's notification
+  /// area, with sound, on the "impact365" channel.
+  static Future<void> _showNow(RemoteMessage msg) async {
     final n = msg.notification;
-    final messenger = messengerKey.currentState;
-    if (n == null || messenger == null) return;
-    final l = AppLocalizations.of(messenger.context);
-    final link = linkOf(msg.data);
-    messenger
-      ..hideCurrentSnackBar()
-      ..showSnackBar(
-        SnackBar(
-          behavior: SnackBarBehavior.floating,
-          backgroundColor: AppColors.deepPurple,
-          duration: const Duration(seconds: 6),
-          content: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              if ((n.title ?? '').isNotEmpty)
-                Text(
-                  n.title!,
-                  style: AppText.labelLarge.copyWith(color: Colors.white),
-                ),
-              if ((n.body ?? '').isNotEmpty)
-                Text(
-                  n.body!,
-                  maxLines: 3,
-                  overflow: TextOverflow.ellipsis,
-                  style: AppText.bodySmall.copyWith(color: Colors.white70),
-                ),
-            ],
-          ),
-          action: link == null
-              ? null
-              : SnackBarAction(
-                  label: l.pushOpen,
-                  textColor: AppColors.gold,
-                  onPressed: () => open(msg.data),
-                ),
+    if (n == null) return;
+    await _local.show(
+      id: msg.hashCode,
+      title: n.title,
+      body: n.body,
+      payload: linkOf(msg.data),
+      notificationDetails: const NotificationDetails(
+        android: AndroidNotificationDetails(
+          'impact365',
+          'IMPACT-365',
+          icon: 'ic_notification',
+          color: Color(0xFF3B1E7B),
+          importance: Importance.high,
+          priority: Priority.high,
         ),
-      );
+      ),
+    );
+  }
+
+  /// Recounts the bell number. Quietly keeps the old number when offline.
+  static Future<void> refreshUnread() async {
+    final db = Supabase.instance.client;
+    final uid = db.auth.currentUser?.id;
+    if (uid == null) return;
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      final seen = prefs.getString(_seenKey);
+      final (replies, news) = await (
+        // Leader replies in my conversations that I have not read.
+        db
+            .from('messages')
+            .select('id')
+            .eq('is_from_staff', true)
+            .neq('sender_id', uid)
+            .isFilter('read_at', null)
+            .limit(100),
+        db
+            .from('announcements')
+            .select('id')
+            .or(
+              'lang.is.null,lang.eq.${LocaleController.instance.languageCode}',
+            )
+            .gt('created_at', seen ?? '1970-01-01')
+            .limit(100),
+      ).wait;
+      unread.value = replies.length + news.length;
+    } catch (e) {
+      debugPrint('Unread count failed: $e');
+    }
+  }
+
+  /// The member opened the announcements: they no longer count as new.
+  static Future<void> markAnnouncementsSeen() async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setString(_seenKey, DateTime.now().toUtc().toIso8601String());
+    await refreshUnread();
   }
 }

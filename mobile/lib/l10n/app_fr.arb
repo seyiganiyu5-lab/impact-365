@@ -395,6 +395,5 @@
   "notifAllow": "Autoriser",
   "notifBlockedHelp": "Si rien ne s'affiche : Paramètres du téléphone → Applications → Impact-365 → Notifications.",
   "notifUnavailable": "Les alertes ne sont pas encore disponibles dans cette version de l'application. Tes choix sont quand même enregistrés.",
-  "notifPrivacy": "Par discrétion, une alerte ne montre jamais le contenu de tes messages ou de tes demandes.",
-  "pushOpen": "Voir"
+  "notifPrivacy": "Par discrétion, une alerte ne montre jamais le contenu de tes messages ou de tes demandes."
 }

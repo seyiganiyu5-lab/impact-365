@@ -253,7 +253,7 @@ export class Pusher {
         return {
           devices: await this.devices({ pref: "notify_announcements", lang: a.lang }),
           alert: () => announcementText(a.title, a.body),
-          link: { route: "/inbox" },
+          link: { route: "/inbox?tab=1" },
         };
       }
       case "devotion": {
@@ -330,7 +330,12 @@ export class Pusher {
                 channel_id: "impact365",
                 icon: "ic_notification",
                 color: "#3B1E7B",
-                sound: "default",
+                // Sound, vibration and a pop-up even on older phones and
+                // on the lock screen.
+                default_sound: true,
+                default_vibrate_timings: true,
+                notification_priority: "PRIORITY_HIGH",
+                visibility: "PUBLIC",
               },
             },
             apns: { payload: { aps: { sound: "default" } } },

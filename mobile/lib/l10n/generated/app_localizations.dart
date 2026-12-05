@@ -2475,12 +2475,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'For discretion, an alert never shows the content of your messages or requests.'**
   String get notifPrivacy;
-
-  /// No description provided for @pushOpen.
-  ///
-  /// In en, this message translates to:
-  /// **'Open'**
-  String get pushOpen;
 }
 
 class _AppLocalizationsDelegate

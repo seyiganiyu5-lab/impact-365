@@ -4,6 +4,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
+import 'package:impact365/core/push.dart';
 import 'package:impact365/core/theme.dart';
 import 'package:impact365/core/yoruba_fallback.dart';
 import 'package:impact365/data/models.dart';
@@ -164,6 +165,24 @@ void main() {
     await tester.pumpWidget(homeApp('fr', sampleHome(withDevotion: false)));
     expect(find.textContaining("C'est ici la journée"), findsOneWidget);
     expect(find.text('Psaume 118:24'), findsOneWidget);
+  });
+
+  testWidgets('the bell shows unread replies and new announcements', (
+    tester,
+  ) async {
+    addTearDown(() => Push.unread.value = 0);
+    await tester.pumpWidget(homeApp('fr', sampleHome()));
+    await tester.pump();
+    expect(
+      find.descendant(of: find.byType(Badge), matching: find.text('0')),
+      findsNothing,
+    );
+    Push.unread.value = 3;
+    await tester.pump();
+    expect(
+      find.descendant(of: find.byType(Badge), matching: find.text('3')),
+      findsOneWidget,
+    );
   });
 
   testWidgets('devotion button opens the Parole tab', (tester) async {

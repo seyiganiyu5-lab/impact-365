@@ -1319,7 +1319,4 @@ class AppLocalizationsYo extends AppLocalizations {
   @override
   String get notifPrivacy =>
       'Fún àṣírí, ìkìlọ̀ kì í fi ohun tó wà nínú ìfiránṣẹ́ tàbí ìbéèrè rẹ hàn.';
-
-  @override
-  String get pushOpen => 'Wò ó';
 }
