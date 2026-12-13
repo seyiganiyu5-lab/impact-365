@@ -34,6 +34,10 @@ class Push {
   /// Unread leader replies + announcements not opened yet: the number on
   /// the bell on the home page.
   static final unread = ValueNotifier<int>(0);
+
+  /// The part of [unread] that is new announcements (the bell opens the
+  /// Notifications tab when that is all there is).
+  static int newAnnouncements = 0;
   static const _seenKey = 'announcements_seen_at';
 
   static bool _ready = false;
@@ -248,17 +252,19 @@ class Push {
 
   /// Recounts the bell number. Quietly keeps the old number when offline.
   static Future<void> refreshUnread() async {
-    final db = Supabase.instance.client;
-    final uid = db.auth.currentUser?.id;
-    if (uid == null) return;
     try {
+      final db = Supabase.instance.client;
+      final uid = db.auth.currentUser?.id;
+      if (uid == null) return;
       final prefs = await SharedPreferences.getInstance();
       final seen = prefs.getString(_seenKey);
       final (replies, news) = await (
-        // Leader replies in my conversations that I have not read.
+        // Leader replies in MY conversations that I have not read (leaders
+        // can read every conversation, so filter on the owner).
         db
             .from('messages')
-            .select('id')
+            .select('id, conversations!inner(user_id)')
+            .eq('conversations.user_id', uid)
             .eq('is_from_staff', true)
             .neq('sender_id', uid)
             .isFilter('read_at', null)
@@ -272,16 +278,23 @@ class Push {
             .gt('created_at', seen ?? '1970-01-01')
             .limit(100),
       ).wait;
+      newAnnouncements = news.length;
       unread.value = replies.length + news.length;
     } catch (e) {
       debugPrint('Unread count failed: $e');
     }
   }
 
-  /// The member opened the announcements: they no longer count as new.
-  static Future<void> markAnnouncementsSeen() async {
+  /// The member opened the announcements: everything up to [newest] (the
+  /// latest one shown, in server time, so a wrong phone clock can't keep it
+  /// "new") no longer counts.
+  static Future<void> markAnnouncementsSeen(DateTime? newest) async {
+    if (newest == null) return;
     final prefs = await SharedPreferences.getInstance();
-    await prefs.setString(_seenKey, DateTime.now().toUtc().toIso8601String());
+    final old = DateTime.tryParse(prefs.getString(_seenKey) ?? '');
+    if (old == null || newest.isAfter(old)) {
+      await prefs.setString(_seenKey, newest.toUtc().toIso8601String());
+    }
     await refreshUnread();
   }
 }

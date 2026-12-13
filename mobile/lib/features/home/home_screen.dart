@@ -1146,7 +1146,10 @@ class _Bell extends StatelessWidget {
       builder: (context, n, _) => IconButton(
         tooltip: context.l10n.inboxTitle,
         onPressed: () async {
-          await context.push('/inbox');
+          // Only new announcements: open straight on the Notifications tab.
+          final onlyNews =
+              Push.newAnnouncements > 0 && Push.newAnnouncements == n;
+          await context.push(onlyNews ? '/inbox?tab=1' : '/inbox');
           unawaited(Push.refreshUnread());
         },
         icon: Badge(

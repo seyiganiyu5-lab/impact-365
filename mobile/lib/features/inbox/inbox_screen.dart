@@ -86,8 +86,13 @@ class _InboxBodyState extends State<InboxBody> {
   @override
   void initState() {
     super.initState();
-    if (_tab == 1) unawaited(Push.markAnnouncementsSeen());
+    if (_tab == 1) _markSeen();
   }
+
+  /// The list is newest first: the first one is the latest seen.
+  void _markSeen() => unawaited(
+    Push.markAnnouncementsSeen(widget.announcements.firstOrNull?.createdAt),
+  );
 
   Future<void> _open(String path) async {
     await context.push(path);
@@ -114,7 +119,7 @@ class _InboxBodyState extends State<InboxBody> {
             ],
             onChanged: (i) {
               setState(() => _tab = i);
-              if (i == 1) unawaited(Push.markAnnouncementsSeen());
+              if (i == 1) _markSeen();
             },
           ),
         ),
