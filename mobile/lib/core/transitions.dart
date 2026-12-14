@@ -2,14 +2,14 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/foundation.dart';
 import 'package:go_router/go_router.dart';
 
-/// How long a page takes to slide in / out. Short, like WhatsApp: the move
-/// is visible but feels instant.
+/// How long a page takes to slide in / fade out: short, so the move is
+/// visible but feels instant.
 const pageInDuration = Duration(milliseconds: 220);
-const pageOutDuration = Duration(milliseconds: 180);
+const pageOutDuration = Duration(milliseconds: 150);
 
 /// A page opened on top of another (devotion, inbox, Holy SOS, ...).
 ///
-/// - Android: quick slide from the right with a light fade.
+/// - Android: quick slide in from the right, fade out on the way back.
 /// - iPhone: the native slide, with the swipe-from-the-edge to go back.
 Page<void> appPage(GoRouterState state, Widget child) {
   if (defaultTargetPlatform == TargetPlatform.iOS) {
@@ -39,40 +39,32 @@ Page<void> fadePage(GoRouterState state, Widget child) =>
           FadeTransition(opacity: animation, child: child),
     );
 
-/// The incoming page slides in from 25 % on the right and fades in; the
-/// page underneath slides slightly to the left (like WhatsApp on Android).
+/// Opening: the page slides in from 25 % on the right and fades in.
+/// Going back: a short fade only, and the page underneath never moves, so
+/// the home page and the bottom bar stay still.
 Widget quickSlide(
   BuildContext context,
   Animation<double> animation,
   Animation<double> secondaryAnimation,
   Widget child,
 ) {
+  if (animation.status == AnimationStatus.reverse) {
+    return FadeTransition(opacity: animation, child: child);
+  }
   final incoming = CurvedAnimation(
     parent: animation,
     curve: Curves.easeOutCubic,
-    reverseCurve: Curves.easeInCubic,
-  );
-  final outgoing = CurvedAnimation(
-    parent: secondaryAnimation,
-    curve: Curves.easeOutCubic,
-    reverseCurve: Curves.easeInCubic,
   );
   return SlideTransition(
     position: Tween(
-      begin: Offset.zero,
-      end: const Offset(-0.08, 0),
-    ).animate(outgoing),
-    child: SlideTransition(
-      position: Tween(
-        begin: const Offset(0.25, 0),
-        end: Offset.zero,
-      ).animate(incoming),
-      child: FadeTransition(
-        opacity: Tween(begin: 0.0, end: 1.0).animate(
-          CurvedAnimation(parent: animation, curve: const Interval(0, 0.7)),
-        ),
-        child: child,
+      begin: const Offset(0.25, 0),
+      end: Offset.zero,
+    ).animate(incoming),
+    child: FadeTransition(
+      opacity: Tween(begin: 0.0, end: 1.0).animate(
+        CurvedAnimation(parent: animation, curve: const Interval(0, 0.7)),
       ),
+      child: child,
     ),
   );
 }
