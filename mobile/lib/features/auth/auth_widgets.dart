@@ -1,5 +1,4 @@
 import 'dart:async';
-import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -219,9 +218,7 @@ class RoundIconButton extends StatelessWidget {
 /// Turns a Supabase / network error into a short message for the user.
 String authErrorMessage(BuildContext context, Object error) {
   final l = context.l10n;
-  if (error is SocketException || error is AuthRetryableFetchException) {
-    return l.authErrNetwork;
-  }
+  if (isOfflineError(error)) return l.authErrNetwork;
   if (error is TimeoutException) return l.authErrTimeout;
   if (error is! AuthException) return l.commonError;
   final code = error.code ?? '';
@@ -249,7 +246,9 @@ String authErrorMessage(BuildContext context, Object error) {
   if (code == 'otp_expired' || code == 'flow_state_expired') {
     return l.authErrLinkExpired;
   }
-  return error.message;
+  // Never show Supabase's own (English, technical) text to members.
+  debugPrint('Auth error: ${error.code} ${error.message}');
+  return l.commonError;
 }
 
 /// Password rule for new passwords (sign-up and reset). Keep it in line with

@@ -1,7 +1,6 @@
 import 'dart:async';
 import 'dart:io';
 
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
@@ -223,20 +222,6 @@ class AsyncView<T> extends StatelessWidget {
                             color: onDark ? Colors.white : AppColors.ink,
                           ),
                         ),
-                        // Developer builds only: the technical reason, to help
-                        // fix problems. Members never see this.
-                        if (kDebugMode) ...[
-                          const SizedBox(height: 8),
-                          Text(
-                            '${snap.error}',
-                            textAlign: TextAlign.center,
-                            maxLines: 4,
-                            overflow: TextOverflow.ellipsis,
-                            style: AppText.caption.copyWith(
-                              color: onDark ? Colors.white54 : AppColors.muted,
-                            ),
-                          ),
-                        ],
                         if (onRetry != null)
                           TextButton(
                             onPressed: onRetry,
