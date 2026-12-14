@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
@@ -41,6 +42,16 @@ class _InboxScreenState extends State<InboxScreen> {
     }
   }
 
+  /// Back from a page opened on top: keep showing the data, swap it when
+  /// the new data is ready (no skeleton). A failure keeps the old data.
+  Future<void> _reloadQuietly() async {
+    try {
+      final data = await _load();
+      // Already complete: the page swaps straight to it, no skeleton.
+      if (mounted) setState(() => _future = SynchronousFuture(data));
+    } catch (_) {}
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -54,6 +65,7 @@ class _InboxScreenState extends State<InboxScreen> {
             conversations: data.$1,
             announcements: data.$2,
             onRefresh: _refresh,
+            onReturn: _reloadQuietly,
             initialTab: widget.initialTab,
           ),
         ),
@@ -69,9 +81,13 @@ class InboxBody extends StatefulWidget {
     required this.announcements,
     required this.onRefresh,
     this.initialTab = 0,
+    this.onReturn,
   });
 
   final int initialTab;
+
+  /// After a chat or a new conversation closes (default: [onRefresh]).
+  final Future<void> Function()? onReturn;
   final List<Conversation> conversations;
   final List<Announcement> announcements;
   final Future<void> Function() onRefresh;
@@ -96,7 +112,7 @@ class _InboxBodyState extends State<InboxBody> {
 
   Future<void> _open(String path) async {
     await context.push(path);
-    await widget.onRefresh();
+    await (widget.onReturn ?? widget.onRefresh)();
   }
 
   @override

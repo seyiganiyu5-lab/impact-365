@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:math' as math;
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
@@ -125,6 +126,16 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
     }
   }
 
+  /// Back from a page opened on top: keep showing the data, swap it when
+  /// the new data is ready (no skeleton). A failure keeps the old data.
+  Future<void> _reloadQuietly() async {
+    try {
+      final data = await _load();
+      // Already complete: the page swaps straight to it, no skeleton.
+      if (mounted) setState(() => _future = SynchronousFuture(data));
+    } catch (_) {}
+  }
+
   @override
   Widget build(BuildContext context) {
     return AnnotatedRegion<SystemUiOverlayStyle>(
@@ -141,7 +152,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
               onRetry: _refresh,
               onDark: true,
               builder: (context, data) =>
-                  HomeBody(data: data, onReturn: _refresh),
+                  HomeBody(data: data, onReturn: _reloadQuietly),
             ),
           ),
         ),

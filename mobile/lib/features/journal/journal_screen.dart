@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
@@ -51,9 +52,19 @@ class _JournalScreenState extends State<JournalScreen> {
     }
   }
 
+  /// Back from a page opened on top: keep showing the data, swap it when
+  /// the new data is ready (no skeleton). A failure keeps the old data.
+  Future<void> _reloadQuietly() async {
+    try {
+      final data = await Repo.journalEntries();
+      // Already complete: the page swaps straight to it, no skeleton.
+      if (mounted) setState(() => _future = SynchronousFuture(data));
+    } catch (_) {}
+  }
+
   Future<void> _open(DateTime day) async {
     await context.push('/journal/${journalDayParam(day)}');
-    await _refresh();
+    await _reloadQuietly();
   }
 
   Future<void> _pickDay() async {

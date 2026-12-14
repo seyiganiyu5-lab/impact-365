@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
@@ -54,6 +55,16 @@ class _ProfileScreenState extends State<ProfileScreen> {
     }
   }
 
+  /// Back from a page opened on top: keep showing the data, swap it when
+  /// the new data is ready (no skeleton). A failure keeps the old data.
+  Future<void> _reloadQuietly() async {
+    try {
+      final data = await _load();
+      // Already complete: the page swaps straight to it, no skeleton.
+      if (mounted) setState(() => _future = SynchronousFuture(data));
+    } catch (_) {}
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -69,7 +80,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
             onRetry: _refresh,
             builder: (context, data) => ProfileBody(
               data: data,
-              onChanged: _refresh,
+              onChanged: _reloadQuietly,
               onSignOut: () async {
                 await Push.unregister();
                 await Supabase.instance.client.auth.signOut();

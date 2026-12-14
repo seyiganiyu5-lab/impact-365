@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
@@ -48,6 +49,16 @@ class _PrayerRoomScreenState extends State<PrayerRoomScreen> {
     }
   }
 
+  /// Back from a page opened on top: keep showing the data, swap it when
+  /// the new data is ready (no skeleton). A failure keeps the old data.
+  Future<void> _reloadQuietly() async {
+    try {
+      final data = await _load();
+      // Already complete: the page swaps straight to it, no skeleton.
+      if (mounted) setState(() => _future = SynchronousFuture(data));
+    } catch (_) {}
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -62,7 +73,7 @@ class _PrayerRoomScreenState extends State<PrayerRoomScreen> {
             onRetry: _refresh,
             skeleton: const TabSkeleton(hero: 168),
             builder: (context, data) =>
-                PrayerRoomBody(data: data, onChanged: _refresh),
+                PrayerRoomBody(data: data, onChanged: _reloadQuietly),
           ),
         ),
       ),

@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
@@ -29,6 +30,16 @@ class _WordScreenState extends State<WordScreen> {
     }
   }
 
+  /// Back from a page opened on top: keep showing the data, swap it when
+  /// the new data is ready (no skeleton). A failure keeps the old data.
+  Future<void> _reloadQuietly() async {
+    try {
+      final data = await Repo.recentDevotions();
+      // Already complete: the page swaps straight to it, no skeleton.
+      if (mounted) setState(() => _future = SynchronousFuture(data));
+    } catch (_) {}
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -43,7 +54,7 @@ class _WordScreenState extends State<WordScreen> {
             onRetry: _refresh,
             skeleton: const WordSkeleton(),
             builder: (context, all) =>
-                WordBody(devotions: all, onReturn: _refresh),
+                WordBody(devotions: all, onReturn: _reloadQuietly),
           ),
         ),
       ),
