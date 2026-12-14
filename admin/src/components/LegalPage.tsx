@@ -95,7 +95,7 @@ export function LegalPage({
           </nav>
         </div>
         <div className="mx-auto max-w-3xl px-5 pb-10 pt-10">
-          <h1 className="text-3xl font-semibold leading-tight sm:text-4xl">{doc.title}</h1>
+          <h1 className="text-3xl font-bold leading-tight sm:text-4xl">{doc.title}</h1>
           <p className="mt-2 text-sm text-gold-light">{doc.updatedLabel}</p>
           <p className="mt-5 max-w-2xl leading-relaxed text-white/85">{doc.intro}</p>
         </div>

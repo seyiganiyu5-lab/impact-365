@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -60,9 +59,9 @@ Widget homeApp(String lang, HomeData data) => MaterialApp(
 /// The home page must not overflow in any language, on a small phone or
 /// with the longest button label ("relire" once the devotion is done).
 Future<void> _loadFonts() async {
-  final inter = FontLoader('Inter');
-  for (final w in ['Regular', 'Medium', 'SemiBold', 'Bold', 'ExtraBold']) {
-    inter.addFont(rootBundle.load('assets/fonts/Inter-$w.ttf'));
+  final inter = FontLoader('SourceSans3');
+  for (final w in ['Regular', 'Medium', 'SemiBold', 'Bold']) {
+    inter.addFont(rootBundle.load('assets/fonts/SourceSans3-$w.ttf'));
   }
   await inter.load();
 }
@@ -128,27 +127,6 @@ void main() {
     );
   });
 
-  for (final lang in ['fr', 'en', 'yo']) {
-    testWidgets('shortcut labels share one size and are never cut ($lang)', (
-      tester,
-    ) async {
-      tester.view.physicalSize = const Size(360, 1400) * 3;
-      tester.view.devicePixelRatio = 3;
-      addTearDown(tester.view.reset);
-      await tester.pumpWidget(homeApp(lang, sampleHome()));
-      final l = await AppLocalizations.delegate.load(Locale(lang));
-      final labels = [l.homeYourWord, l.homeYourPrayer, l.homeYourImpact];
-      final sizes = <double?>{};
-      for (final label in labels) {
-        final finder = find.text(label);
-        sizes.add(tester.widget<Text>(finder).style?.fontSize);
-        final paragraph = tester.renderObject<RenderParagraph>(finder);
-        expect(paragraph.didExceedMaxLines, isFalse, reason: label);
-      }
-      expect(sizes, hasLength(1));
-    });
-  }
-
   testWidgets('photo shows today\'s verse, or Psalm 118:24 when none', (
     tester,
   ) async {
@@ -185,37 +163,56 @@ void main() {
     );
   });
 
-  testWidgets('devotion button opens the Parole tab', (tester) async {
-    tester.view.physicalSize = const Size(393, 1400) * 3;
-    tester.view.devicePixelRatio = 3;
-    addTearDown(tester.view.reset);
-    final router = GoRouter(
-      routes: [
-        GoRoute(
-          path: '/',
-          builder: (_, _) => Scaffold(
-            body: HomeBody(data: sampleHome(), onReturn: () {}),
+  for (final withDevotion in [true, false]) {
+    testWidgets(
+      withDevotion
+          ? 'devotion button opens today\'s devotion directly'
+          : 'devotion button opens Parole when nothing is published',
+      (tester) async {
+        tester.view.physicalSize = const Size(393, 1400) * 3;
+        tester.view.devicePixelRatio = 3;
+        addTearDown(tester.view.reset);
+        final router = GoRouter(
+          routes: [
+            GoRoute(
+              path: '/',
+              builder: (_, _) => Scaffold(
+                body: HomeBody(
+                  data: sampleHome(withDevotion: withDevotion),
+                  onReturn: () {},
+                ),
+              ),
+            ),
+            GoRoute(
+              path: '/word',
+              builder: (_, _) => const Text('PAROLE'),
+              routes: [
+                GoRoute(
+                  path: 'devotion/:id',
+                  builder: (_, _) => const Text('DEVOTION'),
+                ),
+              ],
+            ),
+          ],
+        );
+        await tester.pumpWidget(
+          MaterialApp.router(
+            routerConfig: router,
+            theme: buildTheme(),
+            locale: const Locale('fr'),
+            supportedLocales: const [Locale('fr')],
+            localizationsDelegates: const [
+              AppLocalizations.delegate,
+              GlobalMaterialLocalizations.delegate,
+              GlobalWidgetsLocalizations.delegate,
+              GlobalCupertinoLocalizations.delegate,
+            ],
           ),
-        ),
-        GoRoute(path: '/word', builder: (_, _) => const Text('PAROLE')),
-      ],
+        );
+        await tester.tap(find.text('Commencer ma dévotion'));
+        await tester.pumpAndSettle();
+        expect(find.text(withDevotion ? 'DEVOTION' : 'PAROLE'), findsOneWidget);
+      },
     );
-    await tester.pumpWidget(
-      MaterialApp.router(
-        routerConfig: router,
-        theme: buildTheme(),
-        locale: const Locale('fr'),
-        supportedLocales: const [Locale('fr')],
-        localizationsDelegates: const [
-          AppLocalizations.delegate,
-          GlobalMaterialLocalizations.delegate,
-          GlobalWidgetsLocalizations.delegate,
-          GlobalCupertinoLocalizations.delegate,
-        ],
-      ),
-    );
-    await tester.tap(find.text('Commencer ma dévotion'));
-    await tester.pumpAndSettle();
-    expect(find.text('PAROLE'), findsOneWidget);
-  });
+  }
 }

@@ -226,57 +226,6 @@ class HomeBody extends StatelessWidget {
               ),
               const SizedBox(height: 16),
               _FaithJourneyCard(stats: data.stats),
-              const SizedBox(height: 24),
-
-              Text(
-                l.homeToday,
-                style: AppText.titleMedium.copyWith(color: Colors.white),
-              ),
-              const SizedBox(height: 12),
-              LayoutBuilder(
-                builder: (context, box) {
-                  final labels = [
-                    l.homeYourWord,
-                    l.homeYourPrayer,
-                    l.homeYourImpact,
-                  ];
-                  // One size for all three labels: the largest that lets
-                  // the longest one fit, so they always match.
-                  final cardWidth = (box.maxWidth - 2 * _TodayCard.gap) / 3;
-                  final style = _TodayCard.labelSizeFor(
-                    context,
-                    labels,
-                    cardWidth - _TodayCard.reserved,
-                  );
-                  return IntrinsicHeight(
-                    child: Row(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: [
-                        _TodayCard(
-                          icon: Icons.menu_book_outlined,
-                          label: labels[0],
-                          style: style,
-                          onTap: () => context.go('/word'),
-                        ),
-                        const SizedBox(width: _TodayCard.gap),
-                        _TodayCard(
-                          icon: Icons.volunteer_activism_outlined,
-                          label: labels[1],
-                          style: style,
-                          onTap: () => context.go('/prayer'),
-                        ),
-                        const SizedBox(width: _TodayCard.gap),
-                        _TodayCard(
-                          icon: Icons.handshake_outlined,
-                          label: labels[2],
-                          style: style,
-                          onTap: () => context.go('/impact'),
-                        ),
-                      ],
-                    ),
-                  );
-                },
-              ),
             ],
           ),
         ),
@@ -636,14 +585,18 @@ class _DevotionHeroState extends State<_DevotionHero> {
                 bottom: 12,
                 child: Align(
                   alignment: Alignment.centerRight,
-                  // Opens the Parole tab (today's devotions and the
-                  // previous ones).
                   child: _StartButton(
                     label: devotion?.completed ?? false
                         ? l.homeReadAgain
                         : l.homeStartDevotion,
                     done: devotion?.completed ?? false,
-                    onPressed: () => context.go('/word'),
+                    // Straight to today's devotion; Parole when none yet.
+                    onPressed: () => devotion == null
+                        ? context.go('/word')
+                        : context.go(
+                            '/word/devotion/${devotion.id}',
+                            extra: devotion,
+                          ),
                   ),
                 ),
               ),
@@ -1001,106 +954,6 @@ class _WeekRingPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(_WeekRingPainter old) => old.active != active;
-}
-
-// -------------------------------------------------------------- today cards
-
-class _TodayCard extends StatelessWidget {
-  const _TodayCard({
-    required this.icon,
-    required this.label,
-    required this.style,
-    required this.onTap,
-  });
-
-  final IconData icon;
-  final String label;
-  final TextStyle style;
-  final VoidCallback onTap;
-
-  static const gap = 10.0;
-
-  /// Card padding (10 + 6) + space (3) + arrow (16) + 1 px safety margin:
-  /// the width the label can't use.
-  static const reserved = 36.0;
-
-  /// Regular body-small style, shrunk evenly (never below 11) when the
-  /// longest label would not fit in [available] pixels.
-  static TextStyle labelSizeFor(
-    BuildContext context,
-    List<String> labels,
-    double available,
-  ) {
-    final base = AppText.bodySmall.copyWith(color: AppColors.ink);
-    // Measure exactly as Text will draw it (inherited letter spacing etc.).
-    final measured = DefaultTextStyle.of(context).style.merge(base);
-    final scaler = MediaQuery.textScalerOf(context);
-    var widest = 0.0;
-    for (final label in labels) {
-      final painter = TextPainter(
-        text: TextSpan(text: label, style: measured),
-        textDirection: Directionality.of(context),
-        textScaler: scaler,
-        maxLines: 1,
-      )..layout();
-      widest = math.max(widest, painter.width);
-      painter.dispose();
-    }
-    if (widest <= available || widest == 0) return base;
-    final size = (base.fontSize! * available / widest).clamp(11.0, 13.0);
-    // Round down to half a pixel so the longest label surely fits.
-    return base.copyWith(fontSize: (size * 2).floorToDouble() / 2);
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    return Expanded(
-      child: Material(
-        color: AppColors.warmWhite,
-        borderRadius: BorderRadius.circular(16),
-        child: InkWell(
-          borderRadius: BorderRadius.circular(16),
-          onTap: onTap,
-          child: Padding(
-            padding: const EdgeInsets.fromLTRB(10, 12, 6, 12),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Container(
-                  width: 40,
-                  height: 40,
-                  decoration: BoxDecoration(
-                    color: AppColors.lavender,
-                    borderRadius: BorderRadius.circular(12),
-                  ),
-                  child: Icon(icon, size: 20, color: AppColors.deepPurple),
-                ),
-                const SizedBox(height: 16),
-                Row(
-                  children: [
-                    Expanded(
-                      child: Text(
-                        label,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: style,
-                      ),
-                    ),
-                    const SizedBox(width: 3),
-                    const Icon(
-                      Icons.chevron_right_rounded,
-                      color: AppColors.muted,
-                      size: 16,
-                    ),
-                  ],
-                ),
-              ],
-            ),
-          ),
-        ),
-      ),
-    );
-  }
 }
 
 /// Home while it loads, on the purple background.

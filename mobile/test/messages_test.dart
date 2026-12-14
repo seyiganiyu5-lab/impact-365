@@ -110,9 +110,9 @@ Future<void> _noSend(String text) async {}
 
 void main() {
   setUpAll(() async {
-    final inter = FontLoader('Inter');
+    final inter = FontLoader('SourceSans3');
     for (final w in ['Regular', 'Italic', 'Medium', 'SemiBold', 'Bold']) {
-      inter.addFont(rootBundle.load('assets/fonts/Inter-$w.ttf'));
+      inter.addFont(rootBundle.load('assets/fonts/SourceSans3-$w.ttf'));
     }
     await inter.load();
   });

@@ -134,7 +134,9 @@ class WordBody extends StatelessWidget {
             children: [
               Text(
                 l.wordInfoTitle,
-                style: AppText.titleLarge.copyWith(color: AppColors.deepPurple),
+                style: AppText.titleMedium.copyWith(
+                  color: AppColors.deepPurple,
+                ),
               ),
               const SizedBox(height: 10),
               Text(
@@ -277,9 +279,9 @@ class _SlotCard extends StatelessWidget {
       opacity: available ? 1 : 0.75,
       child: Material(
         color: AppColors.deepPurple,
-        borderRadius: BorderRadius.circular(20),
+        borderRadius: BorderRadius.circular(16),
         child: InkWell(
-          borderRadius: BorderRadius.circular(20),
+          borderRadius: BorderRadius.circular(16),
           onTap: () async {
             if (d == null) {
               context.toast(l.wordNotYet);
@@ -290,12 +292,12 @@ class _SlotCard extends StatelessWidget {
           },
           child: Ink(
             decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(20),
+              borderRadius: BorderRadius.circular(16),
               border: isNow && available
                   ? Border.all(color: AppColors.gold, width: 1.5)
                   : null,
             ),
-            padding: const EdgeInsets.fromLTRB(20, 20, 12, 20),
+            padding: const EdgeInsets.fromLTRB(16, 14, 8, 14),
             child: Row(
               children: [
                 Expanded(
@@ -384,11 +386,11 @@ class WordSkeleton extends StatelessWidget {
           children: [
             SkeletonBox.line(width: 120, height: 22),
             SizedBox(height: 32),
-            SkeletonBox(height: 92, radius: 20),
+            SkeletonBox(height: 72, radius: 16),
             SizedBox(height: 12),
-            SkeletonBox(height: 92, radius: 20),
+            SkeletonBox(height: 72, radius: 16),
             SizedBox(height: 12),
-            SkeletonBox(height: 92, radius: 20),
+            SkeletonBox(height: 72, radius: 16),
           ],
         ),
       ),

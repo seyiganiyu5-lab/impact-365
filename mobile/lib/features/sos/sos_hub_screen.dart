@@ -179,17 +179,17 @@ class _ActionCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return Material(
       color: background,
-      borderRadius: BorderRadius.circular(20),
+      borderRadius: BorderRadius.circular(16),
       child: InkWell(
-        borderRadius: BorderRadius.circular(20),
+        borderRadius: BorderRadius.circular(16),
         onTap: onTap,
         child: Padding(
-          padding: const EdgeInsets.fromLTRB(14, 16, 12, 14),
+          padding: const EdgeInsets.all(14),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Icon(icon, size: 26, color: foreground),
-              const SizedBox(height: 12),
+              Icon(icon, size: 22, color: foreground),
+              const SizedBox(height: 10),
               Text(
                 title,
                 style: AppText.titleSmall.copyWith(color: foreground),
@@ -199,16 +199,6 @@ class _ActionCard extends StatelessWidget {
                 subtitle,
                 style: AppText.caption.copyWith(
                   color: foreground.withValues(alpha: 0.85),
-                ),
-              ),
-              const Spacer(),
-              const SizedBox(height: 10),
-              Align(
-                alignment: Alignment.centerRight,
-                child: Icon(
-                  Icons.arrow_forward_rounded,
-                  color: foreground,
-                  size: 20,
                 ),
               ),
             ],

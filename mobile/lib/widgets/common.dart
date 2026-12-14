@@ -138,7 +138,7 @@ class EmptyState extends StatelessWidget {
 
 /// The quiet icon at the top of an empty list: a line icon in a soft circle.
 class EmptyIcon extends StatelessWidget {
-  const EmptyIcon(this.icon, {super.key, this.size = 64});
+  const EmptyIcon(this.icon, {super.key, this.size = 56});
 
   final IconData icon;
   final double size;

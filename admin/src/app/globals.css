@@ -14,7 +14,11 @@
   --color-ink: #1c1433;
   --color-muted: #6b6680;
   --color-line: #e6e3da;
-  --font-sans: var(--font-inter);
+  --font-sans: var(--font-source-sans), system-ui, sans-serif;
+  /* Source Sans 3 is drawn a little smaller than most fonts: one step up. */
+  --text-xs: 0.8125rem;
+  --text-sm: 0.9375rem;
+  --text-base: 1.0625rem;
 }
 
 body {
@@ -24,12 +28,11 @@ body {
   overflow-wrap: break-word;
 }
 
-/* Typography (same rules as the app):
-   - Bold only for page titles and numbers.
-   - Semibold for section headings, item titles and buttons.
-   - Medium for chips, tabs, labels and small links.
-   - Everything that explains (descriptions, meta, hints) is regular,
-     usually in text-muted. Never bold. */
+/* Typography (same rules as the app), weight goes down with importance:
+   - 700 bold: page titles and numbers.
+   - 600 semibold: section headings, item titles and buttons.
+   - 500 medium: chips, tabs, labels and small links.
+   - 400 regular: everything that is read or explains, often text-muted. */
 
 /* Small shared building blocks */
 @utility card {

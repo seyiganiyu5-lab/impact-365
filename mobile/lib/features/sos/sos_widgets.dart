@@ -95,7 +95,7 @@ class SosBanner extends StatelessWidget {
   Widget build(BuildContext context) {
     final l = context.l10n;
     return Container(
-      padding: const EdgeInsets.fromLTRB(20, 20, 18, 18),
+      padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
         color: AppColors.deepPurple,
         borderRadius: BorderRadius.circular(20),

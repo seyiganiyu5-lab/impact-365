@@ -193,7 +193,7 @@ function TodoCard({
         {icon}
       </span>
       <div className="min-w-0 flex-1">
-        <div className="text-2xl font-semibold leading-none text-ink">{count ?? "–"}</div>
+        <div className="text-2xl font-bold leading-none text-ink">{count ?? "–"}</div>
         <div className="mt-1 text-sm text-muted">{label}</div>
       </div>
       <span className="inline-flex items-center gap-1 text-sm font-semibold text-purple">
@@ -268,7 +268,7 @@ function Stat({
 }) {
   return (
     <Link href={href} className="card flex flex-col gap-1 p-4 transition hover:border-purple/40">
-      <div className="text-2xl font-semibold tabular-nums text-ink">{value?.toLocaleString("fr-FR") ?? "–"}</div>
+      <div className="text-2xl font-bold tabular-nums text-ink">{value?.toLocaleString("fr-FR") ?? "–"}</div>
       <div className="text-xs text-muted">{label}</div>
     </Link>
   );

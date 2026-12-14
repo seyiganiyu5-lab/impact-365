@@ -56,15 +56,6 @@ class AppLocalizationsYo extends AppLocalizations {
   String get homeToday => 'Òní';
 
   @override
-  String get homeYourWord => 'Ọ̀rọ̀ rẹ';
-
-  @override
-  String get homeYourPrayer => 'Àdúrà rẹ';
-
-  @override
-  String get homeYourImpact => 'Ipa rẹ';
-
-  @override
   String get homeFaithJourney => 'Ìrìn àjò ìgbàgbọ́';
 
   @override

@@ -49,9 +49,9 @@ Widget devotionApp(String lang, Devotion d) => MaterialApp(
 
 void main() {
   setUpAll(() async {
-    final inter = FontLoader('Inter');
-    for (final w in ['Regular', 'Medium', 'SemiBold', 'Bold', 'ExtraBold']) {
-      inter.addFont(rootBundle.load('assets/fonts/Inter-$w.ttf'));
+    final inter = FontLoader('SourceSans3');
+    for (final w in ['Regular', 'Medium', 'SemiBold', 'Bold']) {
+      inter.addFont(rootBundle.load('assets/fonts/SourceSans3-$w.ttf'));
     }
     await inter.load();
   });

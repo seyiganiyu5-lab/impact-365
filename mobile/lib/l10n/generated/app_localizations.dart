@@ -190,24 +190,6 @@ abstract class AppLocalizations {
   /// **'Today'**
   String get homeToday;
 
-  /// No description provided for @homeYourWord.
-  ///
-  /// In en, this message translates to:
-  /// **'Your Word'**
-  String get homeYourWord;
-
-  /// No description provided for @homeYourPrayer.
-  ///
-  /// In en, this message translates to:
-  /// **'Your prayer'**
-  String get homeYourPrayer;
-
-  /// No description provided for @homeYourImpact.
-  ///
-  /// In en, this message translates to:
-  /// **'Your impact'**
-  String get homeYourImpact;
-
   /// No description provided for @homeFaithJourney.
   ///
   /// In en, this message translates to:

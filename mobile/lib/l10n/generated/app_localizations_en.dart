@@ -56,15 +56,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get homeToday => 'Today';
 
   @override
-  String get homeYourWord => 'Your Word';
-
-  @override
-  String get homeYourPrayer => 'Your prayer';
-
-  @override
-  String get homeYourImpact => 'Your impact';
-
-  @override
   String get homeFaithJourney => 'Faith journey';
 
   @override

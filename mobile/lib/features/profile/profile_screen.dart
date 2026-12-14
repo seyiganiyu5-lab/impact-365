@@ -347,14 +347,14 @@ class _IdentityCard extends StatelessWidget {
           // Photo on the left; name, email and badges on the right, each
           // on a single line (shrinks slightly rather than wrapping).
           Padding(
-            padding: const EdgeInsets.fromLTRB(18, 20, 18, 20),
+            padding: const EdgeInsets.fromLTRB(16, 16, 16, 16),
             child: Row(
               children: [
                 // Smaller photo on narrow phones: more room for the text.
                 ProfileAvatar(
                   name: name,
                   url: profile.avatarUrl,
-                  size: MediaQuery.sizeOf(context).width < 360 ? 58 : 76,
+                  size: MediaQuery.sizeOf(context).width < 360 ? 52 : 64,
                 ),
                 SizedBox(
                   width: MediaQuery.sizeOf(context).width < 360 ? 12 : 14,
@@ -688,7 +688,7 @@ class _Row extends StatelessWidget {
       child: InkWell(
         onTap: onTap,
         child: Padding(
-          padding: const EdgeInsets.fromLTRB(14, 12, 10, 12),
+          padding: const EdgeInsets.fromLTRB(14, 10, 10, 10),
           child: Row(
             children: [
               Container(

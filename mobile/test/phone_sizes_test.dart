@@ -159,16 +159,9 @@ void main() {
   setUpAll(() async {
     SharedPreferences.setMockInitialValues({});
     await LocaleController.init();
-    final inter = FontLoader('Inter');
-    for (final w in [
-      'Regular',
-      'Italic',
-      'Medium',
-      'SemiBold',
-      'Bold',
-      'ExtraBold',
-    ]) {
-      inter.addFont(rootBundle.load('assets/fonts/Inter-$w.ttf'));
+    final inter = FontLoader('SourceSans3');
+    for (final w in ['Regular', 'Italic', 'Medium', 'SemiBold', 'Bold']) {
+      inter.addFont(rootBundle.load('assets/fonts/SourceSans3-$w.ttf'));
     }
     await inter.load();
     final serif = FontLoader('SourceSerif4');

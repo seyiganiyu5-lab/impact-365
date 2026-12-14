@@ -301,16 +301,16 @@ class _NoChallengeCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final l = context.l10n;
     return Container(
-      padding: const EdgeInsets.fromLTRB(20, 22, 20, 14),
+      padding: const EdgeInsets.fromLTRB(16, 16, 16, 8),
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(20),
+        borderRadius: BorderRadius.circular(16),
         border: Border.all(color: AppColors.border),
       ),
       child: Column(
         children: [
-          const EmptyIcon(Icons.flag_outlined),
-          const SizedBox(height: 16),
+          const EmptyIcon(Icons.flag_outlined, size: 48),
+          const SizedBox(height: 12),
           Text(
             l.impactNoChallengeTitle,
             textAlign: TextAlign.center,
