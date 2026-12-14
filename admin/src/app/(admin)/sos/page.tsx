@@ -57,12 +57,15 @@ export default function SosPage() {
     fetchRequests(filter).then(setRows);
   }, [filter, reload]);
 
+  // Updates the card in place, so a request moved to "En cours" stays on screen
+  // until the leader changes the filter.
   async function patch(id: string, values: Partial<Pick<HelpRequest, "status" | "staff_note">>) {
-    await supabase()
+    const { error } = await supabase()
       .from("help_requests")
       .update({ ...values, updated_at: new Date().toISOString() })
       .eq("id", id);
-    load();
+    if (error) return load();
+    setRows((prev) => prev?.map((x) => (x.id === id ? { ...x, ...values } : x)) ?? null);
   }
 
   return (
@@ -106,7 +109,14 @@ function SosCard({
   const { t } = useI18n();
   const [note, setNote] = useState(r.staff_note ?? "");
   const [saved, setSaved] = useState(false);
+  const [expanded, setExpanded] = useState(false);
   const dirty = note.trim() !== (r.staff_note ?? "");
+
+  // Opening a new request means a leader is on it.
+  function expand() {
+    setExpanded(true);
+    if (r.status === "open") onPatch({ status: "in_progress" });
+  }
 
   async function saveNote() {
     await onPatch({ staff_note: note.trim() || null });
@@ -115,6 +125,30 @@ function SosCard({
   }
 
   const CategoryIcon = SOS_ICON[r.category] ?? SOS_ICON.other;
+  if (!expanded) {
+    return (
+      <button
+        type="button"
+        onClick={expand}
+        aria-expanded={false}
+        className="card flex w-full cursor-pointer items-start gap-3 p-5 text-left transition hover:border-purple/40"
+      >
+        <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-lavender text-purple">
+          <CategoryIcon className="h-5 w-5" strokeWidth={1.75} />
+        </span>
+        <div className="min-w-0 flex-1">
+          <div className="flex flex-wrap items-center gap-2">
+            <h3 className="font-semibold text-purple">{t.sos.categories[r.category]}</h3>
+            <Chip tone={STATUS_TONE[r.status]}>{t.sos.status[r.status]}</Chip>
+            {r.leaders_only && <Lock className="h-3.5 w-3.5 text-red-600" aria-label={t.sos.leadersOnly} />}
+          </div>
+          <div className="mt-0.5 truncate text-sm text-ink">{r.member?.full_name ?? "—"}</div>
+          <p className="mt-1 line-clamp-2 text-sm text-muted">{r.description}</p>
+        </div>
+        <span className="shrink-0 text-xs text-muted">{formatRelative(r.created_at, lang, t.ui.yesterday)}</span>
+      </button>
+    );
+  }
   return (
     <article className="card flex flex-col gap-4 p-5">
       {/* Category + status */}
@@ -161,7 +195,7 @@ function SosCard({
 
       {/* Offers of help */}
       <div>
-        <div className="mb-2 flex items-center gap-1.5 text-xs font-semiboldr text-muted">
+        <div className="mb-2 flex items-center gap-1.5 text-xs font-semibold text-muted">
           <HeartHandshake className="h-4 w-4 text-gold" /> {t.sos.offers} · {r.help_offers.length}
         </div>
         {r.help_offers.length === 0 ? (

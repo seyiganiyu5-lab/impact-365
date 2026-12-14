@@ -274,6 +274,8 @@ function Thread({
     setSending(false);
     if (!error && data) {
       setReply("");
+      // The first leader to answer takes the conversation.
+      if (!conversation.assigned_to) onAssign();
       setMessages((prev) => (prev.some((m) => m.id === data.id) ? prev : [...prev, data as Message]));
     }
   }
