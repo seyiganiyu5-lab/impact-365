@@ -6,6 +6,7 @@ import '../../core/theme.dart';
 import '../../data/models.dart';
 import '../../data/repository.dart';
 import '../../widgets/common.dart';
+import '../../widgets/how_it_works.dart';
 import '../../widgets/tab_header.dart';
 
 /// "Parole" tab: the three devotions of the day (Matin / Midi / Soir).
@@ -132,56 +133,15 @@ class WordBody extends StatelessWidget {
 
   void _showInfo(BuildContext context) {
     final l = context.l10n;
-    showModalBottomSheet<void>(
-      context: context,
-      showDragHandle: true,
-      backgroundColor: AppColors.warmWhite,
-      builder: (context) => SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.fromLTRB(24, 0, 24, 24),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                l.wordInfoTitle,
-                style: AppText.titleMedium.copyWith(
-                  color: AppColors.deepPurple,
-                ),
-              ),
-              const SizedBox(height: 10),
-              Text(
-                l.wordInfoText,
-                style: AppText.bodyMedium.copyWith(color: AppColors.muted),
-              ),
-              const SizedBox(height: 18),
-              for (final slot in DevotionSlot.values)
-                Padding(
-                  padding: const EdgeInsets.only(bottom: 10),
-                  child: Row(
-                    children: [
-                      Icon(slotIcon(slot), color: AppColors.gold, size: 22),
-                      const SizedBox(width: 12),
-                      Text(
-                        wordSlotTitle(context, slot),
-                        style: AppText.titleSmall,
-                      ),
-                      const SizedBox(width: 8),
-                      Expanded(
-                        child: Text(
-                          wordSlotText(context, slot),
-                          style: AppText.bodySmall.copyWith(
-                            color: AppColors.muted,
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-            ],
-          ),
-        ),
-      ),
+    showHowItWorks(
+      context,
+      items: [
+        (wordSlotTitle(context, DevotionSlot.morning), l.wordHowMorning),
+        (wordSlotTitle(context, DevotionSlot.afternoon), l.wordHowNoon),
+        (wordSlotTitle(context, DevotionSlot.night), l.wordHowNight),
+        (l.wordHowAutoLabel, l.wordHowAuto),
+        (l.wordHowRemindLabel, l.wordHowRemind),
+      ],
     );
   }
 

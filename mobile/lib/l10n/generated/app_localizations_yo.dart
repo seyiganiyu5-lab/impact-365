@@ -698,10 +698,6 @@ class AppLocalizationsYo extends AppLocalizations {
   }
 
   @override
-  String get homeStreakText =>
-      'Ṣe ìfọkànsìn tàbí ìpèníjà kan lójoojúmọ́ kí iná rẹ má baà kú.';
-
-  @override
   String get homeStreakTooltip => 'Ọ̀wọ́ rẹ';
 
   @override
@@ -758,13 +754,6 @@ class AppLocalizationsYo extends AppLocalizations {
 
   @override
   String get wordInfoTooltip => 'Nípa àwọn ìfọkànsìn';
-
-  @override
-  String get wordInfoTitle => 'Ìpàdé mẹ́ta pẹ̀lú Ọlọ́run';
-
-  @override
-  String get wordInfoText =>
-      'Lójoojúmọ́, ìfọkànsìn kan ń dúró dè ọ́ ní òwúrọ̀, ní ọ̀sán àti ní alẹ́. Ọ̀kọ̀ọ̀kan ní ẹsẹ Bíbélì kan, ohun tí Ọlọ́run sọ, ohun tí ó yé ọ àti ohun tí o máa ṣe.';
 
   @override
   String get weekdaysLong =>
@@ -1310,4 +1299,54 @@ class AppLocalizationsYo extends AppLocalizations {
   @override
   String get notifPrivacy =>
       'Fún àṣírí, ìkìlọ̀ kì í fi ohun tó wà nínú ìfiránṣẹ́ tàbí ìbéèrè rẹ hàn.';
+
+  @override
+  String get howItWorks => 'Bí ó ṣe ń ṣiṣẹ́';
+
+  @override
+  String get wordHowMorning => 'Ẹsẹ ìjí àti ìbùkún ní ìdájí.';
+
+  @override
+  String get wordHowNoon => 'Ọ̀rọ̀ agbára àti ìsinmi ní ọ̀sán.';
+
+  @override
+  String get wordHowNight => 'Ọ̀rọ̀ àlàáfíà àti ìsinmi kí alẹ́ tó lẹ́.';
+
+  @override
+  String get wordHowAutoLabel => 'Fúnra rẹ̀';
+
+  @override
+  String get wordHowAuto => 'Ìfọkànsìn àkókò yìí ni a máa ń fi hàn ní iwájú.';
+
+  @override
+  String get wordHowRemindLabel => 'Ìrántí';
+
+  @override
+  String get wordHowRemind =>
+      'Ìkìlọ̀ pẹ̀lẹ́ ní agogo 6, 12 àti 7 alẹ́, bí o bá tàn án nínú Profaili.';
+
+  @override
+  String get streakHowDailyLabel => 'Lójoojúmọ́';
+
+  @override
+  String get streakHowDaily => 'Ṣe ìfọkànsìn kan tàbí gba ìpèníjà ọjọ́ náà.';
+
+  @override
+  String get streakHowCountLabel => 'Iná rẹ';
+
+  @override
+  String get streakHowCount => 'Ó ń ka àwọn ọjọ́ tí o ṣe é léraléra.';
+
+  @override
+  String get streakHowTodayLabel => 'Lónìí';
+
+  @override
+  String get streakHowToday =>
+      'Iná rẹ ń jó títí di ọ̀gànjọ́, bí o kò tilẹ̀ tíì ṣe nǹkan kan.';
+
+  @override
+  String get streakHowMissLabel => 'Ọjọ́ tí o pàdánù';
+
+  @override
+  String get streakHowMiss => 'Iná náà yóò tún bẹ̀rẹ̀ láti òdo ní ọjọ́ kejì.';
 }

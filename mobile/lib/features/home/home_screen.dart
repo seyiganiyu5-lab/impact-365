@@ -12,6 +12,7 @@ import '../../core/theme.dart';
 import '../../data/models.dart';
 import '../../data/repository.dart';
 import '../../widgets/common.dart';
+import '../../widgets/how_it_works.dart';
 
 /// Everything the home page shows (public so tests can render it).
 class HomeData {
@@ -330,45 +331,15 @@ class _StreakChip extends StatelessWidget {
 
   void _showStreakSheet(BuildContext context) {
     final l = context.l10n;
-    showModalBottomSheet<void>(
-      context: context,
-      showDragHandle: true,
-      backgroundColor: AppColors.warmWhite,
-      builder: (context) => SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.fromLTRB(24, 0, 24, 24),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Container(
-                width: 80,
-                height: 80,
-                decoration: const BoxDecoration(
-                  color: AppColors.goldLight,
-                  shape: BoxShape.circle,
-                ),
-                child: Icon(
-                  Icons.local_fire_department_rounded,
-                  size: 46,
-                  color: streak > 0 ? AppColors.goldDark : AppColors.muted,
-                ),
-              ),
-              const SizedBox(height: 16),
-              Text(
-                l.homeStreakTitle(streak),
-                textAlign: TextAlign.center,
-                style: AppText.titleLarge.copyWith(color: AppColors.deepPurple),
-              ),
-              const SizedBox(height: 8),
-              Text(
-                l.homeStreakText,
-                textAlign: TextAlign.center,
-                style: AppText.bodyMedium.copyWith(color: AppColors.muted),
-              ),
-            ],
-          ),
-        ),
-      ),
+    showHowItWorks(
+      context,
+      heading: l.homeStreakTitle(streak),
+      items: [
+        (l.streakHowDailyLabel, l.streakHowDaily),
+        (l.streakHowCountLabel, l.streakHowCount),
+        (l.streakHowTodayLabel, l.streakHowToday),
+        (l.streakHowMissLabel, l.streakHowMiss),
+      ],
     );
   }
 }

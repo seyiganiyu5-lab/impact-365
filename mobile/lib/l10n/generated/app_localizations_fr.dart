@@ -702,10 +702,6 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get homeStreakText =>
-      'Fais une dévotion ou un défi chaque jour pour garder ta flamme allumée.';
-
-  @override
   String get homeStreakTooltip => 'Ta série';
 
   @override
@@ -762,13 +758,6 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get wordInfoTooltip => 'À propos des dévotions';
-
-  @override
-  String get wordInfoTitle => 'Trois rendez-vous avec Dieu';
-
-  @override
-  String get wordInfoText =>
-      'Chaque jour, une dévotion t\'attend le matin, à midi et le soir. Chacune contient un verset, ce que Dieu dit, ce que tu comprends et ce que tu fais.';
 
   @override
   String get weekdaysLong =>
@@ -1318,4 +1307,57 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get notifPrivacy =>
       'Par discrétion, une alerte ne montre jamais le contenu de tes messages ou de tes demandes.';
+
+  @override
+  String get howItWorks => 'Comment ça fonctionne';
+
+  @override
+  String get wordHowMorning =>
+      'Verset d\'éveil et de bénédiction au lever du jour.';
+
+  @override
+  String get wordHowNoon => 'Mot de force et de pause à la mi-journée.';
+
+  @override
+  String get wordHowNight => 'Parole de paix et de repos avant la nuit.';
+
+  @override
+  String get wordHowAutoLabel => 'Automatique';
+
+  @override
+  String get wordHowAuto =>
+      'La dévotion du moment est mise en avant selon l\'heure.';
+
+  @override
+  String get wordHowRemindLabel => 'Rappels';
+
+  @override
+  String get wordHowRemind =>
+      'Une alerte discrète à 6 h, 12 h et 19 h, si tu l\'as activée dans Profil.';
+
+  @override
+  String get streakHowDailyLabel => 'Chaque jour';
+
+  @override
+  String get streakHowDaily => 'Fais une dévotion ou relève le défi du jour.';
+
+  @override
+  String get streakHowCountLabel => 'Ta flamme';
+
+  @override
+  String get streakHowCount =>
+      'Elle compte les jours d\'affilée où tu l\'as fait.';
+
+  @override
+  String get streakHowTodayLabel => 'Aujourd\'hui';
+
+  @override
+  String get streakHowToday =>
+      'Ta série reste allumée jusqu\'à minuit, même si tu n\'as encore rien fait.';
+
+  @override
+  String get streakHowMissLabel => 'Jour manqué';
+
+  @override
+  String get streakHowMiss => 'La flamme repart de zéro le lendemain.';
 }

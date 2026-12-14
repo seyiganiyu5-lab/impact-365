@@ -1324,12 +1324,6 @@ abstract class AppLocalizations {
   /// **'{count, plural, =0{Light your flame today} =1{1 day in a row} other{{count} days in a row}}'**
   String homeStreakTitle(int count);
 
-  /// No description provided for @homeStreakText.
-  ///
-  /// In en, this message translates to:
-  /// **'Complete a devotion or a challenge every day to keep your flame burning.'**
-  String get homeStreakText;
-
   /// No description provided for @homeStreakTooltip.
   ///
   /// In en, this message translates to:
@@ -1437,18 +1431,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'About the devotions'**
   String get wordInfoTooltip;
-
-  /// No description provided for @wordInfoTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Three moments with God'**
-  String get wordInfoTitle;
-
-  /// No description provided for @wordInfoText.
-  ///
-  /// In en, this message translates to:
-  /// **'Every day, a devotion is waiting for you in the morning, at midday and in the evening. Each one has a verse, what God says, what you understand and what you will do.'**
-  String get wordInfoText;
 
   /// No description provided for @weekdaysLong.
   ///
@@ -2457,6 +2439,102 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'For discretion, an alert never shows the content of your messages or requests.'**
   String get notifPrivacy;
+
+  /// No description provided for @howItWorks.
+  ///
+  /// In en, this message translates to:
+  /// **'How it works'**
+  String get howItWorks;
+
+  /// No description provided for @wordHowMorning.
+  ///
+  /// In en, this message translates to:
+  /// **'A verse to wake up to and a blessing at sunrise.'**
+  String get wordHowMorning;
+
+  /// No description provided for @wordHowNoon.
+  ///
+  /// In en, this message translates to:
+  /// **'A word of strength and a pause at midday.'**
+  String get wordHowNoon;
+
+  /// No description provided for @wordHowNight.
+  ///
+  /// In en, this message translates to:
+  /// **'A word of peace and rest before the night.'**
+  String get wordHowNight;
+
+  /// No description provided for @wordHowAutoLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Automatic'**
+  String get wordHowAutoLabel;
+
+  /// No description provided for @wordHowAuto.
+  ///
+  /// In en, this message translates to:
+  /// **'The devotion for the time of day is highlighted.'**
+  String get wordHowAuto;
+
+  /// No description provided for @wordHowRemindLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminders'**
+  String get wordHowRemindLabel;
+
+  /// No description provided for @wordHowRemind.
+  ///
+  /// In en, this message translates to:
+  /// **'A gentle alert at 6 am, 12 pm and 7 pm, if you turned it on in Profile.'**
+  String get wordHowRemind;
+
+  /// No description provided for @streakHowDailyLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Every day'**
+  String get streakHowDailyLabel;
+
+  /// No description provided for @streakHowDaily.
+  ///
+  /// In en, this message translates to:
+  /// **'Do a devotion or take the challenge of the day.'**
+  String get streakHowDaily;
+
+  /// No description provided for @streakHowCountLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Your flame'**
+  String get streakHowCountLabel;
+
+  /// No description provided for @streakHowCount.
+  ///
+  /// In en, this message translates to:
+  /// **'It counts the days in a row you did it.'**
+  String get streakHowCount;
+
+  /// No description provided for @streakHowTodayLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get streakHowTodayLabel;
+
+  /// No description provided for @streakHowToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Your streak stays lit until midnight, even if you haven\'t done anything yet.'**
+  String get streakHowToday;
+
+  /// No description provided for @streakHowMissLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Missed day'**
+  String get streakHowMissLabel;
+
+  /// No description provided for @streakHowMiss.
+  ///
+  /// In en, this message translates to:
+  /// **'The flame starts again from zero the next day.'**
+  String get streakHowMiss;
 }
 
 class _AppLocalizationsDelegate

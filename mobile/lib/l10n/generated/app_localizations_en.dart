@@ -693,10 +693,6 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get homeStreakText =>
-      'Complete a devotion or a challenge every day to keep your flame burning.';
-
-  @override
   String get homeStreakTooltip => 'Your streak';
 
   @override
@@ -753,13 +749,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get wordInfoTooltip => 'About the devotions';
-
-  @override
-  String get wordInfoTitle => 'Three moments with God';
-
-  @override
-  String get wordInfoText =>
-      'Every day, a devotion is waiting for you in the morning, at midday and in the evening. Each one has a verse, what God says, what you understand and what you will do.';
 
   @override
   String get weekdaysLong =>
@@ -1306,4 +1295,56 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get notifPrivacy =>
       'For discretion, an alert never shows the content of your messages or requests.';
+
+  @override
+  String get howItWorks => 'How it works';
+
+  @override
+  String get wordHowMorning =>
+      'A verse to wake up to and a blessing at sunrise.';
+
+  @override
+  String get wordHowNoon => 'A word of strength and a pause at midday.';
+
+  @override
+  String get wordHowNight => 'A word of peace and rest before the night.';
+
+  @override
+  String get wordHowAutoLabel => 'Automatic';
+
+  @override
+  String get wordHowAuto => 'The devotion for the time of day is highlighted.';
+
+  @override
+  String get wordHowRemindLabel => 'Reminders';
+
+  @override
+  String get wordHowRemind =>
+      'A gentle alert at 6 am, 12 pm and 7 pm, if you turned it on in Profile.';
+
+  @override
+  String get streakHowDailyLabel => 'Every day';
+
+  @override
+  String get streakHowDaily =>
+      'Do a devotion or take the challenge of the day.';
+
+  @override
+  String get streakHowCountLabel => 'Your flame';
+
+  @override
+  String get streakHowCount => 'It counts the days in a row you did it.';
+
+  @override
+  String get streakHowTodayLabel => 'Today';
+
+  @override
+  String get streakHowToday =>
+      'Your streak stays lit until midnight, even if you haven\'t done anything yet.';
+
+  @override
+  String get streakHowMissLabel => 'Missed day';
+
+  @override
+  String get streakHowMiss => 'The flame starts again from zero the next day.';
 }
