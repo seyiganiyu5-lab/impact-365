@@ -24,9 +24,9 @@ Widget deleteDialog({VoidCallback? onConfirm, bool busy = false}) =>
 
 void main() {
   setUpAll(() async {
-    final sans = FontLoader('SourceSans3');
+    final sans = FontLoader('Lato');
     for (final w in ['Regular', 'Medium', 'SemiBold', 'Bold']) {
-      sans.addFont(rootBundle.load('assets/fonts/SourceSans3-$w.ttf'));
+      sans.addFont(rootBundle.load('assets/fonts/Lato-$w.ttf'));
     }
     await sans.load();
   });

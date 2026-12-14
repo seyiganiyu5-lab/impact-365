@@ -14,8 +14,8 @@
   --color-ink: #1c1433;
   --color-muted: #6b6680;
   --color-line: #e6e3da;
-  --font-sans: var(--font-source-sans), system-ui, sans-serif;
-  /* Source Sans 3 is drawn a little smaller than most fonts: one step up. */
+  --font-sans: var(--font-lato), system-ui, sans-serif;
+  /* Slightly larger text steps than Tailwind's defaults, for easy reading. */
   --text-xs: 0.8125rem;
   --text-sm: 0.9375rem;
   --text-base: 1.0625rem;

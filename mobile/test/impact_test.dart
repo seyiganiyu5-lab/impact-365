@@ -56,9 +56,9 @@ Widget impactApp(
 
 void main() {
   setUpAll(() async {
-    final inter = FontLoader('SourceSans3');
+    final inter = FontLoader('Lato');
     for (final w in ['Regular', 'Italic', 'Medium', 'SemiBold', 'Bold']) {
-      inter.addFont(rootBundle.load('assets/fonts/SourceSans3-$w.ttf'));
+      inter.addFont(rootBundle.load('assets/fonts/Lato-$w.ttf'));
     }
     await inter.load();
   });

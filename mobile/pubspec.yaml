@@ -77,16 +77,16 @@ flutter:
     - assets/images/
 
   fonts:
-    - family: SourceSans3
+    - family: Lato
       fonts:
-        - asset: assets/fonts/SourceSans3-Regular.ttf
-        - asset: assets/fonts/SourceSans3-Italic.ttf
+        - asset: assets/fonts/Lato-Regular.ttf
+        - asset: assets/fonts/Lato-Italic.ttf
           style: italic
-        - asset: assets/fonts/SourceSans3-Medium.ttf
+        - asset: assets/fonts/Lato-Medium.ttf
           weight: 500
-        - asset: assets/fonts/SourceSans3-SemiBold.ttf
+        - asset: assets/fonts/Lato-SemiBold.ttf
           weight: 600
-        - asset: assets/fonts/SourceSans3-Bold.ttf
+        - asset: assets/fonts/Lato-Bold.ttf
           weight: 700
     - family: SourceSerif4
       fonts:

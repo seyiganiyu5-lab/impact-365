@@ -28,9 +28,9 @@ class AppColors {
 
 /// IMPACT-365 typography.
 ///
-/// Source Sans 3 for the interface and Source Serif 4 (italic) for Bible
-/// verses: two members of one family, drawn to be used together, with every
-/// letter French and Yoruba need (ẹ, ọ, ṣ, ǹ and the tone marks).
+/// Lato 2.0 for the interface (warm and readable, with every letter French
+/// and Yoruba need: ẹ, ọ, ṣ, ǹ and the tone marks, in all five weights) and
+/// Source Serif 4 (italic) for Bible verses.
 ///
 /// One scale for the whole app: pick the role, never a size or a weight.
 /// Weight goes down step by step with importance:
@@ -61,7 +61,7 @@ class AppColors {
 /// | scriptureLarge| 21/30     | 400 i  | Featured verse                            |
 /// | scriptureRef  | 14/18     | 600    | Verse reference ("Jean 3:16")             |
 class AppText {
-  static const fontFamily = 'SourceSans3';
+  static const fontFamily = 'Lato';
   static const scriptureFamily = 'SourceSerif4';
 
   static const display = TextStyle(
