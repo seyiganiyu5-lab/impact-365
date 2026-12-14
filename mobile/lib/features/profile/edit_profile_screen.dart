@@ -6,6 +6,7 @@ import '../../core/theme.dart';
 import '../../data/models.dart';
 import '../../data/repository.dart';
 import '../../widgets/common.dart';
+import '../../widgets/confirm_dialog.dart';
 import '../../widgets/page_top_bar.dart';
 import 'avatar_picker.dart';
 import 'profile_screen.dart';
@@ -232,30 +233,13 @@ class _PersonalInfoViewState extends State<PersonalInfoView> {
       final l = context.l10n;
       final leave = await showDialog<bool>(
         context: context,
-        builder: (ctx) => AlertDialog(
-          backgroundColor: AppColors.warmWhite,
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(20),
-          ),
-          title: Text(
-            l.journalUnsaved,
-            style: AppText.titleMedium.copyWith(color: AppColors.deepPurple),
-          ),
-          actions: [
-            TextButton(
-              onPressed: () => Navigator.pop(ctx, true),
-              style: TextButton.styleFrom(foregroundColor: AppColors.danger),
-              child: Text(l.journalLeave),
-            ),
-            FilledButton(
-              onPressed: () => Navigator.pop(ctx, false),
-              style: FilledButton.styleFrom(
-                backgroundColor: AppColors.deepPurple,
-                minimumSize: const Size(0, 44),
-              ),
-              child: Text(l.commonCancel),
-            ),
-          ],
+        builder: (ctx) => ConfirmDialog(
+          icon: Icons.edit_off_outlined,
+          title: l.journalUnsaved,
+          confirmLabel: l.journalLeave,
+          cancelLabel: l.commonCancel,
+          onConfirm: () => Navigator.pop(ctx, true),
+          onCancel: () => Navigator.pop(ctx, false),
         ),
       );
       if (leave != true) return;

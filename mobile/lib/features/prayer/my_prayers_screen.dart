@@ -4,6 +4,7 @@ import '../../core/theme.dart';
 import '../../data/models.dart';
 import '../../data/repository.dart';
 import '../../widgets/common.dart';
+import '../../widgets/confirm_dialog.dart';
 import '../../widgets/page_top_bar.dart';
 import '../../widgets/segmented_switch.dart';
 import 'add_prayer_sheet.dart';
@@ -162,32 +163,14 @@ class _MyPrayersBodyState extends State<MyPrayersBody> {
     final l = context.l10n;
     final ok = await showDialog<bool>(
       context: context,
-      builder: (ctx) => AlertDialog(
-        backgroundColor: AppColors.warmWhite,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
-        title: Text(
-          l.prayerDeleteConfirm,
-          style: AppText.titleMedium.copyWith(color: AppColors.deepPurple),
-        ),
-        content: Text(
-          p.title,
-          style: AppText.bodyMedium.copyWith(color: AppColors.muted),
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(ctx, false),
-            style: TextButton.styleFrom(foregroundColor: AppColors.muted),
-            child: Text(l.commonCancel),
-          ),
-          FilledButton(
-            onPressed: () => Navigator.pop(ctx, true),
-            style: FilledButton.styleFrom(
-              backgroundColor: AppColors.danger,
-              minimumSize: const Size(0, 44),
-            ),
-            child: Text(l.commonDelete),
-          ),
-        ],
+      builder: (ctx) => ConfirmDialog(
+        icon: Icons.delete_outline_rounded,
+        title: l.prayerDeleteConfirm,
+        message: p.title,
+        confirmLabel: l.commonDelete,
+        cancelLabel: l.commonCancel,
+        onConfirm: () => Navigator.pop(ctx, true),
+        onCancel: () => Navigator.pop(ctx, false),
       ),
     );
     if (ok != true || !mounted) return;

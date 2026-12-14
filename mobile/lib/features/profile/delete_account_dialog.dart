@@ -4,6 +4,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import '../../core/theme.dart';
 import '../../data/repository.dart';
 import '../../widgets/common.dart';
+import '../../widgets/confirm_dialog.dart';
 
 /// "Supprimer mon compte": explains what is erased, then asks the member to
 /// type a word (SUPPRIMER / DELETE) so it cannot happen by accident.
@@ -68,55 +69,35 @@ class _DeleteAccountDialogState extends State<_DeleteAccountDialog> {
   Widget build(BuildContext context) {
     final l = context.l10n;
     final ready = _word.text.trim().toUpperCase() == l.deleteWord;
-    return AlertDialog(
-      backgroundColor: AppColors.warmWhite,
-      title: Text(
-        l.deleteTitle,
-        style: AppText.titleLarge.copyWith(color: AppColors.danger),
+    return ConfirmDialog(
+      icon: Icons.delete_outline_rounded,
+      title: l.deleteTitle,
+      message: l.deleteText,
+      confirmLabel: l.deleteConfirm,
+      cancelLabel: l.commonCancel,
+      busy: _busy,
+      error: _error,
+      onConfirm: ready ? _delete : null,
+      onCancel: () => Navigator.of(context).pop(false),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Text(
+            l.deleteTypeToConfirm(l.deleteWord),
+            textAlign: TextAlign.center,
+            style: AppText.bodySmall.copyWith(color: AppColors.ink),
+          ),
+          const SizedBox(height: 8),
+          TextField(
+            controller: _word,
+            enabled: !_busy,
+            autocorrect: false,
+            textAlign: TextAlign.center,
+            textCapitalization: TextCapitalization.characters,
+            decoration: InputDecoration(hintText: l.deleteWord),
+          ),
+        ],
       ),
-      content: SingleChildScrollView(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              l.deleteText,
-              style: AppText.bodyMedium.copyWith(color: AppColors.ink),
-            ),
-            const SizedBox(height: 16),
-            Text(
-              l.deleteTypeToConfirm(l.deleteWord),
-              style: AppText.bodySmall.copyWith(color: AppColors.muted),
-            ),
-            const SizedBox(height: 8),
-            TextField(
-              controller: _word,
-              enabled: !_busy,
-              autocorrect: false,
-              textCapitalization: TextCapitalization.characters,
-              decoration: InputDecoration(hintText: l.deleteWord),
-            ),
-            if (_error != null) ...[
-              const SizedBox(height: 12),
-              Text(
-                _error!,
-                style: AppText.bodySmall.copyWith(color: AppColors.danger),
-              ),
-            ],
-          ],
-        ),
-      ),
-      actions: [
-        TextButton(
-          onPressed: _busy ? null : () => Navigator.of(context).pop(false),
-          child: Text(l.commonCancel),
-        ),
-        FilledButton(
-          style: FilledButton.styleFrom(backgroundColor: AppColors.danger),
-          onPressed: ready && !_busy ? _delete : null,
-          child: _busy ? const ButtonBusy() : Text(l.deleteConfirm),
-        ),
-      ],
     );
   }
 }

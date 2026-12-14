@@ -5,6 +5,7 @@ import '../../core/theme.dart';
 import '../../data/models.dart';
 import '../../data/repository.dart';
 import '../../widgets/common.dart';
+import '../../widgets/confirm_dialog.dart';
 import '../../widgets/page_top_bar.dart';
 import 'sos_widgets.dart';
 
@@ -155,29 +156,15 @@ class _RequestCardState extends State<_RequestCard> {
     final l = context.l10n;
     final ok = await showDialog<bool>(
       context: context,
-      builder: (ctx) => AlertDialog(
-        backgroundColor: AppColors.warmWhite,
-        title: Text(
-          l.sosResolveTitle,
-          style: AppText.titleLarge.copyWith(color: AppColors.deepPurple),
-        ),
-        content: Text(
-          l.sosResolveText,
-          style: AppText.bodyMedium.copyWith(color: AppColors.muted),
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(ctx, false),
-            child: Text(l.commonCancel),
-          ),
-          FilledButton(
-            style: FilledButton.styleFrom(
-              backgroundColor: AppColors.deepPurple,
-            ),
-            onPressed: () => Navigator.pop(ctx, true),
-            child: Text(l.sosMarkResolved),
-          ),
-        ],
+      builder: (ctx) => ConfirmDialog(
+        danger: false,
+        icon: Icons.check_circle_outline_rounded,
+        title: l.sosResolveTitle,
+        message: l.sosResolveText,
+        confirmLabel: l.sosMarkResolved,
+        cancelLabel: l.commonCancel,
+        onConfirm: () => Navigator.pop(ctx, true),
+        onCancel: () => Navigator.pop(ctx, false),
       ),
     );
     if (ok != true || !mounted) return;

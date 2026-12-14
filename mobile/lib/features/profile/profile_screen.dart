@@ -9,6 +9,7 @@ import '../../core/theme.dart';
 import '../../data/models.dart';
 import '../../data/repository.dart';
 import '../../widgets/common.dart';
+import '../../widgets/confirm_dialog.dart';
 import '../../widgets/tab_header.dart';
 import 'delete_account_dialog.dart';
 
@@ -280,27 +281,14 @@ class ProfileBody extends StatelessWidget {
     final l = context.l10n;
     final ok = await showDialog<bool>(
       context: context,
-      builder: (ctx) => AlertDialog(
-        backgroundColor: AppColors.warmWhite,
-        title: Text(
-          l.profileSignOutTitle,
-          style: AppText.titleLarge.copyWith(color: AppColors.deepPurple),
-        ),
-        content: Text(
-          l.profileSignOutText,
-          style: AppText.bodyMedium.copyWith(color: AppColors.muted),
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(ctx, false),
-            child: Text(l.commonCancel),
-          ),
-          FilledButton(
-            style: FilledButton.styleFrom(backgroundColor: AppColors.danger),
-            onPressed: () => Navigator.pop(ctx, true),
-            child: Text(l.profileSignOut),
-          ),
-        ],
+      builder: (ctx) => ConfirmDialog(
+        icon: Icons.logout_rounded,
+        title: l.profileSignOutTitle,
+        message: l.profileSignOutText,
+        confirmLabel: l.profileSignOut,
+        cancelLabel: l.commonCancel,
+        onConfirm: () => Navigator.pop(ctx, true),
+        onCancel: () => Navigator.pop(ctx, false),
       ),
     );
     if (ok == true) await onSignOut();
