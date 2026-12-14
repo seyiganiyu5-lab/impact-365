@@ -48,13 +48,16 @@ async function fetchRequests(filter: Status | "all") {
 export default function SosPage() {
   const { t, lang } = useI18n();
   const [filter, setFilter] = useState<Status | "all">("open");
-  const [rows, setRows] = useState<HelpRequest[] | null>(null);
+  // Rows remember which filter they belong to, so switching filters never
+  // shows the previous list (or its count) while the new one loads.
+  const [data, setData] = useState<{ filter: Status | "all"; rows: HelpRequest[] } | null>(null);
+  const rows = data?.filter === filter ? data.rows : null;
 
   const [reload, setReload] = useState(0);
   const load = () => setReload((n) => n + 1);
 
   useEffect(() => {
-    fetchRequests(filter).then(setRows);
+    fetchRequests(filter).then((rows) => setData({ filter, rows }));
   }, [filter, reload]);
 
   // Updates the card in place, so a request moved to "En cours" stays on screen
@@ -65,7 +68,7 @@ export default function SosPage() {
       .update({ ...values, updated_at: new Date().toISOString() })
       .eq("id", id);
     if (error) return load();
-    setRows((prev) => prev?.map((x) => (x.id === id ? { ...x, ...values } : x)) ?? null);
+    setData((d) => d && { ...d, rows: d.rows.map((x) => (x.id === id ? { ...x, ...values } : x)) });
   }
 
   return (
