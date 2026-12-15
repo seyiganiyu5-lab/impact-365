@@ -7,7 +7,7 @@ import { Trash2 } from "lucide-react";
 import { supabase } from "@/lib/supabase/client";
 import { useStaff } from "@/lib/staff";
 import { CONTENT_LANGS, SLOTS, useI18n, type ContentLang, type Slot } from "@/lib/i18n";
-import { ErrorText, Loading, MediaUpload, PageHeader, todayISO } from "@/components/ui";
+import { ErrorText, Loading, MediaUpload, PageHeader } from "@/components/ui";
 
 type Translation = {
   theme: string;
@@ -52,7 +52,7 @@ function DevotionEditor() {
   const isNew = params.id === "new";
 
   const [loading, setLoading] = useState(!isNew);
-  const [date, setDate] = useState(search.get("date") ?? todayISO());
+  const [day, setDay] = useState(Number(search.get("day")) || 1);
   const [slot, setSlot] = useState<Slot>((search.get("slot") as Slot) ?? "morning");
   const [published, setPublished] = useState(true);
   const [imageUrl, setImageUrl] = useState<string | null>(null);
@@ -74,7 +74,7 @@ function DevotionEditor() {
       .single()
       .then(({ data }) => {
         if (!data) return;
-        setDate(data.devotion_date);
+        setDay(data.day_number ?? 1);
         setSlot(data.slot);
         setPublished(data.is_published);
         setImageUrl(data.image_url);
@@ -109,10 +109,12 @@ function DevotionEditor() {
       return setError(t.devotions.incomplete.replace("{lang}", t.langs[incomplete]));
     }
 
+    if (!Number.isInteger(day) || day < 1 || day > 1464) return setError(t.devotions.dayHint);
     setSaving(true);
     const db = supabase();
     const devotion = {
-      devotion_date: date,
+      day_number: day,
+      devotion_date: null,
       slot,
       is_published: published,
       image_url: imageUrl,
@@ -194,8 +196,17 @@ function DevotionEditor() {
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-[320px_1fr]">
         <div className="card h-fit space-y-5 p-5 lg:sticky lg:top-6">
           <div>
-            <label className="label">{t.common.date}</label>
-            <input type="date" className="input" value={date} onChange={(e) => setDate(e.target.value)} />
+            <label className="label" htmlFor="day">{t.devotions.day}</label>
+            <input
+              id="day"
+              type="number"
+              min={1}
+              max={1464}
+              className="input"
+              value={day || ""}
+              onChange={(e) => setDay(Number(e.target.value))}
+            />
+            <p className="mt-1 text-xs text-muted">{t.devotions.dayHint}</p>
           </div>
           <div>
             <label className="label">{t.devotions.slot}</label>

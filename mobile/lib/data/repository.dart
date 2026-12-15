@@ -143,8 +143,38 @@ class Repo {
   // -------------------------------------------------------------- Devotions
 
   static const _devotionSelect =
-      'id, devotion_date, slot, image_url, '
+      'id, devotion_date, day_number, slot, image_url, '
       'devotion_translations(lang, theme, verse_reference, verse_text, god_says, i_understand, i_do, audio_url)';
+
+  /// The member's journey day: 1 on the day they signed up. Devotions are
+  /// stored by this day number, so each member follows their own path.
+  static Future<int> _journeyDay() async =>
+      (await _db.rpc('my_journey_day')) as int? ?? 1;
+
+  /// Gives a journey devotion the calendar date it falls on for this member.
+  static Map<String, dynamic> _dated(Map<String, dynamic> row, int day) {
+    final n = row['day_number'] as int?;
+    if (n == null) return row;
+    return {
+      ...row,
+      'devotion_date': _dateOnly(
+        _churchToday.subtract(Duration(days: day - n)),
+      ),
+    };
+  }
+
+  static Future<List<Devotion>> _build(
+    List<Map<String, dynamic>> rows,
+    int day,
+  ) async {
+    final done = await _myCompletedDevotionIds(
+      rows.map((r) => r['id'] as String).toList(),
+    );
+    return rows
+        .map((r) => Devotion.fromRow(_dated(r, day), _lang, completedIds: done))
+        .whereType<Devotion>()
+        .toList();
+  }
 
   static Future<Set<String>> _myCompletedDevotionIds(List<String> ids) async {
     if (ids.isEmpty) return {};
@@ -156,22 +186,16 @@ class Repo {
     return rows.map((r) => r['devotion_id'] as String).toSet();
   }
 
-  /// Published devotions for the last [days] days, newest first.
+  /// Published devotions of the member's last [days] journey days, newest first.
   static Future<List<Devotion>> recentDevotions({int days = 14}) async {
-    final from = DateTime.now().subtract(Duration(days: days));
+    final day = await _journeyDay();
     final rows = await _db
         .from('devotions')
         .select(_devotionSelect)
-        .gte('devotion_date', _dateOnly(from))
-        .lte('devotion_date', _dateOnly(_churchToday))
-        .order('devotion_date', ascending: false);
-    final done = await _myCompletedDevotionIds(
-      rows.map((r) => r['id'] as String).toList(),
-    );
-    return rows
-        .map((r) => Devotion.fromRow(r, _lang, completedIds: done))
-        .whereType<Devotion>()
-        .toList();
+        .gte('day_number', day - days)
+        .lte('day_number', day)
+        .order('day_number', ascending: false);
+    return _build(rows, day);
   }
 
   /// Which of [ids] the member saved with the bookmark button.
@@ -197,20 +221,13 @@ class Repo {
             .eq('devotion_id', id);
 
   static Future<List<Devotion>> todayDevotions() async {
+    final day = await _journeyDay();
     final rows = await _db
         .from('devotions')
         .select(_devotionSelect)
-        .eq('devotion_date', _dateOnly(_churchToday));
-    final done = await _myCompletedDevotionIds(
-      rows.map((r) => r['id'] as String).toList(),
-    );
-    final list =
-        rows
-            .map((r) => Devotion.fromRow(r, _lang, completedIds: done))
-            .whereType<Devotion>()
-            .toList()
-          ..sort((a, b) => a.slot.index.compareTo(b.slot.index));
-    return list;
+        .eq('day_number', day);
+    return (await _build(rows, day))
+      ..sort((a, b) => a.slot.index.compareTo(b.slot.index));
   }
 
   static Future<Devotion?> devotion(String id) async {
@@ -220,8 +237,7 @@ class Repo {
         .eq('id', id)
         .maybeSingle();
     if (row == null) return null;
-    final done = await _myCompletedDevotionIds([id]);
-    return Devotion.fromRow(row, _lang, completedIds: done);
+    return (await _build([row], await _journeyDay())).firstOrNull;
   }
 
   static Future<void> completeDevotion(String id) => _db

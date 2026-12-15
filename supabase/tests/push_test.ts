@@ -11,7 +11,7 @@ const C1 = "11111111-1111-1111-1111-111111111111", MEMBER = "aaaaaaaa-0000-0000-
 let outbox = [
   { id: 1, kind: "message_to_member", ref_id: "m1", payload: { conversation_id: C1, sender_id: PASTOR } },
   { id: 2, kind: "sos_new", ref_id: "r1", payload: { category: "health", user_id: MEMBER } },
-  { id: 3, kind: "devotion", ref_id: "d1", payload: { slot: "morning" } },
+  { id: 3, kind: "devotion", ref_id: "d1", payload: { slot: "morning", user_ids: [MEMBER, "y", "z"] } },
   { id: 4, kind: "announcement", ref_id: "a1", payload: {} },
 ];
 const calls: { url: string; body?: any; method: string }[] = [];
@@ -67,6 +67,8 @@ assert.equal(byToken("tok-pastor").length, 1);
 assert.equal(byToken("tok-pastor")[0].notification.body, "Catégorie : Santé. Ouvre l'espace admin pour répondre.");
 assert.deepEqual(byToken("tok-pastor")[0].data, { url: "https://admin.impact365jours.com/sos" });
 // devotion: per-language reference, yo falls back to French reference
+assert.ok(calls.some((c) => c.url.includes("notify_devotions") && c.url.includes(`user_id=in.(${MEMBER},y,z)`)),
+  "devotion alert only for the members on that day");
 assert.equal(byToken("tok-member")[1].notification.body, "John 3:16 · Your devotion is ready.");
 assert.match(byToken("tok-yo")[0].notification.body, /^Jean 3:16 · /);
 assert.deepEqual(byToken("tok-yo")[0].data, { route: "/devotion/d1" });

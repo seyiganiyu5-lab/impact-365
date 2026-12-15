@@ -102,4 +102,26 @@ do $$ begin
 end $$;
 reset role;
 
+-- Journey days: A signed up 100 days ago, so A reads days 1-100 only, and the
+-- Midi alert for day 100 goes to A alone.
+update public.profiles set created_at = now() - interval '99 days'
+  where id = '00000000-0000-0000-0000-00000000000a';
+insert into public.devotions (day_number, slot, is_published) values
+  (100, 'afternoon', true), (101, 'afternoon', true);
+set role authenticated;
+set request.jwt.claim.sub = '00000000-0000-0000-0000-00000000000a';
+do $$ begin
+  assert public.my_journey_day() = 100, 'A''s journey day is not 100';
+  assert (select array_agg(day_number) from public.devotions) = array[100],
+    'A does not read exactly their own day';
+end $$;
+reset role;
+select public.push_devotion_slot('afternoon');
+select public.push_devotion_slot('afternoon');  -- the same alert is not queued twice
+do $$ begin
+  assert (select count(*) from public.push_outbox where kind = 'devotion') = 1, 'devotion alert count';
+  assert (select payload->'user_ids' from public.push_outbox where kind = 'devotion')
+    = '["00000000-0000-0000-0000-00000000000a"]'::jsonb, 'devotion alert recipients';
+end $$;
+
 \echo 'All database rule checks passed'

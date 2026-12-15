@@ -45,6 +45,13 @@ with checks(item, ok, hint) as (
          'Re-run the migration'
   from unnest(array['is_staff', 'is_admin', 'handle_new_user', 'my_stats', 'admin_dashboard']) as f
 
+  -- Devotions follow each member's own day (Jour 1 = sign-up day)
+  union all
+  select 'Devotions by journey day', exists (
+           select 1 from pg_proc p join pg_namespace n on n.oid = p.pronamespace
+           where n.nspname = 'public' and p.proname = 'my_journey_day'),
+         'Run supabase/migrations/20261215000000_journey_days.sql'
+
   -- New sign-ups get a profile automatically
   union all
   select 'Trigger: profile created on sign-up', exists (

@@ -269,7 +269,11 @@ export class Pusher {
             d.devotion_translations.find((t) => t.lang === "fr")?.verse_reference ??
             d.devotion_translations[0]?.verse_reference;
         return {
-          devices: await this.devices({ pref: "notify_devotions" }),
+          // Each member is on their own day: only those listed get this devotion.
+          devices: await this.devices({
+            pref: "notify_devotions",
+            userIds: Array.isArray(p.user_ids) ? (p.user_ids as string[]) : undefined,
+          }),
           alert: (l) => devotionText(l, d.slot, ref(l)),
           link: { route: `/devotion/${d.id}` },
         };

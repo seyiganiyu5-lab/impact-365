@@ -12,6 +12,7 @@ import {
 import { supabase } from "@/lib/supabase/client";
 import { SLOTS, useI18n, type Slot } from "@/lib/i18n";
 import { PageHeader, todayISO } from "@/components/ui";
+import { yearOneCoverage } from "@/lib/devotions";
 
 type Stats = {
   members: number;
@@ -22,12 +23,6 @@ type Stats = {
   completions_today: number;
 };
 
-type TodayDevotion = {
-  id: string;
-  slot: Slot;
-  is_published: boolean;
-  devotion_translations: { lang: string; verse_reference: string }[];
-};
 
 type TodayChallenge = {
   id: string;
@@ -39,17 +34,15 @@ type TodayChallenge = {
 export default function DashboardPage() {
   const { t, lang } = useI18n();
   const [stats, setStats] = useState<Stats | null>(null);
-  const [devotions, setDevotions] = useState<TodayDevotion[] | null>(null);
+  // Published devotions per moment for Year 1 (days 1-366).
+  const [coverage, setCoverage] = useState<Record<Slot, number> | null>(null);
   const [challenge, setChallenge] = useState<TodayChallenge | null | undefined>(undefined);
 
   useEffect(() => {
     const db = supabase();
     const today = todayISO();
     db.rpc("admin_dashboard").then(({ data }) => setStats(data as Stats));
-    db.from("devotions")
-      .select("id, slot, is_published, devotion_translations(lang, verse_reference)")
-      .eq("devotion_date", today)
-      .then(({ data }) => setDevotions((data as TodayDevotion[]) ?? []));
+    yearOneCoverage().then(setCoverage);
     db.from("challenges")
       .select("id, is_published, challenge_translations(lang, title)")
       .eq("challenge_date", today)
@@ -117,22 +110,15 @@ export default function DashboardPage() {
           </Link>
         </div>
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
-          {SLOTS.map((slot) => {
-            const d = devotions?.find((x) => x.slot === slot);
-            const ref =
-              d?.devotion_translations.find((x) => x.lang === lang)?.verse_reference ??
-              d?.devotion_translations[0]?.verse_reference;
-            return (
-              <ContentTile
-                key={slot}
-                loading={devotions === null}
-                label={t.slots[slot]}
-                title={ref}
-                published={d?.is_published}
-                href={d ? `/devotions/${d.id}` : `/devotions/new?date=${todayISO()}&slot=${slot}`}
-              />
-            );
-          })}
+          {SLOTS.map((slot) => (
+            <ContentTile
+              key={slot}
+              loading={coverage === null}
+              label={t.slots[slot]}
+              title={t.devotions.coverage.replace("{n}", String(coverage?.[slot] ?? 0))}
+              href="/devotions"
+            />
+          ))}
           <ContentTile
             loading={challenge === undefined}
             label={t.ui.challengeOfDay}
@@ -153,7 +139,7 @@ export default function DashboardPage() {
           <Stat value={stats?.members} label={t.dashboard.members} href="/members" />
           <Stat value={stats?.prayers_this_week} label={t.dashboard.prayersWeek} href="/prayers" />
           <Stat
-            value={stats?.devotions_scheduled}
+            value={coverage ? SLOTS.reduce((n, s) => n + coverage[s], 0) : undefined}
             label={t.dashboard.devotionsScheduled}
             href="/devotions"
           />
@@ -236,7 +222,7 @@ function ContentTile({
         <span className="text-xs font-semiboldr text-[#9a7a17]">
           {label}
         </span>
-        {exists && (
+        {exists && published !== undefined && (
           <span
             className={`rounded-full px-2 py-0.5 text-xs font-medium ${
               published ? "bg-emerald-50 text-emerald-700" : "bg-beige text-muted"
