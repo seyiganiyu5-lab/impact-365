@@ -98,6 +98,18 @@ do $$ begin
                  and payload->>'user_id' = '00000000-0000-0000-0000-00000000000b'), 'no alert for the SOS answer';
   assert exists (select 1 from public.push_outbox where kind = 'message_to_member'), 'no alert for the pastor''s reply';
 end $$;
+-- The pastor closes B's conversation; B writes again and it reopens.
+update public.conversations set status = 'closed' where id = '00000000-0000-0000-0000-0000000000c1';
+set role authenticated;
+set request.jwt.claim.sub = '00000000-0000-0000-0000-00000000000b';
+insert into public.messages (conversation_id, sender_id, body)
+  values ('00000000-0000-0000-0000-0000000000c1', auth.uid(), 'encore moi');
+reset role;
+do $$ begin
+  assert (select status from public.conversations where id = '00000000-0000-0000-0000-0000000000c1') = 'open',
+    'a member''s message did not reopen the conversation';
+end $$;
+set request.jwt.claim.sub = '00000000-0000-0000-0000-0000000000ff';
 set role authenticated;
 
 -- Signed-out visitors see nothing and write nothing.
