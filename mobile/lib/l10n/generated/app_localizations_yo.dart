@@ -680,9 +680,6 @@ class AppLocalizationsYo extends AppLocalizations {
   String get homeTagline => 'Ọjọ́ tuntun,\nipa tuntun.';
 
   @override
-  String get homeReadAgain => 'Tún ìfọkànsìn mi kà';
-
-  @override
   String get homeWeekDays => 'Ọjọ́';
 
   @override
@@ -705,9 +702,6 @@ class AppLocalizationsYo extends AppLocalizations {
 
   @override
   String get homeBookmarkRemoved => 'A ti yọ ọ́ kúrò nínú àwọn tí o fi pamọ́';
-
-  @override
-  String get homeBookmarkTooltip => 'Fi ìfọkànsìn yìí pamọ́';
 
   @override
   String get homeFallbackVerse =>

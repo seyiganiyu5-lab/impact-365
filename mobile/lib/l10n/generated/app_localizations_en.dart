@@ -675,9 +675,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get homeTagline => 'A new day,\na new impact.';
 
   @override
-  String get homeReadAgain => 'Read my devotion again';
-
-  @override
   String get homeWeekDays => 'Days';
 
   @override
@@ -700,9 +697,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get homeBookmarkRemoved => 'Removed from your saved devotions';
-
-  @override
-  String get homeBookmarkTooltip => 'Save this devotion';
 
   @override
   String get homeFallbackVerse =>

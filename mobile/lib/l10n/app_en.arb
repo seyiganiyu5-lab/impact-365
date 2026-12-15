@@ -257,13 +257,11 @@
   },
   "homeHello": "Hello {name}",
   "homeTagline": "A new day,\na new impact.",
-  "homeReadAgain": "Read my devotion again",
   "homeWeekDays": "Days",
   "homeStreakTitle": "{count, plural, =0{Light your flame today} =1{1 day in a row} other{{count} days in a row}}",
   "homeStreakTooltip": "Your streak",
   "homeBookmarkAdded": "Devotion saved",
   "homeBookmarkRemoved": "Removed from your saved devotions",
-  "homeBookmarkTooltip": "Save this devotion",
   "@homeHello": {
     "placeholders": {
       "name": {

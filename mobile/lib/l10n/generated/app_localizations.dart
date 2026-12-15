@@ -1306,12 +1306,6 @@ abstract class AppLocalizations {
   /// **'A new day,\na new impact.'**
   String get homeTagline;
 
-  /// No description provided for @homeReadAgain.
-  ///
-  /// In en, this message translates to:
-  /// **'Read my devotion again'**
-  String get homeReadAgain;
-
   /// No description provided for @homeWeekDays.
   ///
   /// In en, this message translates to:
@@ -1341,12 +1335,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Removed from your saved devotions'**
   String get homeBookmarkRemoved;
-
-  /// No description provided for @homeBookmarkTooltip.
-  ///
-  /// In en, this message translates to:
-  /// **'Save this devotion'**
-  String get homeBookmarkTooltip;
 
   /// No description provided for @homeFallbackVerse.
   ///

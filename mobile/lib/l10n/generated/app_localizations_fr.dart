@@ -684,9 +684,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get homeTagline => 'Une nouvelle journée,\nun nouvel impact.';
 
   @override
-  String get homeReadAgain => 'Relire ma dévotion';
-
-  @override
   String get homeWeekDays => 'Jours';
 
   @override
@@ -709,9 +706,6 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get homeBookmarkRemoved => 'Retirée de tes dévotions enregistrées';
-
-  @override
-  String get homeBookmarkTooltip => 'Enregistrer la dévotion';
 
   @override
   String get homeFallbackVerse =>

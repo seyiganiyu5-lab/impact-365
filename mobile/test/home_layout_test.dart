@@ -32,7 +32,6 @@ HomeData sampleHome({bool withDevotion = true, bool completed = false}) =>
             completed: completed,
           ),
       ],
-      {},
     );
 
 Widget homeApp(String lang, HomeData data) => MaterialApp(
@@ -163,9 +162,7 @@ void main() {
 
   for (final withDevotion in [true, false]) {
     testWidgets(
-      withDevotion
-          ? 'devotion button opens today\'s devotion directly'
-          : 'devotion button opens Parole when nothing is published',
+      'devotion button opens La Parole (withDevotion: $withDevotion)',
       (tester) async {
         tester.view.physicalSize = const Size(393, 1400) * 3;
         tester.view.devicePixelRatio = 3;
@@ -207,9 +204,11 @@ void main() {
             ],
           ),
         );
+        expect(find.byIcon(Icons.bookmark_border_rounded), findsNothing);
+        expect(find.text('Midi'), findsNothing);
         await tester.tap(find.text('Commencer ma dévotion'));
         await tester.pumpAndSettle();
-        expect(find.text(withDevotion ? 'DEVOTION' : 'PAROLE'), findsOneWidget);
+        expect(find.text('PAROLE'), findsOneWidget);
       },
     );
   }

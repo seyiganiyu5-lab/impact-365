@@ -16,14 +16,10 @@ import '../../widgets/how_it_works.dart';
 
 /// Everything the home page shows (public so tests can render it).
 class HomeData {
-  HomeData(this.profile, this.stats, this.devotions, this.bookmarked);
+  HomeData(this.profile, this.stats, this.devotions);
   final Profile profile;
   final UserStats stats;
   final List<Devotion> devotions;
-
-  /// Ids of today's devotions the member saved (changes when they tap the
-  /// bookmark).
-  final Set<String> bookmarked;
 
   /// The devotion for the current time of day, or the latest one available.
   Devotion? get current {
@@ -92,22 +88,11 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
         Repo.myStats(),
         Repo.todayDevotions(),
       ]);
-      final devotions = results[2] as List<Devotion>;
-      Set<String> bookmarked;
-      try {
-        bookmarked = await Repo.bookmarkedDevotionIds(
-          devotions.map((d) => d.id).toList(),
-        );
-      } catch (_) {
-        // Bookmarks are optional (e.g. the home migration isn't run yet).
-        bookmarked = {};
-      }
       _lastLoadFailed = false;
       return HomeData(
         results[0] as Profile,
         results[1] as UserStats,
-        devotions,
-        bookmarked,
+        results[2] as List<Devotion>,
       );
     } catch (_) {
       _lastLoadFailed = true;
@@ -226,16 +211,7 @@ class HomeBody extends StatelessWidget {
               _JourneyProgress(day: _journeyDay),
               const SizedBox(height: 20),
 
-              _DevotionHero(
-                devotion: data.current,
-                initiallySaved:
-                    data.current != null &&
-                    data.bookmarked.contains(data.current!.id),
-                onSavedChanged: (id, saved) => saved
-                    ? data.bookmarked.add(id)
-                    : data.bookmarked.remove(id),
-                onReturn: onReturn,
-              ),
+              _DevotionHero(devotion: data.current),
               const SizedBox(height: 16),
               _FaithJourneyCard(stats: data.stats),
             ],
@@ -391,85 +367,19 @@ class _JourneyProgress extends StatelessWidget {
 
 // ----------------------------------------------------------- devotion card
 
-class _DevotionHero extends StatefulWidget {
-  const _DevotionHero({
-    required this.devotion,
-    required this.initiallySaved,
-    required this.onSavedChanged,
-    required this.onReturn,
-  });
+/// The sunrise photo with the home verse and the button to La Parole.
+class _DevotionHero extends StatelessWidget {
+  const _DevotionHero({required this.devotion});
 
+  /// Only for the background image chosen by the admin.
   final Devotion? devotion;
-  final bool initiallySaved;
-  final void Function(String id, bool saved) onSavedChanged;
-  final VoidCallback onReturn;
-
-  @override
-  State<_DevotionHero> createState() => _DevotionHeroState();
-}
-
-class _DevotionHeroState extends State<_DevotionHero> {
-  late bool _saved = widget.initiallySaved;
-  bool _saving = false;
-
-  @override
-  void didUpdateWidget(_DevotionHero old) {
-    super.didUpdateWidget(old);
-    if (old.devotion?.id != widget.devotion?.id) {
-      _saved = widget.initiallySaved;
-    }
-  }
-
-  Future<void> _toggleSaved() async {
-    final devotion = widget.devotion;
-    if (devotion == null || _saving) return;
-    final next = !_saved;
-    setState(() {
-      _saved = next;
-      _saving = true;
-    });
-    try {
-      await Repo.setDevotionBookmark(devotion.id, next);
-      widget.onSavedChanged(devotion.id, next);
-      if (mounted) {
-        context.toast(
-          next
-              ? context.l10n.homeBookmarkAdded
-              : context.l10n.homeBookmarkRemoved,
-        );
-      }
-    } catch (e) {
-      if (mounted) {
-        setState(() => _saved = !next);
-        context.toast(context.errorText(e));
-      }
-    } finally {
-      if (mounted) setState(() => _saving = false);
-    }
-  }
-
-  String _slotLabel(BuildContext context, DevotionSlot slot) {
-    final l = context.l10n;
-    return switch (slot) {
-      DevotionSlot.morning => l.slotMorning,
-      DevotionSlot.afternoon => l.slotAfternoon,
-      DevotionSlot.night => l.slotNight,
-    };
-  }
 
   /// Width / height of assets/images/home_hero.jpg (1409 × 736).
   static const photoAspect = 1409 / 736;
 
-  IconData _slotIcon(DevotionSlot slot) => switch (slot) {
-    DevotionSlot.morning => Icons.wb_twilight_rounded,
-    DevotionSlot.afternoon => Icons.wb_sunny_rounded,
-    DevotionSlot.night => Icons.nightlight_round,
-  };
-
   @override
   Widget build(BuildContext context) {
     final l = context.l10n;
-    final devotion = widget.devotion;
     const fallback = AssetImage('assets/images/home_hero.jpg');
 
     return Container(
@@ -478,7 +388,7 @@ class _DevotionHeroState extends State<_DevotionHero> {
         borderRadius: BorderRadius.circular(20),
         child: AspectRatio(
           // Same shape as the photo, so it is shown whole (not zoomed).
-          aspectRatio: _DevotionHeroState.photoAspect,
+          aspectRatio: photoAspect,
           child: Stack(
             fit: StackFit.expand,
             children: [
@@ -521,46 +431,6 @@ class _DevotionHeroState extends State<_DevotionHero> {
                   reference: l.homeFallbackVerseRef,
                 ),
               ),
-              if (devotion != null)
-                Positioned(
-                  top: 12,
-                  left: 12,
-                  child: _GlassChip(
-                    icon: _slotIcon(devotion.slot),
-                    label: _slotLabel(context, devotion.slot),
-                  ),
-                ),
-              if (devotion != null)
-                Positioned(
-                  top: 8,
-                  right: 8,
-                  child: Tooltip(
-                    message: l.homeBookmarkTooltip,
-                    child: Material(
-                      color: AppColors.deepPurple.withValues(alpha: 0.55),
-                      shape: CircleBorder(
-                        side: BorderSide(
-                          color: Colors.white.withValues(alpha: 0.5),
-                        ),
-                      ),
-                      child: InkWell(
-                        customBorder: const CircleBorder(),
-                        onTap: _toggleSaved,
-                        child: SizedBox(
-                          width: 40,
-                          height: 40,
-                          child: Icon(
-                            _saved
-                                ? Icons.bookmark_rounded
-                                : Icons.bookmark_border_rounded,
-                            color: _saved ? AppColors.gold : Colors.white,
-                            size: 22,
-                          ),
-                        ),
-                      ),
-                    ),
-                  ),
-                ),
               Positioned(
                 left: 12,
                 right: 12,
@@ -568,17 +438,9 @@ class _DevotionHeroState extends State<_DevotionHero> {
                 child: Align(
                   alignment: Alignment.centerRight,
                   child: _StartButton(
-                    label: devotion?.completed ?? false
-                        ? l.homeReadAgain
-                        : l.homeStartDevotion,
-                    done: devotion?.completed ?? false,
-                    // Straight to today's devotion; Parole when none yet.
-                    onPressed: () => devotion == null
-                        ? context.go('/word')
-                        : context.go(
-                            '/word/devotion/${devotion.id}',
-                            extra: devotion,
-                          ),
+                    label: l.homeStartDevotion,
+                    // La Parole, where the member picks Matin, Midi or Soir.
+                    onPressed: () => context.go('/word'),
                   ),
                 ),
               ),
@@ -654,14 +516,9 @@ class _HeroVerse extends StatelessWidget {
 }
 
 class _StartButton extends StatelessWidget {
-  const _StartButton({
-    required this.label,
-    required this.done,
-    required this.onPressed,
-  });
+  const _StartButton({required this.label, required this.onPressed});
 
   final String label;
-  final bool done;
   final VoidCallback onPressed;
 
   @override
@@ -677,14 +534,6 @@ class _StartButton extends StatelessWidget {
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: [
-              if (done) ...[
-                const Icon(
-                  Icons.check_circle_rounded,
-                  size: 15,
-                  color: Colors.white,
-                ),
-                const SizedBox(width: 5),
-              ],
               Flexible(
                 child: Text(
                   label,
@@ -702,33 +551,6 @@ class _StartButton extends StatelessWidget {
             ],
           ),
         ),
-      ),
-    );
-  }
-}
-
-class _GlassChip extends StatelessWidget {
-  const _GlassChip({required this.icon, required this.label});
-
-  final IconData icon;
-  final String label;
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
-      decoration: BoxDecoration(
-        color: AppColors.deepPurple.withValues(alpha: 0.55),
-        borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: Colors.white.withValues(alpha: 0.3)),
-      ),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Icon(icon, size: 16, color: AppColors.gold),
-          const SizedBox(width: 6),
-          Text(label, style: AppText.labelMedium.copyWith(color: Colors.white)),
-        ],
       ),
     );
   }
