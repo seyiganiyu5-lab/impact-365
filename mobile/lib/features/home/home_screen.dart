@@ -509,16 +509,16 @@ class _DevotionHeroState extends State<_DevotionHero> {
                   ),
                 ),
               ),
-              // Verse of the day: today's devotion verse, or Psalm 118:24
-              // while nothing is published.
+              // Always the home verse (Psalm 118:24), whatever devotion is
+              // published: the devotion's own verse is on its page.
               Positioned(
                 left: 16,
                 right: 16,
                 top: 48,
                 bottom: 52,
                 child: _HeroVerse(
-                  text: devotion?.verseText ?? l.homeFallbackVerse,
-                  reference: devotion?.verseReference ?? l.homeFallbackVerseRef,
+                  text: l.homeFallbackVerse,
+                  reference: l.homeFallbackVerseRef,
                 ),
               ),
               if (devotion != null)

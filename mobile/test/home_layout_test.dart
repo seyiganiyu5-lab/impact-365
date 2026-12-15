@@ -127,22 +127,20 @@ void main() {
     );
   });
 
-  testWidgets('photo shows today\'s verse, or Psalm 118:24 when none', (
+  testWidgets('photo always shows Psalm 118:24, even with a devotion', (
     tester,
   ) async {
     tester.view.physicalSize = const Size(393, 1400) * 3;
     tester.view.devicePixelRatio = 3;
     addTearDown(tester.view.reset);
-    await tester.pumpWidget(homeApp('fr', sampleHome()));
-    expect(
-      find.text('«\u00a0Cherchez premièrement le royaume…\u00a0»'),
-      findsOneWidget,
-    );
-    expect(find.text('Matthieu 6:33'), findsOneWidget);
-
-    await tester.pumpWidget(homeApp('fr', sampleHome(withDevotion: false)));
-    expect(find.textContaining("C'est ici la journée"), findsOneWidget);
-    expect(find.text('Psaume 118:24'), findsOneWidget);
+    for (final withDevotion in [true, false]) {
+      await tester.pumpWidget(
+        homeApp('fr', sampleHome(withDevotion: withDevotion)),
+      );
+      expect(find.textContaining("C'est ici la journée"), findsOneWidget);
+      expect(find.text('Psaume 118:24'), findsOneWidget);
+      expect(find.text('Matthieu 6:33'), findsNothing);
+    }
   });
 
   testWidgets('the bell shows unread replies and new announcements', (
