@@ -131,7 +131,11 @@ const fr = {
   sos: {
     title: "Holy SOS",
     subtitle: "Demandes d'aide des membres. Les demandes anonymes ne montrent le nom qu'aux responsables.",
-    status: { open: "Ouvert", in_progress: "En cours", resolved: "Résolu" },
+    status: { open: "Nouvelle", in_progress: "En cours", resolved: "Résolue" },
+    tabs: { open: "Nouvelles", in_progress: "En cours", resolved: "Résolues", all: "Toutes" },
+    markResolved: "Marquer comme résolue",
+    reopen: "Rouvrir",
+    flowHint: "Une demande passe en cours dès qu'un responsable l'ouvre. Elle est résolue quand le membre indique que son besoin est comblé, ou quand un responsable la marque comme résolue.",
     categories: {
       prayer: "Prière",
       financial: "Financier",
@@ -201,7 +205,6 @@ const fr = {
     menu: "Menu",
     search: "Rechercher…",
     assignedToMe: "Assignée à toi",
-    statusLabel: "Statut",
     week: "Semaine",
     complete: "Complet",
     inApp: "Visible dans l'app",
@@ -337,7 +340,11 @@ const en: Dict = {
   sos: {
     title: "Holy SOS",
     subtitle: "Help requests from members. Anonymous requests only show the name to leaders.",
-    status: { open: "Open", in_progress: "In progress", resolved: "Resolved" },
+    status: { open: "New", in_progress: "In progress", resolved: "Resolved" },
+    tabs: { open: "New", in_progress: "In progress", resolved: "Resolved", all: "All" },
+    markResolved: "Mark as resolved",
+    reopen: "Reopen",
+    flowHint: "A request moves to In progress as soon as a leader opens it. It is resolved when the member says their need is met, or when a leader marks it as resolved.",
     categories: {
       prayer: "Prayer",
       financial: "Financial",
@@ -407,7 +414,6 @@ const en: Dict = {
     menu: "Menu",
     search: "Search…",
     assignedToMe: "Assigned to you",
-    statusLabel: "Status",
     week: "Week",
     complete: "Complete",
     inApp: "Visible in the app",

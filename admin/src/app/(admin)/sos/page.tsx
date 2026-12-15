@@ -2,12 +2,14 @@
 
 import { useEffect, useState } from "react";
 import {
+  CheckCircle2,
   EyeOff,
   HandHeart,
   HeartHandshake,
   Lock,
   MessageSquareText,
   Phone,
+  RotateCcw,
 } from "lucide-react";
 import { supabase } from "@/lib/supabase/client";
 import { useI18n } from "@/lib/i18n";
@@ -74,14 +76,16 @@ export default function SosPage() {
   return (
     <>
       <PageHeader title={t.sos.title} subtitle={t.sos.subtitle} />
+      <p className="-mt-2 mb-4 max-w-3xl text-sm text-muted">{t.sos.flowHint}</p>
       <div className="mb-5">
         <Segmented
           value={filter}
           onChange={setFilter}
           options={(["open", "in_progress", "resolved", "all"] as const).map((f) => ({
             value: f,
-            label: f === "all" ? t.common.all : t.sos.status[f],
-            count: f === filter && f === "open" ? rows?.length : undefined,
+            label: t.sos.tabs[f],
+            // Requests opened here move to "En cours" but stay on screen.
+            count: f === filter && f === "open" ? rows?.filter((r) => r.status === "open").length : undefined,
           }))}
         />
       </div>
@@ -229,21 +233,16 @@ function SosCard({
           onChange={(e) => setNote(e.target.value)}
         />
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <div className="inline-flex rounded-xl border border-line bg-white p-0.5" role="group" aria-label={t.ui.statusLabel}>
-            {(["open", "in_progress", "resolved"] as const).map((s) => (
-              <button
-                key={s}
-                type="button"
-                onClick={() => s !== r.status && onPatch({ status: s })}
-                aria-pressed={r.status === s}
-                className={`cursor-pointer rounded-lg px-3 py-2.5 text-xs font-semibold transition ${
-                  r.status === s ? "bg-purple text-white" : "text-muted hover:bg-lavender"
-                }`}
-              >
-                {t.sos.status[s]}
-              </button>
-            ))}
-          </div>
+          {/* New → In progress happens on opening; only the end is a choice. */}
+          {r.status === "resolved" ? (
+            <button type="button" className="btn-ghost" onClick={() => onPatch({ status: "in_progress" })}>
+              <RotateCcw className="h-4 w-4" /> {t.sos.reopen}
+            </button>
+          ) : (
+            <button type="button" className="btn-ghost" onClick={() => onPatch({ status: "resolved" })}>
+              <CheckCircle2 className="h-4 w-4" /> {t.sos.markResolved}
+            </button>
+          )}
           <button className="btn-primary" disabled={!dirty} onClick={saveNote}>
             {saved ? t.common.saved : t.common.save}
           </button>
