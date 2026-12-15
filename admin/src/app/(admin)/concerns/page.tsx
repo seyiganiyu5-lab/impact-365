@@ -59,7 +59,10 @@ export default function ConcernsPage() {
   const { t, lang } = useI18n();
   const staff = useStaff();
   const [filter, setFilter] = useState<"open" | "closed">("open");
-  const [conversations, setConversations] = useState<Conversation[] | null>(null);
+  // The list remembers which filter it belongs to, so switching filters never
+  // shows the previous list (or its count) while the new one loads.
+  const [data, setData] = useState<{ filter: "open" | "closed"; rows: Conversation[] } | null>(null);
+  const conversations = data?.filter === filter ? data.rows : null;
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [search, setSearch] = useState("");
 
@@ -67,7 +70,7 @@ export default function ConcernsPage() {
   const load = () => setReload((n) => n + 1);
 
   useEffect(() => {
-    fetchConversations(filter).then(setConversations);
+    fetchConversations(filter).then((rows) => setData({ filter, rows }));
   }, [filter, reload]);
 
   useEffect(() => {
