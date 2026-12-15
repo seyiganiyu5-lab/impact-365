@@ -47,6 +47,17 @@ void main() {
     });
   });
 
+  test('verse-only devotion (Midi) has no steps', () {
+    final row = _devotionRow(['fr']);
+    final t = (row['devotion_translations'] as List).first as Map;
+    t['god_says'] = null;
+    t['i_understand'] = null;
+    t['i_do'] = null;
+    final d = Devotion.fromRow(row, 'fr')!;
+    expect(d.hasSteps, isFalse);
+    expect(Devotion.fromRow(_devotionRow(['fr']), 'fr')!.hasSteps, isTrue);
+  });
+
   group('Devotion.fromRow language fallback', () {
     test('uses the requested language when present', () {
       final d = Devotion.fromRow(_devotionRow(['fr', 'en', 'yo']), 'yo')!;

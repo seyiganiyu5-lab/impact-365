@@ -43,6 +43,10 @@ class Devotion {
   final String godSays;
   final String iUnderstand;
   final String iDo;
+
+  /// False for a verse-only devotion (e.g. the Midi verse): no 3 steps.
+  bool get hasSteps =>
+      godSays.isNotEmpty || iUnderstand.isNotEmpty || iDo.isNotEmpty;
   final String? imageUrl;
   final String? audioUrl;
   final bool completed;
@@ -68,9 +72,9 @@ class Devotion {
       theme: t['theme'] as String?,
       verseReference: t['verse_reference'] as String,
       verseText: t['verse_text'] as String,
-      godSays: t['god_says'] as String,
-      iUnderstand: t['i_understand'] as String,
-      iDo: t['i_do'] as String,
+      godSays: t['god_says'] as String? ?? '',
+      iUnderstand: t['i_understand'] as String? ?? '',
+      iDo: t['i_do'] as String? ?? '',
       audioUrl: t['audio_url'] as String?,
       completed: completedIds.contains(row['id']),
     );

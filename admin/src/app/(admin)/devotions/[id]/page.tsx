@@ -29,11 +29,16 @@ const emptyTranslation = (): Translation => ({
   audio_url: null,
 });
 
-const REQUIRED: (keyof Translation)[] = ["verse_reference", "verse_text", "god_says", "i_understand", "i_do"];
+const REQUIRED: (keyof Translation)[] = ["verse_reference", "verse_text"];
+// The 3 steps are all filled, or all empty for a verse-only devotion (Midi).
+const STEPS: (keyof Translation)[] = ["god_says", "i_understand", "i_do"];
+const filledField = (tr: Translation, k: keyof Translation) => String(tr[k] ?? "").trim() !== "";
 
 const isBlank = (tr: Translation) =>
   Object.entries(tr).every(([, v]) => v === null || String(v).trim() === "");
-const isComplete = (tr: Translation) => REQUIRED.every((k) => String(tr[k] ?? "").trim() !== "");
+const isComplete = (tr: Translation) =>
+  REQUIRED.every((k) => filledField(tr, k)) &&
+  new Set(STEPS.map((k) => filledField(tr, k))).size === 1;
 
 export default function DevotionEditorPage() {
   return (
@@ -84,9 +89,9 @@ function DevotionEditor() {
             theme: tr.theme ?? "",
             verse_reference: tr.verse_reference,
             verse_text: tr.verse_text,
-            god_says: tr.god_says,
-            i_understand: tr.i_understand,
-            i_do: tr.i_do,
+            god_says: tr.god_says ?? "",
+            i_understand: tr.i_understand ?? "",
+            i_do: tr.i_do ?? "",
             audio_url: tr.audio_url,
           };
         }
@@ -135,6 +140,9 @@ function DevotionEditor() {
       lang: l,
       ...translations[l],
       theme: translations[l].theme.trim() || null,
+      god_says: translations[l].god_says.trim() || null,
+      i_understand: translations[l].i_understand.trim() || null,
+      i_do: translations[l].i_do.trim() || null,
     }));
     const { error: trError } = await db.from("devotion_translations").upsert(upserts);
     const removed = CONTENT_LANGS.filter((l) => isBlank(translations[l]));

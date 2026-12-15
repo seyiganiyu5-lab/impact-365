@@ -348,27 +348,29 @@ class _DevotionViewState extends State<DevotionView> {
                           text: d.verseText,
                           reference: d.verseReference,
                         ),
-                        const SizedBox(height: 18),
-                        _Step(
-                          number: 1,
-                          icon: Icons.menu_book_rounded,
-                          title: l.devotionGodSays,
-                          body: d.godSays,
-                        ),
-                        _Step(
-                          number: 2,
-                          icon: Icons.lightbulb_outline_rounded,
-                          title: l.devotionIUnderstand,
-                          body: d.iUnderstand,
-                        ),
-                        _Step(
-                          number: 3,
-                          icon: Icons.directions_walk_rounded,
-                          title: l.devotionIDo,
-                          body: d.iDo,
-                          highlight: true,
-                          last: true,
-                        ),
+                        if (d.hasSteps) ...[
+                          const SizedBox(height: 18),
+                          _Step(
+                            number: 1,
+                            icon: Icons.menu_book_rounded,
+                            title: l.devotionGodSays,
+                            body: d.godSays,
+                          ),
+                          _Step(
+                            number: 2,
+                            icon: Icons.lightbulb_outline_rounded,
+                            title: l.devotionIUnderstand,
+                            body: d.iUnderstand,
+                          ),
+                          _Step(
+                            number: 3,
+                            icon: Icons.directions_walk_rounded,
+                            title: l.devotionIDo,
+                            body: d.iDo,
+                            highlight: true,
+                            last: true,
+                          ),
+                        ],
                         const SizedBox(height: 22),
                         _UnderstoodButton(
                           label: _completed

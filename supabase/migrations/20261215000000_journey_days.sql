@@ -21,6 +21,11 @@ do $$ begin
     add constraint devotions_has_day check (day_number is not null or devotion_date is not null);
 exception when duplicate_object then null; end $$;
 
+-- A devotion can be a verse only (the Midi verse): the 3 steps are optional.
+alter table public.devotion_translations alter column god_says     drop not null;
+alter table public.devotion_translations alter column i_understand drop not null;
+alter table public.devotion_translations alter column i_do         drop not null;
+
 -- The signed-in member's journey day (1 on the day they signed up).
 -- Same rule as days_since_join in my_stats.
 create or replace function public.my_journey_day()
