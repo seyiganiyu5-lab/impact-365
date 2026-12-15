@@ -1270,7 +1270,8 @@ class AppLocalizationsYo extends AppLocalizations {
   String get notifSos => 'Holy SOS';
 
   @override
-  String get notifSosSub => 'Nígbà tí ẹnìkan bá fẹ́ ràn ọ́ lọ́wọ́';
+  String get notifSosSub =>
+      'Nígbà tí ẹnìkan bá fẹ́ ràn ọ́ lọ́wọ́ tàbí tí olùdarí bá dá ọ lóhùn';
 
   @override
   String get notifBlockedTitle => 'A ti dí àwọn ìkìlọ̀';

@@ -507,7 +507,7 @@
   "notifMessages": "Messages",
   "notifMessagesSub": "When a leader replies to you",
   "notifSos": "Holy SOS",
-  "notifSosSub": "When someone offers to help you",
+  "notifSosSub": "When someone offers to help you or a leader answers",
   "notifBlockedTitle": "Alerts are blocked",
   "notifBlockedText": "Allow them to be notified on this phone.",
   "notifAllow": "Allow",

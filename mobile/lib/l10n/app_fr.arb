@@ -381,7 +381,7 @@
   "notifMessages": "Messages",
   "notifMessagesSub": "Quand un responsable te répond",
   "notifSos": "Holy SOS",
-  "notifSosSub": "Quand quelqu'un propose de t'aider",
+  "notifSosSub": "Quand quelqu'un propose de t'aider ou qu'un responsable te répond",
   "notifBlockedTitle": "Les alertes sont bloquées",
   "notifBlockedText": "Autorise-les pour être prévenu sur ce téléphone.",
   "notifAllow": "Autoriser",

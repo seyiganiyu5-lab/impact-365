@@ -13,6 +13,7 @@ let outbox = [
   { id: 2, kind: "sos_new", ref_id: "r1", payload: { category: "health", user_id: MEMBER } },
   { id: 3, kind: "devotion", ref_id: "d1", payload: { slot: "morning", user_ids: [MEMBER, "y", "z"] } },
   { id: 4, kind: "announcement", ref_id: "a1", payload: {} },
+  { id: 5, kind: "sos_note", ref_id: "r1", payload: { user_id: MEMBER } },
 ];
 const calls: { url: string; body?: any; method: string }[] = [];
 const done: any[] = [];
@@ -36,10 +37,12 @@ const fake: typeof fetch = async (input: any, init: any = {}) => {
   if (url.includes("/rpc/push_done")) { done.push(body); return new Response(null, { status: 204 }); }
   if (url.includes("/rest/v1/conversations?")) return json([{ id: C1, user_id: MEMBER }]);
   if (url.includes("/rest/v1/devotions?")) return json([{ id: "d1", slot: "morning", is_published: true, devotion_translations: [{ lang: "fr", verse_reference: "Jean 3:16" }, { lang: "en", verse_reference: "John 3:16" }] }]);
+  if (url.includes("/rest/v1/help_requests?")) return json([{ user_id: MEMBER }]);
   if (url.includes("/rest/v1/announcements?")) return json([{ title: "Culte", body: "Dimanche 9h", lang: null, is_published: true }]);
   if (url.includes("/rest/v1/push_devices?") && method === "DELETE") return new Response(null, { status: 204 });
   if (url.includes("/rest/v1/push_devices?")) {
     if (url.includes("notify_messages")) return json([{ token: "tok-member", lang: "en", user_id: MEMBER }]);
+    if (url.includes("notify_sos") && url.includes(`user_id=in.(${MEMBER})`)) return json([{ token: "tok-asker", lang: "en", user_id: MEMBER }]);
     if (url.includes("notify_sos")) return json([{ token: "tok-pastor", lang: "fr", user_id: PASTOR }, { token: "tok-pastor", lang: "fr", user_id: PASTOR }]);
     if (url.includes("notify_devotions")) return json([{ token: "tok-member", lang: "en", user_id: MEMBER }, { token: "tok-yo", lang: "yo", user_id: "y" }, { token: "tok-dead", lang: "fr", user_id: "z" }]);
     if (url.includes("notify_announcements")) return json([]);
@@ -55,7 +58,7 @@ const p = new Pusher({ supabaseUrl: "https://ref.supabase.co", serviceKey: "svc"
   account: { project_id: "proj", client_email: "push@proj.iam.gserviceaccount.com", private_key: pem }, fetch: fake });
 const report = await p.flush(5000);
 console.log(report);
-assert.deepEqual(report, { items: 4, sent: 4, removed: 1, failed: 0 });
+assert.deepEqual(report, { items: 5, sent: 5, removed: 1, failed: 0 });
 assert.equal(tokenCalls, 1, "access token cached");
 const fcm = calls.filter((c) => c.url.includes("fcm.googleapis.com")).map((c) => c.body.message);
 const byToken = (t: string) => fcm.filter((m) => m.token === t);
@@ -73,6 +76,9 @@ assert.equal(byToken("tok-member")[1].notification.body, "John 3:16 · Your devo
 assert.match(byToken("tok-yo")[0].notification.body, /^Jean 3:16 · /);
 assert.deepEqual(byToken("tok-yo")[0].data, { route: "/devotion/d1" });
 assert.equal(fcm[0].android.notification.icon, "ic_notification");
+// a leader's SOS answer alerts the member who asked, opens "Mes demandes"
+assert.equal(byToken("tok-asker")[0].notification.title, "A leader answered you");
+assert.deepEqual(byToken("tok-asker")[0].data, { route: "/sos/mine" });
 // dead token deleted
 const del = calls.find((c) => c.method === "DELETE")!;
 assert.ok(decodeURIComponent(del.url).includes('token=in.("tok-dead")'));
@@ -81,7 +87,7 @@ const sosQ = decodeURIComponent(calls.find((c) => c.url.includes("notify_sos"))!
 assert.ok(sosQ.includes("profiles!inner(role,notify_sos)") && sosQ.includes("profiles.role=in.(leader,pastor,admin)") && sosQ.includes(`user_id=neq.${MEMBER}`), sosQ);
 const msgQ = decodeURIComponent(calls.find((c) => c.url.includes("notify_messages"))!.url);
 assert.ok(msgQ.includes(`user_id=in.(${MEMBER})`) && msgQ.includes(`user_id=neq.${PASTOR}`), msgQ);
-assert.deepEqual(done.map((d) => d.p_error), [null, null, null, null]);
+assert.deepEqual(done.map((d) => d.p_error), [null, null, null, null, null]);
 
 // Firebase down: line marked failed so it is retried
 outbox = [{ id: 9, kind: "sos_new", ref_id: "r", payload: { category: "x" } }];

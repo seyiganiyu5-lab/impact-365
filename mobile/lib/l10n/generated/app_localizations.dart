@@ -2389,7 +2389,7 @@ abstract class AppLocalizations {
   /// No description provided for @notifSosSub.
   ///
   /// In en, this message translates to:
-  /// **'When someone offers to help you'**
+  /// **'When someone offers to help you or a leader answers'**
   String get notifSosSub;
 
   /// No description provided for @notifBlockedTitle.

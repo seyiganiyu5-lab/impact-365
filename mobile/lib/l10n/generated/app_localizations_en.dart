@@ -1267,7 +1267,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get notifSos => 'Holy SOS';
 
   @override
-  String get notifSosSub => 'When someone offers to help you';
+  String get notifSosSub =>
+      'When someone offers to help you or a leader answers';
 
   @override
   String get notifBlockedTitle => 'Alerts are blocked';

@@ -1278,7 +1278,8 @@ class AppLocalizationsFr extends AppLocalizations {
   String get notifSos => 'Holy SOS';
 
   @override
-  String get notifSosSub => 'Quand quelqu\'un propose de t\'aider';
+  String get notifSosSub =>
+      'Quand quelqu\'un propose de t\'aider ou qu\'un responsable te répond';
 
   @override
   String get notifBlockedTitle => 'Les alertes sont bloquées';

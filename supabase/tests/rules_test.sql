@@ -87,6 +87,19 @@ do $$ begin
   assert (select count(*) from public.journal_entries) = 0, 'pastor reads a member''s journal';
 end $$;
 
+-- The pastor answers B's request and replies to B's message: B gets alerts.
+update public.help_requests set staff_note = 'On prie pour toi'
+  where id = '00000000-0000-0000-0000-0000000000d1';
+insert into public.messages (conversation_id, sender_id, body)
+  values ('00000000-0000-0000-0000-0000000000c1', auth.uid(), 'Je suis là');
+reset role;
+do $$ begin
+  assert exists (select 1 from public.push_outbox where kind = 'sos_note'
+                 and payload->>'user_id' = '00000000-0000-0000-0000-00000000000b'), 'no alert for the SOS answer';
+  assert exists (select 1 from public.push_outbox where kind = 'message_to_member'), 'no alert for the pastor''s reply';
+end $$;
+set role authenticated;
+
 -- Signed-out visitors see nothing and write nothing.
 reset role;
 set role anon;

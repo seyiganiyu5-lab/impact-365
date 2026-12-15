@@ -108,8 +108,8 @@ with checks(item, ok, hint) as (
            and exists (select 1 from information_schema.columns
                        where table_schema = 'public' and table_name = 'profiles'
                          and column_name = 'notify_sos')
-           and (select count(*) from pg_trigger where tgname like 'push\_%') = 4,
-         'Run supabase/migrations/20261126000000_push_notifications.sql'
+           and (select count(*) from pg_trigger where tgname like 'push\_%') = 5,
+         'Run supabase/migrations/20261126000000_push_notifications.sql, then 20261216000000_push_sos_note.sql'
   union all
   select 'Alerts: devotion schedule (pg_cron)',
          -- Read cron.job only when pg_cron exists (a plain reference fails without it).

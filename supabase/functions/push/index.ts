@@ -92,6 +92,14 @@ export function sosOfferText(l: Lang): Text {
   }[l];
 }
 
+export function sosNoteText(l: Lang): Text {
+  return {
+    fr: { title: "Un responsable t'a répondu", body: "Ouvre ta demande Holy SOS pour lire sa réponse." },
+    en: { title: "A leader answered you", body: "Open your Holy SOS request to read the answer." },
+    yo: { title: "Olùdarí kan ti dá ọ lóhùn", body: "Ṣí ìbéèrè Holy SOS rẹ láti ka ìdáhùn náà." },
+  }[l];
+}
+
 /** Announcements are written by the church, in one language or for all. */
 export function announcementText(title: string, body: string): Text {
   const cut = (s: string, n: number) => (s.length > n ? s.slice(0, n - 1).trimEnd() + "…" : s);
@@ -242,6 +250,15 @@ export class Pusher {
         return {
           devices: await this.devices({ pref: "notify_sos", userIds: [r.user_id], exclude: p.helper_id }),
           alert: sosOfferText,
+          link: { route: "/sos/mine" },
+        };
+      }
+      case "sos_note": {
+        const r = await this.one<{ user_id: string }>(`help_requests?id=eq.${item.ref_id}&select=user_id`);
+        if (!r) return none;
+        return {
+          devices: await this.devices({ pref: "notify_sos", userIds: [r.user_id] }),
+          alert: sosNoteText,
           link: { route: "/sos/mine" },
         };
       }
