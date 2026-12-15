@@ -71,8 +71,9 @@ class WordBody extends StatelessWidget {
   final List<Devotion> devotions;
   final VoidCallback onReturn;
 
+  // Devotion days follow the church's day (UTC), like the database.
   static bool _isToday(DateTime d) {
-    final now = DateTime.now();
+    final now = DateTime.now().toUtc();
     return d.year == now.year && d.month == now.month && d.day == now.day;
   }
 
